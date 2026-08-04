@@ -49,5 +49,21 @@
   "splashTagline": "Small steps, epic progress",
   "onboardingWelcomeTitle": "Build habits that stick",
   "onboardingWelcomeDescription": "Turn small daily actions into lasting progress and a personal adventure.",
-  "continueAction": "Continue"
+  "continueAction": "Continue",
+  "onboardingGameTitle": "Level up your life",
+  "onboardingGameDescription": "Complete habits, earn XP, build streaks, and unlock achievements at your own pace.",
+  "onboardingPrivacyTitle": "Your progress belongs to you",
+  "onboardingPrivacyDescription": "Everything works offline and stays on your device unless you choose to export or share it.",
+  "worksOffline": "Works offline",
+  "skipAction": "Skip",
+  "backAction": "Back",
+  "nextAction": "Next",
+  "startSetupAction": "Personalize my quest",
+  "onboardingStep": "Step {current} of {total}",
+  "@onboardingStep": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  }
 }

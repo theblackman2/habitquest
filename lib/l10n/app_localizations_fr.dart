@@ -165,4 +165,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get continueAction => 'Continuer';
+
+  @override
+  String get onboardingGameTitle => 'Faites évoluer votre vie';
+
+  @override
+  String get onboardingGameDescription =>
+      'Terminez des habitudes, gagnez de l’XP, développez vos séries et débloquez des succès à votre rythme.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Vos progrès vous appartiennent';
+
+  @override
+  String get onboardingPrivacyDescription =>
+      'Tout fonctionne hors ligne et reste sur votre appareil, sauf si vous choisissez d’exporter ou de partager.';
+
+  @override
+  String get worksOffline => 'Fonctionne hors ligne';
+
+  @override
+  String get skipAction => 'Passer';
+
+  @override
+  String get backAction => 'Retour';
+
+  @override
+  String get nextAction => 'Suivant';
+
+  @override
+  String get startSetupAction => 'Personnaliser ma quête';
+
+  @override
+  String onboardingStep(int current, int total) {
+    return 'Étape $current sur $total';
+  }
 }

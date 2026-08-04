@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../features/foundation/presentation/app_navigation_shell.dart';
 import '../features/foundation/presentation/component_gallery_screen.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
-import '../features/onboarding/presentation/onboarding_welcome_screen.dart';
+import '../features/onboarding/presentation/onboarding_intro_flow.dart';
 import '../features/onboarding/presentation/splash_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -44,8 +44,9 @@ class OnboardingRoute extends GoRouteData with $OnboardingRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return OnboardingWelcomeScreen(
-      onContinue: () => const TodayRoute().go(context),
+    return OnboardingIntroFlow(
+      onFinished: () => const TodayRoute().go(context),
+      onSkip: () => const TodayRoute().go(context),
     );
   }
 }

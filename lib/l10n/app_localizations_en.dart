@@ -163,4 +163,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get continueAction => 'Continue';
+
+  @override
+  String get onboardingGameTitle => 'Level up your life';
+
+  @override
+  String get onboardingGameDescription =>
+      'Complete habits, earn XP, build streaks, and unlock achievements at your own pace.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Your progress belongs to you';
+
+  @override
+  String get onboardingPrivacyDescription =>
+      'Everything works offline and stays on your device unless you choose to export or share it.';
+
+  @override
+  String get worksOffline => 'Works offline';
+
+  @override
+  String get skipAction => 'Skip';
+
+  @override
+  String get backAction => 'Back';
+
+  @override
+  String get nextAction => 'Next';
+
+  @override
+  String get startSetupAction => 'Personalize my quest';
+
+  @override
+  String onboardingStep(int current, int total) {
+    return 'Step $current of $total';
+  }
 }

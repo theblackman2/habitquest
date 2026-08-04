@@ -49,5 +49,21 @@
   "splashTagline": "De petits pas, des progrès épiques",
   "onboardingWelcomeTitle": "Créez des habitudes durables",
   "onboardingWelcomeDescription": "Transformez de petites actions quotidiennes en progrès durables et en aventure personnelle.",
-  "continueAction": "Continuer"
+  "continueAction": "Continuer",
+  "onboardingGameTitle": "Faites évoluer votre vie",
+  "onboardingGameDescription": "Terminez des habitudes, gagnez de l’XP, développez vos séries et débloquez des succès à votre rythme.",
+  "onboardingPrivacyTitle": "Vos progrès vous appartiennent",
+  "onboardingPrivacyDescription": "Tout fonctionne hors ligne et reste sur votre appareil, sauf si vous choisissez d’exporter ou de partager.",
+  "worksOffline": "Fonctionne hors ligne",
+  "skipAction": "Passer",
+  "backAction": "Retour",
+  "nextAction": "Suivant",
+  "startSetupAction": "Personnaliser ma quête",
+  "onboardingStep": "Étape {current} sur {total}",
+  "@onboardingStep": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  }
 }

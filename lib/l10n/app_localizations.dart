@@ -397,6 +397,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get continueAction;
+
+  /// No description provided for @onboardingGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up your life'**
+  String get onboardingGameTitle;
+
+  /// No description provided for @onboardingGameDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete habits, earn XP, build streaks, and unlock achievements at your own pace.'**
+  String get onboardingGameDescription;
+
+  /// No description provided for @onboardingPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress belongs to you'**
+  String get onboardingPrivacyTitle;
+
+  /// No description provided for @onboardingPrivacyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything works offline and stays on your device unless you choose to export or share it.'**
+  String get onboardingPrivacyDescription;
+
+  /// No description provided for @worksOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline'**
+  String get worksOffline;
+
+  /// No description provided for @skipAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipAction;
+
+  /// No description provided for @backAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backAction;
+
+  /// No description provided for @nextAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextAction;
+
+  /// No description provided for @startSetupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalize my quest'**
+  String get startSetupAction;
+
+  /// No description provided for @onboardingStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStep(int current, int total);
 }
 
 class _AppLocalizationsDelegate
