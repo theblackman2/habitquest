@@ -8,7 +8,7 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: HabitQuestApp()));
     await tester.pumpAndSettle();
 
-    expect(find.text('HabitQuest'), findsOneWidget);
+    expect(find.text('Today'), findsWidgets);
     expect(find.textContaining('pushed the button'), findsNothing);
   });
 
@@ -26,7 +26,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(initializer.wasCalled, isTrue);
-    expect(find.text('HabitQuest'), findsOneWidget);
+    expect(find.text('Today'), findsWidgets);
   });
 }
 

@@ -24,3 +24,7 @@ tests remain deterministic and fully offline.
 Riverpod owns composition at the application boundary. Startup services are
 initialized through `AppInitializer`, allowing tests to replace database,
 preferences, and platform dependencies without changing product widgets.
+
+GoRouter generates typed route helpers for the five primary destinations and
+public deep links. The stateful shell preserves each destination's navigation
+state, while an application-level error screen handles unknown locations.

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../features/foundation/presentation/foundation_screen.dart';
 import 'application.dart';
+import 'router.dart';
 
 /// Root widget for the HabitQuest application.
 class HabitQuestApp extends ConsumerWidget {
@@ -11,20 +11,31 @@ class HabitQuestApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final initialization = ref.watch(appInitializationProvider);
+    final router = ref.watch(appRouterProvider);
 
-    return MaterialApp(
+    if (initialization.isLoading) {
+      return const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: _InitializationProgress(),
+      );
+    }
+
+    if (initialization.hasError) {
+      return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: _InitializationError(
+          onRetry: () => ref.invalidate(appInitializationProvider),
+        ),
+      );
+    }
+
+    return MaterialApp.router(
       title: 'HabitQuest',
       debugShowCheckedModeBanner: false,
+      routerConfig: router,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6C5CE7)),
         useMaterial3: true,
-      ),
-      home: initialization.when(
-        data: (_) => const FoundationScreen(),
-        error: (_, _) => _InitializationError(
-          onRetry: () => ref.invalidate(appInitializationProvider),
-        ),
-        loading: () => const _InitializationProgress(),
       ),
     );
   }

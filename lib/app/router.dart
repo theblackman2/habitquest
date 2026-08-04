@@ -1,0 +1,195 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../features/foundation/presentation/app_navigation_shell.dart';
+import '../features/foundation/presentation/foundation_destination_screen.dart';
+
+part 'router.g.dart';
+
+final appRouterProvider = Provider<GoRouter>((ref) {
+  final router = createAppRouter();
+  ref.onDispose(router.dispose);
+  return router;
+});
+
+GoRouter createAppRouter({String initialLocation = '/today'}) {
+  return GoRouter(
+    initialLocation: initialLocation,
+    routes: $appRoutes,
+    errorBuilder: (context, state) => RouteErrorScreen(
+      location: state.uri.toString(),
+      onGoHome: () => const TodayRoute().go(context),
+    ),
+  );
+}
+
+@TypedStatefulShellRoute<AppShellRoute>(
+  branches: [
+    TypedStatefulShellBranch<TodayShellBranch>(
+      routes: [TypedGoRoute<TodayRoute>(path: '/today')],
+    ),
+    TypedStatefulShellBranch<CalendarShellBranch>(
+      routes: [TypedGoRoute<CalendarRoute>(path: '/calendar')],
+    ),
+    TypedStatefulShellBranch<AddShellBranch>(
+      routes: [TypedGoRoute<AddRoute>(path: '/add')],
+    ),
+    TypedStatefulShellBranch<ProgressShellBranch>(
+      routes: [TypedGoRoute<ProgressRoute>(path: '/progress')],
+    ),
+    TypedStatefulShellBranch<ProfileShellBranch>(
+      routes: [TypedGoRoute<ProfileRoute>(path: '/profile')],
+    ),
+  ],
+)
+class AppShellRoute extends StatefulShellRouteData {
+  const AppShellRoute();
+
+  @override
+  Widget builder(
+    BuildContext context,
+    GoRouterState state,
+    StatefulNavigationShell navigationShell,
+  ) {
+    return AppNavigationShell(navigationShell: navigationShell);
+  }
+}
+
+class TodayShellBranch extends StatefulShellBranchData {
+  const TodayShellBranch();
+}
+
+class CalendarShellBranch extends StatefulShellBranchData {
+  const CalendarShellBranch();
+}
+
+class AddShellBranch extends StatefulShellBranchData {
+  const AddShellBranch();
+}
+
+class ProgressShellBranch extends StatefulShellBranchData {
+  const ProgressShellBranch();
+}
+
+class ProfileShellBranch extends StatefulShellBranchData {
+  const ProfileShellBranch();
+}
+
+class TodayRoute extends GoRouteData with $TodayRoute {
+  const TodayRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const FoundationDestinationScreen(
+      title: 'Today',
+      icon: Icons.today_rounded,
+    );
+  }
+}
+
+class CalendarRoute extends GoRouteData with $CalendarRoute {
+  const CalendarRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const FoundationDestinationScreen(
+      title: 'Calendar',
+      icon: Icons.calendar_month_rounded,
+    );
+  }
+}
+
+class AddRoute extends GoRouteData with $AddRoute {
+  const AddRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const FoundationDestinationScreen(
+      title: 'Add',
+      icon: Icons.add_circle_rounded,
+    );
+  }
+}
+
+class ProgressRoute extends GoRouteData with $ProgressRoute {
+  const ProgressRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const FoundationDestinationScreen(
+      title: 'Progress',
+      icon: Icons.insights_rounded,
+    );
+  }
+}
+
+class ProfileRoute extends GoRouteData with $ProfileRoute {
+  const ProfileRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const FoundationDestinationScreen(
+      title: 'Profile',
+      icon: Icons.person_rounded,
+    );
+  }
+}
+
+@TypedGoRoute<HabitRoute>(path: '/habit/:habitId')
+class HabitRoute extends GoRouteData with $HabitRoute {
+  const HabitRoute({required this.habitId});
+
+  final String habitId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return FoundationDestinationScreen(
+      title: 'Habit',
+      subtitle: habitId,
+      icon: Icons.flag_rounded,
+    );
+  }
+}
+
+@TypedGoRoute<CompleteHabitRoute>(path: '/complete/:habitId')
+class CompleteHabitRoute extends GoRouteData with $CompleteHabitRoute {
+  const CompleteHabitRoute({required this.habitId});
+
+  final String habitId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return FoundationDestinationScreen(
+      title: 'Complete habit',
+      subtitle: habitId,
+      icon: Icons.check_circle_rounded,
+    );
+  }
+}
+
+@TypedGoRoute<QuestRoute>(path: '/quest')
+class QuestRoute extends GoRouteData with $QuestRoute {
+  const QuestRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const FoundationDestinationScreen(
+      title: 'Quest',
+      icon: Icons.auto_awesome_rounded,
+    );
+  }
+}
+
+@TypedGoRoute<ErrorRoute>(path: '/error')
+class ErrorRoute extends GoRouteData with $ErrorRoute {
+  const ErrorRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return RouteErrorScreen(
+      location: state.uri.toString(),
+      onGoHome: () => const TodayRoute().go(context),
+    );
+  }
+}
