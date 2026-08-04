@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 class FoundationDestinationScreen extends StatelessWidget {
   const FoundationDestinationScreen({
     required this.title,
@@ -48,6 +50,7 @@ class RouteErrorScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -59,14 +62,14 @@ class RouteErrorScreen extends StatelessWidget {
                 const Icon(Icons.explore_off_rounded, size: 48),
                 const SizedBox(height: 16),
                 Text(
-                  'This destination is unavailable.',
+                  strings.routeUnavailable,
                   style: Theme.of(context).textTheme.titleLarge,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(location, textAlign: TextAlign.center),
                 const SizedBox(height: 24),
-                FilledButton(onPressed: onGoHome, child: const Text('Go home')),
+                FilledButton(onPressed: onGoHome, child: Text(strings.goHome)),
               ],
             ),
           ),

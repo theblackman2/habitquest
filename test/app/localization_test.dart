@@ -1,0 +1,59 @@
+import 'dart:ui';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:habitquest/app/app.dart';
+import 'package:habitquest/app/localization/locale_controller.dart';
+
+void main() {
+  testWidgets('renders the navigation shell in persisted French', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          localeRepositoryProvider.overrideWithValue(
+            _MemoryLocaleRepository(const Locale('fr')),
+          ),
+        ],
+        child: const HabitQuestApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Aujourd’hui'), findsWidgets);
+    expect(find.text('Calendrier'), findsOneWidget);
+    expect(find.text('Progrès'), findsOneWidget);
+  });
+
+  test('persists an explicit locale selection', () async {
+    final repository = _MemoryLocaleRepository(null);
+    final container = ProviderContainer(
+      overrides: [localeRepositoryProvider.overrideWithValue(repository)],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(localeControllerProvider.future);
+    await container
+        .read(localeControllerProvider.notifier)
+        .setLocale(const Locale('fr'));
+
+    expect(repository.savedLocale, const Locale('fr'));
+    expect(container.read(localeControllerProvider).value, const Locale('fr'));
+  });
+}
+
+final class _MemoryLocaleRepository implements LocaleRepository {
+  _MemoryLocaleRepository(this._initialLocale);
+
+  final Locale? _initialLocale;
+  Locale? savedLocale;
+
+  @override
+  Future<Locale?> load() async => _initialLocale;
+
+  @override
+  Future<void> save(Locale? locale) async {
+    savedLocale = locale;
+  }
+}

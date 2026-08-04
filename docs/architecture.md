@@ -28,3 +28,7 @@ preferences, and platform dependencies without changing product widgets.
 GoRouter generates typed route helpers for the five primary destinations and
 public deep links. The stateful shell preserves each destination's navigation
 state, while an application-level error screen handles unknown locations.
+
+All presentation copy is generated from English and French ARB resources.
+`LocaleController` persists an explicit language selection while a null locale
+continues to follow the device setting.

@@ -1,0 +1,16 @@
+{
+  "@@locale": "fr",
+  "appName": "HabitQuest",
+  "today": "Aujourd’hui",
+  "calendar": "Calendrier",
+  "add": "Ajouter",
+  "progress": "Progrès",
+  "profile": "Profil",
+  "habit": "Habitude",
+  "completeHabit": "Terminer l’habitude",
+  "quest": "Quête",
+  "appStartupError": "HabitQuest n’a pas pu démarrer.",
+  "tryAgain": "Réessayer",
+  "routeUnavailable": "Cette destination n’est pas disponible.",
+  "goHome": "Retour à l’accueil"
+}

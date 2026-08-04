@@ -2,8 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:habitquest/app/app.dart';
 import 'package:habitquest/app/application.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('starts with the HabitQuest application shell', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: HabitQuestApp()));
     await tester.pumpAndSettle();

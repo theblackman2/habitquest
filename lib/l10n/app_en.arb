@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "appName": "HabitQuest",
+  "today": "Today",
+  "calendar": "Calendar",
+  "add": "Add",
+  "progress": "Progress",
+  "profile": "Profile",
+  "habit": "Habit",
+  "completeHabit": "Complete habit",
+  "quest": "Quest",
+  "appStartupError": "HabitQuest could not start.",
+  "tryAgain": "Try again",
+  "routeUnavailable": "This destination is unavailable.",
+  "goHome": "Go home"
+}

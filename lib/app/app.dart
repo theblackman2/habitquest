@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../l10n/app_localizations.dart';
 import 'application.dart';
+import 'localization/locale_controller.dart';
 import 'router.dart';
 
 /// Root widget for the HabitQuest application.
@@ -11,18 +13,25 @@ class HabitQuestApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final initialization = ref.watch(appInitializationProvider);
+    final locale = ref.watch(localeControllerProvider).value;
     final router = ref.watch(appRouterProvider);
 
     if (initialization.isLoading) {
-      return const MaterialApp(
+      return MaterialApp(
         debugShowCheckedModeBanner: false,
-        home: _InitializationProgress(),
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const _InitializationProgress(),
       );
     }
 
     if (initialization.hasError) {
       return MaterialApp(
         debugShowCheckedModeBanner: false,
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: _InitializationError(
           onRetry: () => ref.invalidate(appInitializationProvider),
         ),
@@ -30,8 +39,11 @@ class HabitQuestApp extends ConsumerWidget {
     }
 
     return MaterialApp.router(
-      title: 'HabitQuest',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,
+      locale: locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6C5CE7)),
@@ -57,14 +69,15 @@ class _InitializationError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
     return Scaffold(
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('HabitQuest could not start.'),
+            Text(strings.appStartupError),
             const SizedBox(height: 16),
-            FilledButton(onPressed: onRetry, child: const Text('Try again')),
+            FilledButton(onPressed: onRetry, child: Text(strings.tryAgain)),
           ],
         ),
       ),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/foundation/presentation/app_navigation_shell.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
+import '../l10n/app_localizations.dart';
 
 part 'router.g.dart';
 
@@ -81,8 +82,8 @@ class TodayRoute extends GoRouteData with $TodayRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const FoundationDestinationScreen(
-      title: 'Today',
+    return FoundationDestinationScreen(
+      title: AppLocalizations.of(context).today,
       icon: Icons.today_rounded,
     );
   }
@@ -93,8 +94,8 @@ class CalendarRoute extends GoRouteData with $CalendarRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const FoundationDestinationScreen(
-      title: 'Calendar',
+    return FoundationDestinationScreen(
+      title: AppLocalizations.of(context).calendar,
       icon: Icons.calendar_month_rounded,
     );
   }
@@ -105,8 +106,8 @@ class AddRoute extends GoRouteData with $AddRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const FoundationDestinationScreen(
-      title: 'Add',
+    return FoundationDestinationScreen(
+      title: AppLocalizations.of(context).add,
       icon: Icons.add_circle_rounded,
     );
   }
@@ -117,8 +118,8 @@ class ProgressRoute extends GoRouteData with $ProgressRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const FoundationDestinationScreen(
-      title: 'Progress',
+    return FoundationDestinationScreen(
+      title: AppLocalizations.of(context).progress,
       icon: Icons.insights_rounded,
     );
   }
@@ -129,8 +130,8 @@ class ProfileRoute extends GoRouteData with $ProfileRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const FoundationDestinationScreen(
-      title: 'Profile',
+    return FoundationDestinationScreen(
+      title: AppLocalizations.of(context).profile,
       icon: Icons.person_rounded,
     );
   }
@@ -145,7 +146,7 @@ class HabitRoute extends GoRouteData with $HabitRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return FoundationDestinationScreen(
-      title: 'Habit',
+      title: AppLocalizations.of(context).habit,
       subtitle: habitId,
       icon: Icons.flag_rounded,
     );
@@ -161,7 +162,7 @@ class CompleteHabitRoute extends GoRouteData with $CompleteHabitRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return FoundationDestinationScreen(
-      title: 'Complete habit',
+      title: AppLocalizations.of(context).completeHabit,
       subtitle: habitId,
       icon: Icons.check_circle_rounded,
     );
@@ -174,8 +175,8 @@ class QuestRoute extends GoRouteData with $QuestRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const FoundationDestinationScreen(
-      title: 'Quest',
+    return FoundationDestinationScreen(
+      title: AppLocalizations.of(context).quest,
       icon: Icons.auto_awesome_rounded,
     );
   }
