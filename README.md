@@ -1,4 +1,4 @@
-# habittracker
+# habitquest
 
 A new Flutter project.
 
