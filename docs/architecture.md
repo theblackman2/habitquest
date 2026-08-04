@@ -20,3 +20,7 @@ at the application layer rather than through direct presentation imports.
 
 Platform integrations live behind contracts so that domain and application
 tests remain deterministic and fully offline.
+
+Riverpod owns composition at the application boundary. Startup services are
+initialized through `AppInitializer`, allowing tests to replace database,
+preferences, and platform dependencies without changing product widgets.

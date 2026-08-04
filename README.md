@@ -12,6 +12,8 @@ before mounting the application. Development builds surface uncaught errors in
 the local debug console; release builds do not emit potentially private data.
 The source tree follows the feature-first boundaries documented in
 [`docs/architecture.md`](docs/architecture.md).
+Riverpod composes replaceable application services and gates the first product
+screen on explicit asynchronous initialization.
 
 ## Development
 
