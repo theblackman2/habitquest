@@ -10,6 +10,8 @@ an atomic change.
 The Flutter entry point initializes framework and platform error boundaries
 before mounting the application. Development builds surface uncaught errors in
 the local debug console; release builds do not emit potentially private data.
+The source tree follows the feature-first boundaries documented in
+[`docs/architecture.md`](docs/architecture.md).
 
 ## Development
 

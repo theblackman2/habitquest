@@ -1,0 +1,22 @@
+# Architecture
+
+HabitQuest uses a feature-first structure with clean dependency boundaries.
+
+```text
+lib/
+  app/                Application composition and navigation
+  core/               Shared platform-independent contracts and utilities
+  features/<feature>/
+    data/              Persistence models and repository implementations
+    domain/            Entities, repository contracts, and business rules
+    application/       Use cases and state orchestration
+    presentation/      Flutter widgets and presentation state
+```
+
+Dependencies point inward: presentation may depend on application and domain;
+data may implement domain contracts; domain code must not import Flutter,
+database, or platform integration packages. Cross-feature behavior is composed
+at the application layer rather than through direct presentation imports.
+
+Platform integrations live behind contracts so that domain and application
+tests remain deterministic and fully offline.

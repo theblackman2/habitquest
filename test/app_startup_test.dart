@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/main.dart';
+import 'package:habitquest/app/app.dart';
 
 void main() {
   testWidgets('starts with the HabitQuest application shell', (tester) async {
