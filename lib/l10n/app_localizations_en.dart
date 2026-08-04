@@ -150,4 +150,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get achievementBackupDescription => 'Export your first backup.';
+
+  @override
+  String get splashTagline => 'Small steps, epic progress';
+
+  @override
+  String get onboardingWelcomeTitle => 'Build habits that stick';
+
+  @override
+  String get onboardingWelcomeDescription =>
+      'Turn small daily actions into lasting progress and a personal adventure.';
+
+  @override
+  String get continueAction => 'Continue';
 }

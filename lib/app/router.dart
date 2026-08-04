@@ -5,12 +5,14 @@ import 'package:go_router/go_router.dart';
 import '../features/foundation/presentation/app_navigation_shell.dart';
 import '../features/foundation/presentation/component_gallery_screen.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
+import '../features/onboarding/presentation/onboarding_welcome_screen.dart';
+import '../features/onboarding/presentation/splash_screen.dart';
 import '../l10n/app_localizations.dart';
 
 part 'router.g.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final router = createAppRouter();
+  final router = createAppRouter(initialLocation: '/splash');
   ref.onDispose(router.dispose);
   return router;
 });
@@ -24,6 +26,28 @@ GoRouter createAppRouter({String initialLocation = '/today'}) {
       onGoHome: () => const TodayRoute().go(context),
     ),
   );
+}
+
+@TypedGoRoute<SplashRoute>(path: '/splash')
+class SplashRoute extends GoRouteData with $SplashRoute {
+  const SplashRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return SplashScreen(onFinished: () => const OnboardingRoute().go(context));
+  }
+}
+
+@TypedGoRoute<OnboardingRoute>(path: '/onboarding')
+class OnboardingRoute extends GoRouteData with $OnboardingRoute {
+  const OnboardingRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return OnboardingWelcomeScreen(
+      onContinue: () => const TodayRoute().go(context),
+    );
+  }
 }
 
 @TypedStatefulShellRoute<AppShellRoute>(

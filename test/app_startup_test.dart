@@ -21,7 +21,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Today'), findsWidgets);
+    expect(find.text('Build habits that stick'), findsOneWidget);
     expect(find.textContaining('pushed the button'), findsNothing);
   });
 
@@ -42,7 +42,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(initializer.wasCalled, isTrue);
-    expect(find.text('Today'), findsWidgets);
+    expect(find.text('Build habits that stick'), findsOneWidget);
   });
 }
 

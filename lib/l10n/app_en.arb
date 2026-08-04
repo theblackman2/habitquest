@@ -45,5 +45,9 @@
   "achievementLevelFiveTitle": "Growing Stronger",
   "achievementLevelFiveDescription": "Reach level 5.",
   "achievementBackupTitle": "Progress Keeper",
-  "achievementBackupDescription": "Export your first backup."
+  "achievementBackupDescription": "Export your first backup.",
+  "splashTagline": "Small steps, epic progress",
+  "onboardingWelcomeTitle": "Build habits that stick",
+  "onboardingWelcomeDescription": "Turn small daily actions into lasting progress and a personal adventure.",
+  "continueAction": "Continue"
 }

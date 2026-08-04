@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/app.dart';
+import 'package:habitquest/app/router.dart';
 import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/app/theme/theme_controller.dart';
 import 'package:habitquest/core/database/reference_data_seeder.dart';
@@ -25,6 +26,11 @@ void main() {
       ProviderScope(
         overrides: [
           referenceDataInitializationProvider.overrideWith((ref) async {}),
+          appRouterProvider.overrideWith((ref) {
+            final router = createAppRouter();
+            ref.onDispose(router.dispose);
+            return router;
+          }),
           themeSettingsRepositoryProvider.overrideWithValue(
             _MemoryThemeRepository(settings),
           ),

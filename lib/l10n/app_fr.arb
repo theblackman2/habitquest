@@ -45,5 +45,9 @@
   "achievementLevelFiveTitle": "Toujours plus fort",
   "achievementLevelFiveDescription": "Atteignez le niveau 5.",
   "achievementBackupTitle": "Gardien des progrès",
-  "achievementBackupDescription": "Exportez votre première sauvegarde."
+  "achievementBackupDescription": "Exportez votre première sauvegarde.",
+  "splashTagline": "De petits pas, des progrès épiques",
+  "onboardingWelcomeTitle": "Créez des habitudes durables",
+  "onboardingWelcomeDescription": "Transformez de petites actions quotidiennes en progrès durables et en aventure personnelle.",
+  "continueAction": "Continuer"
 }

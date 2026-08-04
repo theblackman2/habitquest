@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/app.dart';
 import 'package:habitquest/app/localization/locale_controller.dart';
+import 'package:habitquest/app/router.dart';
 import 'package:habitquest/core/database/reference_data_seeder.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,6 +20,11 @@ void main() {
       ProviderScope(
         overrides: [
           referenceDataInitializationProvider.overrideWith((ref) async {}),
+          appRouterProvider.overrideWith((ref) {
+            final router = createAppRouter();
+            ref.onDispose(router.dispose);
+            return router;
+          }),
           localeRepositoryProvider.overrideWithValue(
             _MemoryLocaleRepository(const Locale('fr')),
           ),
