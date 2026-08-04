@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/app.dart';
 import 'package:habitquest/app/localization/locale_controller.dart';
+import 'package:habitquest/core/database/app_database.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -17,6 +18,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          databaseInitializationProvider.overrideWith((ref) async {}),
           localeRepositoryProvider.overrideWithValue(
             _MemoryLocaleRepository(const Locale('fr')),
           ),

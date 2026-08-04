@@ -41,3 +41,9 @@ The bundled Manrope typeface and theme extensions provide shared spacing,
 radii, semantic colors, and motion durations. Reusable controls live under
 `core/presentation/components`; `/components` exposes an internal gallery for
 manual theme, localization, and accessibility review.
+
+Drift owns the normalized SQLite schema and migrations. Domain-facing code uses
+the `LocalDatabase` transaction boundary rather than depending on a concrete
+executor. Logical dates are stored independently from UTC event timestamps,
+foreign keys are enabled on every connection, and reward source keys plus
+habit/date entries are unique for idempotency.

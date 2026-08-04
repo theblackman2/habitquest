@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:habitquest/app/app.dart';
 import 'package:habitquest/app/application.dart';
+import 'package:habitquest/core/database/app_database.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -10,7 +11,14 @@ void main() {
   });
 
   testWidgets('starts with the HabitQuest application shell', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: HabitQuestApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseInitializationProvider.overrideWith((ref) async {}),
+        ],
+        child: const HabitQuestApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Today'), findsWidgets);
@@ -24,7 +32,10 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [appInitializerProvider.overrideWithValue(initializer)],
+        overrides: [
+          databaseInitializationProvider.overrideWith((ref) async {}),
+          appInitializerProvider.overrideWithValue(initializer),
+        ],
         child: const HabitQuestApp(),
       ),
     );
