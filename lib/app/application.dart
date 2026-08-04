@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'localization/locale_controller.dart';
+import 'theme/theme_controller.dart';
 
 /// Initializes application services before the first product screen appears.
 abstract interface class AppInitializer {
@@ -19,6 +20,9 @@ final appInitializerProvider = Provider<AppInitializer>(
 );
 
 final appInitializationProvider = FutureProvider<void>((ref) async {
-  await ref.watch(localeControllerProvider.future);
+  await Future.wait([
+    ref.watch(localeControllerProvider.future),
+    ref.watch(themeControllerProvider.future),
+  ]);
   await ref.read(appInitializerProvider).initialize();
 });

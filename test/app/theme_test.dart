@@ -1,0 +1,79 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:habitquest/app/app.dart';
+import 'package:habitquest/app/theme/app_theme.dart';
+import 'package:habitquest/app/theme/theme_controller.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  testWidgets('applies persisted dark, accent, and reduced-motion settings', (
+    tester,
+  ) async {
+    const settings = AppThemeSettings(
+      mode: ThemeMode.dark,
+      accent: HabitQuestAccent.teal,
+      reducedMotion: true,
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          themeSettingsRepositoryProvider.overrideWithValue(
+            _MemoryThemeRepository(settings),
+          ),
+        ],
+        child: const HabitQuestApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.text('Today').first);
+    expect(Theme.of(context).brightness, Brightness.dark);
+    expect(Theme.of(context).scaffoldBackgroundColor, const Color(0xFF121318));
+    expect(Theme.of(context).colorScheme.primary, isNotNull);
+
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.themeAnimationDuration, Duration.zero);
+  });
+
+  test('persists updated appearance preferences', () async {
+    final repository = _MemoryThemeRepository(const AppThemeSettings());
+    final container = ProviderContainer(
+      overrides: [
+        themeSettingsRepositoryProvider.overrideWithValue(repository),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(themeControllerProvider.future);
+    const updated = AppThemeSettings(
+      mode: ThemeMode.light,
+      accent: HabitQuestAccent.orange,
+      reducedMotion: true,
+    );
+    await container.read(themeControllerProvider.notifier).setSettings(updated);
+
+    expect(repository.savedSettings, updated);
+    expect(container.read(themeControllerProvider).value, updated);
+  });
+}
+
+final class _MemoryThemeRepository implements ThemeSettingsRepository {
+  _MemoryThemeRepository(this._initialSettings);
+
+  final AppThemeSettings _initialSettings;
+  AppThemeSettings? savedSettings;
+
+  @override
+  Future<AppThemeSettings> load() async => _initialSettings;
+
+  @override
+  Future<void> save(AppThemeSettings settings) async {
+    savedSettings = settings;
+  }
+}

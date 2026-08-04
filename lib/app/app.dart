@@ -5,6 +5,8 @@ import '../l10n/app_localizations.dart';
 import 'application.dart';
 import 'localization/locale_controller.dart';
 import 'router.dart';
+import 'theme/app_theme.dart';
+import 'theme/theme_controller.dart';
 
 /// Root widget for the HabitQuest application.
 class HabitQuestApp extends ConsumerWidget {
@@ -14,7 +16,19 @@ class HabitQuestApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final initialization = ref.watch(appInitializationProvider);
     final locale = ref.watch(localeControllerProvider).value;
+    final themeSettings =
+        ref.watch(themeControllerProvider).value ?? const AppThemeSettings();
     final router = ref.watch(appRouterProvider);
+    final lightTheme = buildAppTheme(
+      brightness: Brightness.light,
+      accent: themeSettings.accent,
+      reducedMotion: themeSettings.reducedMotion,
+    );
+    final darkTheme = buildAppTheme(
+      brightness: Brightness.dark,
+      accent: themeSettings.accent,
+      reducedMotion: themeSettings.reducedMotion,
+    );
 
     if (initialization.isLoading) {
       return MaterialApp(
@@ -22,6 +36,9 @@ class HabitQuestApp extends ConsumerWidget {
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        theme: lightTheme,
+        darkTheme: darkTheme,
+        themeMode: themeSettings.mode,
         home: const _InitializationProgress(),
       );
     }
@@ -32,6 +49,9 @@ class HabitQuestApp extends ConsumerWidget {
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        theme: lightTheme,
+        darkTheme: darkTheme,
+        themeMode: themeSettings.mode,
         home: _InitializationError(
           onRetry: () => ref.invalidate(appInitializationProvider),
         ),
@@ -45,10 +65,12 @@ class HabitQuestApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6C5CE7)),
-        useMaterial3: true,
-      ),
+      theme: lightTheme,
+      darkTheme: darkTheme,
+      themeMode: themeSettings.mode,
+      themeAnimationDuration: themeSettings.reducedMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 300),
     );
   }
 }

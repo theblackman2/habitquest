@@ -32,3 +32,7 @@ state, while an application-level error screen handles unknown locations.
 All presentation copy is generated from English and French ARB resources.
 `LocaleController` persists an explicit language selection while a null locale
 continues to follow the device setting.
+
+`ThemeController` persists system/light/dark mode, the selected accent palette,
+and reduced-motion preference. Themes are built from Material 3 color schemes;
+dark mode uses intentionally designed charcoal surfaces rather than inversion.
