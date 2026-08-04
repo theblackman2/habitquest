@@ -175,6 +175,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go home'**
   String get goHome;
+
+  /// No description provided for @componentGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Component gallery'**
+  String get componentGallery;
+
+  /// No description provided for @primaryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary action'**
+  String get primaryAction;
+
+  /// No description provided for @secondaryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary action'**
+  String get secondaryAction;
+
+  /// No description provided for @destructiveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get destructiveAction;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
+
+  /// No description provided for @dailyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily progress'**
+  String get dailyProgress;
+
+  /// No description provided for @experienceProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience progress'**
+  String get experienceProgress;
+
+  /// No description provided for @emptyStateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey starts here'**
+  String get emptyStateTitle;
+
+  /// No description provided for @emptyStateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first habit and start earning XP.'**
+  String get emptyStateDescription;
+
+  /// No description provided for @errorStateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorStateTitle;
+
+  /// No description provided for @errorStateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is safe. Try the action again.'**
+  String get errorStateDescription;
 }
 
 class _AppLocalizationsDelegate

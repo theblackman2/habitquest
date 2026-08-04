@@ -46,4 +46,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goHome => 'Retour à l’accueil';
+
+  @override
+  String get componentGallery => 'Galerie de composants';
+
+  @override
+  String get primaryAction => 'Action principale';
+
+  @override
+  String get secondaryAction => 'Action secondaire';
+
+  @override
+  String get destructiveAction => 'Supprimer';
+
+  @override
+  String get loading => 'Chargement';
+
+  @override
+  String get dailyProgress => 'Progression du jour';
+
+  @override
+  String get experienceProgress => 'Progression de l’expérience';
+
+  @override
+  String get emptyStateTitle => 'Votre aventure commence ici';
+
+  @override
+  String get emptyStateDescription =>
+      'Créez votre première habitude et commencez à gagner de l’XP.';
+
+  @override
+  String get errorStateTitle => 'Un problème est survenu';
+
+  @override
+  String get errorStateDescription =>
+      'Vos données sont en sécurité. Réessayez l’action.';
 }

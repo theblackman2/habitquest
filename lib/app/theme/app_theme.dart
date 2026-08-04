@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'design_tokens.dart';
+
 enum HabitQuestAccent {
   violet(Color(0xFF6C5CE7)),
   teal(Color(0xFF00B894)),
@@ -27,6 +29,13 @@ ThemeData buildAppTheme({
     useMaterial3: true,
     brightness: brightness,
     colorScheme: colorScheme,
+    fontFamily: 'Manrope',
+    extensions: [
+      const AppSpacing(),
+      const AppRadii(),
+      AppMotion.standard(reducedMotion: reducedMotion),
+      HabitQuestPalette.forBrightness(brightness),
+    ],
     scaffoldBackgroundColor: isDark ? const Color(0xFF121318) : null,
     cardTheme: CardThemeData(
       color: isDark ? const Color(0xFF1C1E26) : colorScheme.surface,

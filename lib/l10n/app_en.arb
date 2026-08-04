@@ -12,5 +12,16 @@
   "appStartupError": "HabitQuest could not start.",
   "tryAgain": "Try again",
   "routeUnavailable": "This destination is unavailable.",
-  "goHome": "Go home"
+  "goHome": "Go home",
+  "componentGallery": "Component gallery",
+  "primaryAction": "Primary action",
+  "secondaryAction": "Secondary action",
+  "destructiveAction": "Delete",
+  "loading": "Loading",
+  "dailyProgress": "Daily progress",
+  "experienceProgress": "Experience progress",
+  "emptyStateTitle": "Your journey starts here",
+  "emptyStateDescription": "Create your first habit and start earning XP.",
+  "errorStateTitle": "Something went wrong",
+  "errorStateDescription": "Your data is safe. Try the action again."
 }

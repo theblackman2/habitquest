@@ -12,5 +12,16 @@
   "appStartupError": "HabitQuest n’a pas pu démarrer.",
   "tryAgain": "Réessayer",
   "routeUnavailable": "Cette destination n’est pas disponible.",
-  "goHome": "Retour à l’accueil"
+  "goHome": "Retour à l’accueil",
+  "componentGallery": "Galerie de composants",
+  "primaryAction": "Action principale",
+  "secondaryAction": "Action secondaire",
+  "destructiveAction": "Supprimer",
+  "loading": "Chargement",
+  "dailyProgress": "Progression du jour",
+  "experienceProgress": "Progression de l’expérience",
+  "emptyStateTitle": "Votre aventure commence ici",
+  "emptyStateDescription": "Créez votre première habitude et commencez à gagner de l’XP.",
+  "errorStateTitle": "Un problème est survenu",
+  "errorStateDescription": "Vos données sont en sécurité. Réessayez l’action."
 }

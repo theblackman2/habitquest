@@ -36,3 +36,8 @@ continues to follow the device setting.
 `ThemeController` persists system/light/dark mode, the selected accent palette,
 and reduced-motion preference. Themes are built from Material 3 color schemes;
 dark mode uses intentionally designed charcoal surfaces rather than inversion.
+
+The bundled Manrope typeface and theme extensions provide shared spacing,
+radii, semantic colors, and motion durations. Reusable controls live under
+`core/presentation/components`; `/components` exposes an internal gallery for
+manual theme, localization, and accessibility review.

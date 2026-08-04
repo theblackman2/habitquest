@@ -12,6 +12,7 @@ List<RouteBase> get $appRoutes => [
   $completeHabitRoute,
   $questRoute,
   $errorRoute,
+  $componentGalleryRoute,
 ];
 
 RouteBase get $appShellRoute => StatefulShellRouteData.$route(
@@ -266,6 +267,33 @@ mixin $ErrorRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/error');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $componentGalleryRoute => GoRouteData.$route(
+  path: '/components',
+  hasOverriddenOnExit: false,
+  factory: $ComponentGalleryRoute._fromState,
+);
+
+mixin $ComponentGalleryRoute on GoRouteData {
+  static ComponentGalleryRoute _fromState(GoRouterState state) =>
+      const ComponentGalleryRoute();
+
+  @override
+  String get location => GoRouteData.$location('/components');
 
   @override
   void go(BuildContext context) => context.go(location);

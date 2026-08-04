@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/foundation/presentation/app_navigation_shell.dart';
+import '../features/foundation/presentation/component_gallery_screen.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -192,5 +193,15 @@ class ErrorRoute extends GoRouteData with $ErrorRoute {
       location: state.uri.toString(),
       onGoHome: () => const TodayRoute().go(context),
     );
+  }
+}
+
+@TypedGoRoute<ComponentGalleryRoute>(path: '/components')
+class ComponentGalleryRoute extends GoRouteData with $ComponentGalleryRoute {
+  const ComponentGalleryRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const ComponentGalleryScreen();
   }
 }

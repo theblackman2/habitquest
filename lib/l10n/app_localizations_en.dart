@@ -46,4 +46,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goHome => 'Go home';
+
+  @override
+  String get componentGallery => 'Component gallery';
+
+  @override
+  String get primaryAction => 'Primary action';
+
+  @override
+  String get secondaryAction => 'Secondary action';
+
+  @override
+  String get destructiveAction => 'Delete';
+
+  @override
+  String get loading => 'Loading';
+
+  @override
+  String get dailyProgress => 'Daily progress';
+
+  @override
+  String get experienceProgress => 'Experience progress';
+
+  @override
+  String get emptyStateTitle => 'Your journey starts here';
+
+  @override
+  String get emptyStateDescription =>
+      'Create your first habit and start earning XP.';
+
+  @override
+  String get errorStateTitle => 'Something went wrong';
+
+  @override
+  String get errorStateDescription =>
+      'Your data is safe. Try the action again.';
 }
