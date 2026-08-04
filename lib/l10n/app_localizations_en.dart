@@ -81,4 +81,73 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorStateDescription =>
       'Your data is safe. Try the action again.';
+
+  @override
+  String get categoryHealth => 'Health';
+
+  @override
+  String get categoryFitness => 'Fitness';
+
+  @override
+  String get categoryStudy => 'Study';
+
+  @override
+  String get categoryWork => 'Work';
+
+  @override
+  String get categoryPersonal => 'Personal';
+
+  @override
+  String get categoryFinance => 'Finance';
+
+  @override
+  String get categoryMindfulness => 'Mindfulness';
+
+  @override
+  String get categorySocial => 'Social';
+
+  @override
+  String get categoryCreativity => 'Creativity';
+
+  @override
+  String get categoryOther => 'Other';
+
+  @override
+  String get achievementFirstStepTitle => 'First Step';
+
+  @override
+  String get achievementFirstStepDescription => 'Complete your first habit.';
+
+  @override
+  String get achievementThreeDayTitle => 'Three-Day Streak';
+
+  @override
+  String get achievementThreeDayDescription =>
+      'Maintain a habit for three scheduled occurrences.';
+
+  @override
+  String get achievementSevenDayTitle => 'Seven-Day Streak';
+
+  @override
+  String get achievementSevenDayDescription =>
+      'Maintain a habit for seven scheduled occurrences.';
+
+  @override
+  String get achievementPerfectDayTitle => 'First Perfect Day';
+
+  @override
+  String get achievementPerfectDayDescription =>
+      'Complete every habit scheduled for one day.';
+
+  @override
+  String get achievementLevelFiveTitle => 'Growing Stronger';
+
+  @override
+  String get achievementLevelFiveDescription => 'Reach level 5.';
+
+  @override
+  String get achievementBackupTitle => 'Progress Keeper';
+
+  @override
+  String get achievementBackupDescription => 'Export your first backup.';
 }

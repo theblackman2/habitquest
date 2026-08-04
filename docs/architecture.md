@@ -47,3 +47,8 @@ the `LocalDatabase` transaction boundary rather than depending on a concrete
 executor. Logical dates are stored independently from UTC event timestamps,
 foreign keys are enabled on every connection, and reward source keys plus
 habit/date entries are unique for idempotency.
+
+UTC time and UUID generation are injectable so scheduling and transactions can
+be deterministic in tests. Local diagnostics emit stable event codes, redact
+unapproved metadata, and become a no-op in release builds. Versioned reference
+data seeds localized system categories and achievement definitions exactly once.

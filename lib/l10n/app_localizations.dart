@@ -241,6 +241,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your data is safe. Try the action again.'**
   String get errorStateDescription;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get categoryHealth;
+
+  /// No description provided for @categoryFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness'**
+  String get categoryFitness;
+
+  /// No description provided for @categoryStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get categoryStudy;
+
+  /// No description provided for @categoryWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get categoryWork;
+
+  /// No description provided for @categoryPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get categoryPersonal;
+
+  /// No description provided for @categoryFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get categoryFinance;
+
+  /// No description provided for @categoryMindfulness.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindfulness'**
+  String get categoryMindfulness;
+
+  /// No description provided for @categorySocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social'**
+  String get categorySocial;
+
+  /// No description provided for @categoryCreativity.
+  ///
+  /// In en, this message translates to:
+  /// **'Creativity'**
+  String get categoryCreativity;
+
+  /// No description provided for @categoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get categoryOther;
+
+  /// No description provided for @achievementFirstStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First Step'**
+  String get achievementFirstStepTitle;
+
+  /// No description provided for @achievementFirstStepDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your first habit.'**
+  String get achievementFirstStepDescription;
+
+  /// No description provided for @achievementThreeDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three-Day Streak'**
+  String get achievementThreeDayTitle;
+
+  /// No description provided for @achievementThreeDayDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintain a habit for three scheduled occurrences.'**
+  String get achievementThreeDayDescription;
+
+  /// No description provided for @achievementSevenDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven-Day Streak'**
+  String get achievementSevenDayTitle;
+
+  /// No description provided for @achievementSevenDayDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintain a habit for seven scheduled occurrences.'**
+  String get achievementSevenDayDescription;
+
+  /// No description provided for @achievementPerfectDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First Perfect Day'**
+  String get achievementPerfectDayTitle;
+
+  /// No description provided for @achievementPerfectDayDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete every habit scheduled for one day.'**
+  String get achievementPerfectDayDescription;
+
+  /// No description provided for @achievementLevelFiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Growing Stronger'**
+  String get achievementLevelFiveTitle;
+
+  /// No description provided for @achievementLevelFiveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach level 5.'**
+  String get achievementLevelFiveDescription;
+
+  /// No description provided for @achievementBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress Keeper'**
+  String get achievementBackupTitle;
+
+  /// No description provided for @achievementBackupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your first backup.'**
+  String get achievementBackupDescription;
 }
 
 class _AppLocalizationsDelegate

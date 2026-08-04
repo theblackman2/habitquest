@@ -81,4 +81,75 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get errorStateDescription =>
       'Vos données sont en sécurité. Réessayez l’action.';
+
+  @override
+  String get categoryHealth => 'Santé';
+
+  @override
+  String get categoryFitness => 'Forme physique';
+
+  @override
+  String get categoryStudy => 'Études';
+
+  @override
+  String get categoryWork => 'Travail';
+
+  @override
+  String get categoryPersonal => 'Personnel';
+
+  @override
+  String get categoryFinance => 'Finances';
+
+  @override
+  String get categoryMindfulness => 'Pleine conscience';
+
+  @override
+  String get categorySocial => 'Social';
+
+  @override
+  String get categoryCreativity => 'Créativité';
+
+  @override
+  String get categoryOther => 'Autre';
+
+  @override
+  String get achievementFirstStepTitle => 'Premier pas';
+
+  @override
+  String get achievementFirstStepDescription =>
+      'Terminez votre première habitude.';
+
+  @override
+  String get achievementThreeDayTitle => 'Série de trois jours';
+
+  @override
+  String get achievementThreeDayDescription =>
+      'Maintenez une habitude pendant trois occurrences prévues.';
+
+  @override
+  String get achievementSevenDayTitle => 'Série de sept jours';
+
+  @override
+  String get achievementSevenDayDescription =>
+      'Maintenez une habitude pendant sept occurrences prévues.';
+
+  @override
+  String get achievementPerfectDayTitle => 'Première journée parfaite';
+
+  @override
+  String get achievementPerfectDayDescription =>
+      'Terminez toutes les habitudes prévues pour une journée.';
+
+  @override
+  String get achievementLevelFiveTitle => 'Toujours plus fort';
+
+  @override
+  String get achievementLevelFiveDescription => 'Atteignez le niveau 5.';
+
+  @override
+  String get achievementBackupTitle => 'Gardien des progrès';
+
+  @override
+  String get achievementBackupDescription =>
+      'Exportez votre première sauvegarde.';
 }
