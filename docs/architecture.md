@@ -52,3 +52,7 @@ UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
 unapproved metadata, and become a no-op in release builds. Versioned reference
 data seeds localized system categories and achievement definitions exactly once.
+
+Flutter 3.44.7 is pinned for repeatable generation. `tool/validate.sh` is the
+single local and CI entry point for dependency resolution, localization and
+Drift/route generation, formatting verification, analysis, and tests.

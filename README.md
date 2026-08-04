@@ -22,3 +22,9 @@ flutter pub get
 flutter analyze
 flutter test
 ```
+
+Run the same generation, formatting, analyzer, and test gate used by CI:
+
+```sh
+./tool/validate.sh
+```
