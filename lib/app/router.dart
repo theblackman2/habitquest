@@ -11,6 +11,7 @@ import '../features/onboarding/presentation/onboarding_first_habit_screen.dart';
 import '../features/onboarding/presentation/onboarding_preferences_screen.dart';
 import '../features/onboarding/presentation/onboarding_reminder_screen.dart';
 import '../features/onboarding/presentation/splash_screen.dart';
+import '../features/settings/presentation/settings_screen.dart';
 import '../l10n/app_localizations.dart';
 
 part 'router.g.dart';
@@ -219,10 +220,7 @@ class ProfileRoute extends GoRouteData with $ProfileRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return FoundationDestinationScreen(
-      title: AppLocalizations.of(context).profile,
-      icon: Icons.person_rounded,
-    );
+    return const SettingsScreen();
   }
 }
 

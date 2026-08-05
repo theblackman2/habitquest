@@ -95,5 +95,15 @@
   "firstHabitDescription": "Créez une petite habitude maintenant, ou explorez HabitQuest et ajoutez-la quand vous serez prêt.",
   "firstHabitTip": "Une habitude de deux minutes est un excellent point de départ.",
   "createFirstHabit": "Créer ma première habitude",
-  "exploreFirst": "Explorer d'abord"
+  "exploreFirst": "Explorer d'abord",
+  "settingsTitle": "Paramètres",
+  "reducedMotionTitle": "Réduire les animations",
+  "reducedMotionDescription": "Utiliser des transitions immédiates et moins d'animations.",
+  "habitPreferencesTitle": "Préférences des habitudes",
+  "historicalEditingTitle": "Modifier les entrées passées",
+  "historicalEditingDescription": "Définit jusqu'à quelle date les suivis peuvent être modifiés.",
+  "lastSevenDays": "7 derniers jours",
+  "allHistory": "Tout l'historique",
+  "historicalEditingDisabled": "Ne pas autoriser",
+  "localDataPrivacyNote": "Vos paramètres et vos habitudes restent sur cet appareil, sauf si vous choisissez de les exporter."
 }

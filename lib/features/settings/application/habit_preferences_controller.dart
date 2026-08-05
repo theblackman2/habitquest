@@ -3,11 +3,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 enum WeekStart { monday, sunday }
 
+enum HistoricalEditingWindow { lastSevenDays, allHistory, disabled }
+
 final class HabitPreferences {
   const HabitPreferences({
     this.weekStart = WeekStart.monday,
     this.dailyReminderEnabled = false,
     this.dailyReminderMinuteOfDay = 20 * 60,
+    this.historicalEditingWindow = HistoricalEditingWindow.lastSevenDays,
   }) : assert(
          dailyReminderMinuteOfDay >= 0 && dailyReminderMinuteOfDay < 24 * 60,
        );
@@ -15,17 +18,21 @@ final class HabitPreferences {
   final WeekStart weekStart;
   final bool dailyReminderEnabled;
   final int dailyReminderMinuteOfDay;
+  final HistoricalEditingWindow historicalEditingWindow;
 
   HabitPreferences copyWith({
     WeekStart? weekStart,
     bool? dailyReminderEnabled,
     int? dailyReminderMinuteOfDay,
+    HistoricalEditingWindow? historicalEditingWindow,
   }) {
     return HabitPreferences(
       weekStart: weekStart ?? this.weekStart,
       dailyReminderEnabled: dailyReminderEnabled ?? this.dailyReminderEnabled,
       dailyReminderMinuteOfDay:
           dailyReminderMinuteOfDay ?? this.dailyReminderMinuteOfDay,
+      historicalEditingWindow:
+          historicalEditingWindow ?? this.historicalEditingWindow,
     );
   }
 
@@ -34,12 +41,17 @@ final class HabitPreferences {
     return other is HabitPreferences &&
         other.weekStart == weekStart &&
         other.dailyReminderEnabled == dailyReminderEnabled &&
-        other.dailyReminderMinuteOfDay == dailyReminderMinuteOfDay;
+        other.dailyReminderMinuteOfDay == dailyReminderMinuteOfDay &&
+        other.historicalEditingWindow == historicalEditingWindow;
   }
 
   @override
-  int get hashCode =>
-      Object.hash(weekStart, dailyReminderEnabled, dailyReminderMinuteOfDay);
+  int get hashCode => Object.hash(
+    weekStart,
+    dailyReminderEnabled,
+    dailyReminderMinuteOfDay,
+    historicalEditingWindow,
+  );
 }
 
 abstract interface class HabitPreferencesRepository {
@@ -53,6 +65,7 @@ final class SharedPreferencesHabitPreferencesRepository
   static const _weekStartKey = 'week_start';
   static const _dailyReminderEnabledKey = 'daily_reminder_enabled';
   static const _dailyReminderMinuteKey = 'daily_reminder_minute';
+  static const _historicalEditingWindowKey = 'historical_editing_window';
 
   @override
   Future<HabitPreferences> load() async {
@@ -67,6 +80,11 @@ final class SharedPreferencesHabitPreferencesRepository
           preferences.getBool(_dailyReminderEnabledKey) ?? false,
       dailyReminderMinuteOfDay:
           preferences.getInt(_dailyReminderMinuteKey) ?? 20 * 60,
+      historicalEditingWindow: HistoricalEditingWindow.values.firstWhere(
+        (value) =>
+            value.name == preferences.getString(_historicalEditingWindowKey),
+        orElse: () => HistoricalEditingWindow.lastSevenDays,
+      ),
     );
   }
 
@@ -82,6 +100,10 @@ final class SharedPreferencesHabitPreferencesRepository
       storage.setInt(
         _dailyReminderMinuteKey,
         preferences.dailyReminderMinuteOfDay,
+      ),
+      storage.setString(
+        _historicalEditingWindowKey,
+        preferences.historicalEditingWindow.name,
       ),
     ]);
   }
@@ -117,6 +139,15 @@ final class HabitPreferencesController extends AsyncNotifier<HabitPreferences> {
         dailyReminderEnabled: enabled,
         dailyReminderMinuteOfDay: minuteOfDay,
       ),
+    );
+  }
+
+  Future<void> setHistoricalEditingWindow(
+    HistoricalEditingWindow historicalEditingWindow,
+  ) async {
+    final current = state.value ?? const HabitPreferences();
+    await _persist(
+      current.copyWith(historicalEditingWindow: historicalEditingWindow),
     );
   }
 

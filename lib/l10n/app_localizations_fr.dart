@@ -295,4 +295,37 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exploreFirst => 'Explorer d\'abord';
+
+  @override
+  String get settingsTitle => 'Paramètres';
+
+  @override
+  String get reducedMotionTitle => 'Réduire les animations';
+
+  @override
+  String get reducedMotionDescription =>
+      'Utiliser des transitions immédiates et moins d\'animations.';
+
+  @override
+  String get habitPreferencesTitle => 'Préférences des habitudes';
+
+  @override
+  String get historicalEditingTitle => 'Modifier les entrées passées';
+
+  @override
+  String get historicalEditingDescription =>
+      'Définit jusqu\'à quelle date les suivis peuvent être modifiés.';
+
+  @override
+  String get lastSevenDays => '7 derniers jours';
+
+  @override
+  String get allHistory => 'Tout l\'historique';
+
+  @override
+  String get historicalEditingDisabled => 'Ne pas autoriser';
+
+  @override
+  String get localDataPrivacyNote =>
+      'Vos paramètres et vos habitudes restent sur cet appareil, sauf si vous choisissez de les exporter.';
 }

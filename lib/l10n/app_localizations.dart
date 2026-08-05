@@ -631,6 +631,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Explore first'**
   String get exploreFirst;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @reducedMotionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce motion'**
+  String get reducedMotionTitle;
+
+  /// No description provided for @reducedMotionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Use immediate transitions and fewer animations.'**
+  String get reducedMotionDescription;
+
+  /// No description provided for @habitPreferencesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit preferences'**
+  String get habitPreferencesTitle;
+
+  /// No description provided for @historicalEditingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit past entries'**
+  String get historicalEditingTitle;
+
+  /// No description provided for @historicalEditingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls how far back completion records can be changed.'**
+  String get historicalEditingDescription;
+
+  /// No description provided for @lastSevenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get lastSevenDays;
+
+  /// No description provided for @allHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'All history'**
+  String get allHistory;
+
+  /// No description provided for @historicalEditingDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not allow'**
+  String get historicalEditingDisabled;
+
+  /// No description provided for @localDataPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your settings and habit data stay on this device unless you explicitly export them.'**
+  String get localDataPrivacyNote;
 }
 
 class _AppLocalizationsDelegate

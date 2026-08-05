@@ -95,5 +95,15 @@
   "firstHabitDescription": "Create one small habit now, or explore HabitQuest and add it when you are ready.",
   "firstHabitTip": "A habit that takes two minutes is a great place to start.",
   "createFirstHabit": "Create my first habit",
-  "exploreFirst": "Explore first"
+  "exploreFirst": "Explore first",
+  "settingsTitle": "Settings",
+  "reducedMotionTitle": "Reduce motion",
+  "reducedMotionDescription": "Use immediate transitions and fewer animations.",
+  "habitPreferencesTitle": "Habit preferences",
+  "historicalEditingTitle": "Edit past entries",
+  "historicalEditingDescription": "Controls how far back completion records can be changed.",
+  "lastSevenDays": "Last 7 days",
+  "allHistory": "All history",
+  "historicalEditingDisabled": "Do not allow",
+  "localDataPrivacyNote": "Your settings and habit data stay on this device unless you explicitly export them."
 }
