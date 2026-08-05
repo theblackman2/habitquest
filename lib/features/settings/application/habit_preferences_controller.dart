@@ -4,21 +4,42 @@ import 'package:shared_preferences/shared_preferences.dart';
 enum WeekStart { monday, sunday }
 
 final class HabitPreferences {
-  const HabitPreferences({this.weekStart = WeekStart.monday});
+  const HabitPreferences({
+    this.weekStart = WeekStart.monday,
+    this.dailyReminderEnabled = false,
+    this.dailyReminderMinuteOfDay = 20 * 60,
+  }) : assert(
+         dailyReminderMinuteOfDay >= 0 && dailyReminderMinuteOfDay < 24 * 60,
+       );
 
   final WeekStart weekStart;
+  final bool dailyReminderEnabled;
+  final int dailyReminderMinuteOfDay;
 
-  HabitPreferences copyWith({WeekStart? weekStart}) {
-    return HabitPreferences(weekStart: weekStart ?? this.weekStart);
+  HabitPreferences copyWith({
+    WeekStart? weekStart,
+    bool? dailyReminderEnabled,
+    int? dailyReminderMinuteOfDay,
+  }) {
+    return HabitPreferences(
+      weekStart: weekStart ?? this.weekStart,
+      dailyReminderEnabled: dailyReminderEnabled ?? this.dailyReminderEnabled,
+      dailyReminderMinuteOfDay:
+          dailyReminderMinuteOfDay ?? this.dailyReminderMinuteOfDay,
+    );
   }
 
   @override
   bool operator ==(Object other) {
-    return other is HabitPreferences && other.weekStart == weekStart;
+    return other is HabitPreferences &&
+        other.weekStart == weekStart &&
+        other.dailyReminderEnabled == dailyReminderEnabled &&
+        other.dailyReminderMinuteOfDay == dailyReminderMinuteOfDay;
   }
 
   @override
-  int get hashCode => weekStart.hashCode;
+  int get hashCode =>
+      Object.hash(weekStart, dailyReminderEnabled, dailyReminderMinuteOfDay);
 }
 
 abstract interface class HabitPreferencesRepository {
@@ -30,6 +51,8 @@ abstract interface class HabitPreferencesRepository {
 final class SharedPreferencesHabitPreferencesRepository
     implements HabitPreferencesRepository {
   static const _weekStartKey = 'week_start';
+  static const _dailyReminderEnabledKey = 'daily_reminder_enabled';
+  static const _dailyReminderMinuteKey = 'daily_reminder_minute';
 
   @override
   Future<HabitPreferences> load() async {
@@ -40,13 +63,27 @@ final class SharedPreferencesHabitPreferencesRepository
         (value) => value.name == stored,
         orElse: () => WeekStart.monday,
       ),
+      dailyReminderEnabled:
+          preferences.getBool(_dailyReminderEnabledKey) ?? false,
+      dailyReminderMinuteOfDay:
+          preferences.getInt(_dailyReminderMinuteKey) ?? 20 * 60,
     );
   }
 
   @override
   Future<void> save(HabitPreferences preferences) async {
     final storage = await SharedPreferences.getInstance();
-    await storage.setString(_weekStartKey, preferences.weekStart.name);
+    await Future.wait([
+      storage.setString(_weekStartKey, preferences.weekStart.name),
+      storage.setBool(
+        _dailyReminderEnabledKey,
+        preferences.dailyReminderEnabled,
+      ),
+      storage.setInt(
+        _dailyReminderMinuteKey,
+        preferences.dailyReminderMinuteOfDay,
+      ),
+    ]);
   }
 }
 
@@ -67,7 +104,23 @@ final class HabitPreferencesController extends AsyncNotifier<HabitPreferences> {
 
   Future<void> setWeekStart(WeekStart weekStart) async {
     final current = state.value ?? const HabitPreferences();
-    final updated = current.copyWith(weekStart: weekStart);
+    await _persist(current.copyWith(weekStart: weekStart));
+  }
+
+  Future<void> setDailyReminder({
+    required bool enabled,
+    int? minuteOfDay,
+  }) async {
+    final current = state.value ?? const HabitPreferences();
+    await _persist(
+      current.copyWith(
+        dailyReminderEnabled: enabled,
+        dailyReminderMinuteOfDay: minuteOfDay,
+      ),
+    );
+  }
+
+  Future<void> _persist(HabitPreferences updated) async {
     final previous = state;
     state = AsyncData(updated);
     try {

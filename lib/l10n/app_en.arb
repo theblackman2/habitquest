@@ -81,5 +81,14 @@
   "@accentColorOption": {"placeholders": {"color": {"type": "String"}}},
   "weekStartsOn": "Week starts on",
   "monday": "Monday",
-  "sunday": "Sunday"
+  "sunday": "Sunday",
+  "reminderSetupTitle": "Daily reminder",
+  "reminderSetupHeadline": "A gentle nudge, when you want it",
+  "reminderSetupDescription": "HabitQuest works fully without notifications. Enable a daily reminder only if it helps your routine.",
+  "dailyReminder": "Remind me each day",
+  "dailyReminderDescription": "A local notification summarizes what remains.",
+  "reminderTime": "Reminder time",
+  "notificationPermissionTitle": "You stay in control",
+  "notificationPermissionEducation": "System permission is requested only when a reminder is ready to be scheduled. If you decline, every tracking feature still works.",
+  "notNow": "Not now"
 }

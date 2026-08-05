@@ -547,6 +547,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sunday'**
   String get sunday;
+
+  /// No description provided for @reminderSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get reminderSetupTitle;
+
+  /// No description provided for @reminderSetupHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle nudge, when you want it'**
+  String get reminderSetupHeadline;
+
+  /// No description provided for @reminderSetupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'HabitQuest works fully without notifications. Enable a daily reminder only if it helps your routine.'**
+  String get reminderSetupDescription;
+
+  /// No description provided for @dailyReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me each day'**
+  String get dailyReminder;
+
+  /// No description provided for @dailyReminderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A local notification summarizes what remains.'**
+  String get dailyReminderDescription;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get reminderTime;
+
+  /// No description provided for @notificationPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You stay in control'**
+  String get notificationPermissionTitle;
+
+  /// No description provided for @notificationPermissionEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'System permission is requested only when a reminder is ready to be scheduled. If you decline, every tracking feature still works.'**
+  String get notificationPermissionEducation;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
 }
 
 class _AppLocalizationsDelegate

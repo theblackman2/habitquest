@@ -81,5 +81,14 @@
   "@accentColorOption": {"placeholders": {"color": {"type": "String"}}},
   "weekStartsOn": "La semaine commence le",
   "monday": "Lundi",
-  "sunday": "Dimanche"
+  "sunday": "Dimanche",
+  "reminderSetupTitle": "Rappel quotidien",
+  "reminderSetupHeadline": "Un rappel en douceur, si vous le souhaitez",
+  "reminderSetupDescription": "HabitQuest fonctionne entièrement sans notifications. Activez un rappel quotidien seulement s’il vous aide.",
+  "dailyReminder": "Me rappeler chaque jour",
+  "dailyReminderDescription": "Une notification locale résume ce qu’il reste à faire.",
+  "reminderTime": "Heure du rappel",
+  "notificationPermissionTitle": "Vous gardez le contrôle",
+  "notificationPermissionEducation": "L’autorisation système est demandée uniquement lorsqu’un rappel doit être programmé. En cas de refus, toutes les fonctions de suivi restent disponibles.",
+  "notNow": "Pas maintenant"
 }

@@ -247,4 +247,35 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sunday => 'Dimanche';
+
+  @override
+  String get reminderSetupTitle => 'Rappel quotidien';
+
+  @override
+  String get reminderSetupHeadline =>
+      'Un rappel en douceur, si vous le souhaitez';
+
+  @override
+  String get reminderSetupDescription =>
+      'HabitQuest fonctionne entièrement sans notifications. Activez un rappel quotidien seulement s’il vous aide.';
+
+  @override
+  String get dailyReminder => 'Me rappeler chaque jour';
+
+  @override
+  String get dailyReminderDescription =>
+      'Une notification locale résume ce qu’il reste à faire.';
+
+  @override
+  String get reminderTime => 'Heure du rappel';
+
+  @override
+  String get notificationPermissionTitle => 'Vous gardez le contrôle';
+
+  @override
+  String get notificationPermissionEducation =>
+      'L’autorisation système est demandée uniquement lorsqu’un rappel doit être programmé. En cas de refus, toutes les fonctions de suivi restent disponibles.';
+
+  @override
+  String get notNow => 'Pas maintenant';
 }

@@ -7,6 +7,7 @@ import '../features/foundation/presentation/component_gallery_screen.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
 import '../features/onboarding/presentation/onboarding_intro_flow.dart';
 import '../features/onboarding/presentation/onboarding_preferences_screen.dart';
+import '../features/onboarding/presentation/onboarding_reminder_screen.dart';
 import '../features/onboarding/presentation/splash_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -60,6 +61,19 @@ class OnboardingPreferencesRoute extends GoRouteData
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return OnboardingPreferencesScreen(
+      onContinue: () => const OnboardingReminderRoute().go(context),
+    );
+  }
+}
+
+@TypedGoRoute<OnboardingReminderRoute>(path: '/onboarding/reminder')
+class OnboardingReminderRoute extends GoRouteData
+    with $OnboardingReminderRoute {
+  const OnboardingReminderRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return OnboardingReminderScreen(
       onContinue: () => const TodayRoute().go(context),
     );
   }
