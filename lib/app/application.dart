@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/database/reference_data_seeder.dart';
+import '../features/settings/application/habit_preferences_controller.dart';
 import 'localization/locale_controller.dart';
 import 'theme/theme_controller.dart';
 
@@ -25,6 +26,7 @@ final appInitializationProvider = FutureProvider<void>((ref) async {
     ref.watch(localeControllerProvider.future),
     ref.watch(themeControllerProvider.future),
     ref.watch(referenceDataInitializationProvider.future),
+    ref.watch(habitPreferencesControllerProvider.future),
   ]);
   await ref.read(appInitializerProvider).initialize();
 });

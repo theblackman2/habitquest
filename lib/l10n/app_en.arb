@@ -65,5 +65,21 @@
       "current": {"type": "int"},
       "total": {"type": "int"}
     }
-  }
+  },
+  "personalizeTitle": "Make HabitQuest yours",
+  "personalizeDescription": "Choose how your quest looks and how weeks are organized. You can change these later.",
+  "languageTitle": "Language",
+  "followDevice": "Device",
+  "english": "English",
+  "french": "French",
+  "appearanceTitle": "Appearance",
+  "followSystem": "System",
+  "lightMode": "Light",
+  "darkMode": "Dark",
+  "accentColor": "Accent color",
+  "accentColorOption": "{color} accent",
+  "@accentColorOption": {"placeholders": {"color": {"type": "String"}}},
+  "weekStartsOn": "Week starts on",
+  "monday": "Monday",
+  "sunday": "Sunday"
 }

@@ -199,4 +199,52 @@ class AppLocalizationsFr extends AppLocalizations {
   String onboardingStep(int current, int total) {
     return 'Étape $current sur $total';
   }
+
+  @override
+  String get personalizeTitle => 'Personnalisez HabitQuest';
+
+  @override
+  String get personalizeDescription =>
+      'Choisissez l’apparence de votre quête et l’organisation des semaines. Vous pourrez modifier ces choix plus tard.';
+
+  @override
+  String get languageTitle => 'Langue';
+
+  @override
+  String get followDevice => 'Appareil';
+
+  @override
+  String get english => 'Anglais';
+
+  @override
+  String get french => 'Français';
+
+  @override
+  String get appearanceTitle => 'Apparence';
+
+  @override
+  String get followSystem => 'Système';
+
+  @override
+  String get lightMode => 'Clair';
+
+  @override
+  String get darkMode => 'Sombre';
+
+  @override
+  String get accentColor => 'Couleur d’accent';
+
+  @override
+  String accentColorOption(String color) {
+    return 'Accent $color';
+  }
+
+  @override
+  String get weekStartsOn => 'La semaine commence le';
+
+  @override
+  String get monday => 'Lundi';
+
+  @override
+  String get sunday => 'Dimanche';
 }

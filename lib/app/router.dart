@@ -6,6 +6,7 @@ import '../features/foundation/presentation/app_navigation_shell.dart';
 import '../features/foundation/presentation/component_gallery_screen.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
 import '../features/onboarding/presentation/onboarding_intro_flow.dart';
+import '../features/onboarding/presentation/onboarding_preferences_screen.dart';
 import '../features/onboarding/presentation/splash_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -45,8 +46,21 @@ class OnboardingRoute extends GoRouteData with $OnboardingRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return OnboardingIntroFlow(
-      onFinished: () => const TodayRoute().go(context),
+      onFinished: () => const OnboardingPreferencesRoute().go(context),
       onSkip: () => const TodayRoute().go(context),
+    );
+  }
+}
+
+@TypedGoRoute<OnboardingPreferencesRoute>(path: '/onboarding/preferences')
+class OnboardingPreferencesRoute extends GoRouteData
+    with $OnboardingPreferencesRoute {
+  const OnboardingPreferencesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return OnboardingPreferencesScreen(
+      onContinue: () => const TodayRoute().go(context),
     );
   }
 }
