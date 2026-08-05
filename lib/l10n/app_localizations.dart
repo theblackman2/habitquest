@@ -1063,6 +1063,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo entry'**
   String get undoEntry;
+
+  /// No description provided for @pauseHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause habit'**
+  String get pauseHabit;
+
+  /// No description provided for @resumeHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume habit'**
+  String get resumeHabit;
+
+  /// No description provided for @archiveHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive habit'**
+  String get archiveHabit;
+
+  /// No description provided for @restoreHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore habit'**
+  String get restoreHabit;
+
+  /// No description provided for @deleteHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete habit'**
+  String get deleteHabit;
+
+  /// No description provided for @deleteHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this habit?'**
+  String get deleteHabitTitle;
+
+  /// No description provided for @deleteHabitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The habit is removed from your active lists. You can undo immediately.'**
+  String get deleteHabitDescription;
+
+  /// No description provided for @habitDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit deleted.'**
+  String get habitDeleted;
+
+  /// No description provided for @undoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undoAction;
 }
 
 class _AppLocalizationsDelegate

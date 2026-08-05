@@ -519,4 +519,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get undoEntry => 'Undo entry';
+
+  @override
+  String get pauseHabit => 'Pause habit';
+
+  @override
+  String get resumeHabit => 'Resume habit';
+
+  @override
+  String get archiveHabit => 'Archive habit';
+
+  @override
+  String get restoreHabit => 'Restore habit';
+
+  @override
+  String get deleteHabit => 'Delete habit';
+
+  @override
+  String get deleteHabitTitle => 'Delete this habit?';
+
+  @override
+  String get deleteHabitDescription =>
+      'The habit is removed from your active lists. You can undo immediately.';
+
+  @override
+  String get habitDeleted => 'Habit deleted.';
+
+  @override
+  String get undoAction => 'Undo';
 }

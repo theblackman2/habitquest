@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../application/habit_services.dart';
 import '../domain/habit_models.dart';
 import 'habit_entry_actions.dart';
+import 'habit_lifecycle_actions.dart';
 
 class AvoidanceHabitFormScreen extends ConsumerStatefulWidget {
   const AvoidanceHabitFormScreen({
@@ -135,6 +136,11 @@ class _AvoidanceFormState extends ConsumerState<AvoidanceHabitFormScreen> {
               HabitEntryActionsButton(
                 habitId: widget.initial!.habit.id,
                 date: ref.watch(currentLocalDateProvider),
+              ),
+            if (widget.initial != null)
+              HabitLifecycleActions(
+                habit: widget.initial!.habit,
+                onChanged: widget.onSaved,
               ),
           ],
         ),

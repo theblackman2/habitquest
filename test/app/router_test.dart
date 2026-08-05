@@ -63,6 +63,21 @@ Widget _testApplication(GoRouter router) {
 
 final class _EmptyHabitRepository implements HabitRepository {
   @override
+  Future<void> pauseHabit(HabitPausePeriod pause, DateTime updatedAt) =>
+      throw UnimplementedError();
+  @override
+  Future<void> resumeHabit(
+    String habitId,
+    LocalDate resumeDate,
+    DateTime updatedAt,
+  ) => throw UnimplementedError();
+  @override
+  Future<void> setHabitStatus(
+    String habitId,
+    HabitStatus status,
+    DateTime updatedAt,
+  ) => throw UnimplementedError();
+  @override
   Future<void> deleteEntry(
     String habitId,
     LocalDate logicalDate,

@@ -525,4 +525,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get undoEntry => 'Annuler l\'entrée';
+
+  @override
+  String get pauseHabit => 'Mettre l\'habitude en pause';
+
+  @override
+  String get resumeHabit => 'Reprendre l\'habitude';
+
+  @override
+  String get archiveHabit => 'Archiver l\'habitude';
+
+  @override
+  String get restoreHabit => 'Restaurer l\'habitude';
+
+  @override
+  String get deleteHabit => 'Supprimer l\'habitude';
+
+  @override
+  String get deleteHabitTitle => 'Supprimer cette habitude ?';
+
+  @override
+  String get deleteHabitDescription =>
+      'L\'habitude est retirée des listes actives. Vous pouvez annuler immédiatement.';
+
+  @override
+  String get habitDeleted => 'Habitude supprimée.';
+
+  @override
+  String get undoAction => 'Annuler';
 }

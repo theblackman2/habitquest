@@ -84,6 +84,20 @@ final class _MemoryTimerRepository implements TimerSessionRepository {
 
 final class _TimedHabitRepository implements HabitRepository {
   @override
+  Future<void> pauseHabit(HabitPausePeriod pause, DateTime updatedAt) async {}
+  @override
+  Future<void> resumeHabit(
+    String habitId,
+    LocalDate resumeDate,
+    DateTime updatedAt,
+  ) async {}
+  @override
+  Future<void> setHabitStatus(
+    String habitId,
+    HabitStatus status,
+    DateTime updatedAt,
+  ) async {}
+  @override
   Future<void> deleteEntry(
     String habitId,
     LocalDate logicalDate,

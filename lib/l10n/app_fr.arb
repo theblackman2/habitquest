@@ -169,5 +169,14 @@
   "skipEntry": "Ignorer",
   "markFailed": "Marquer comme manquée",
   "saveNote": "Enregistrer la note",
-  "undoEntry": "Annuler l'entrée"
+  "undoEntry": "Annuler l'entrée",
+  "pauseHabit": "Mettre l'habitude en pause",
+  "resumeHabit": "Reprendre l'habitude",
+  "archiveHabit": "Archiver l'habitude",
+  "restoreHabit": "Restaurer l'habitude",
+  "deleteHabit": "Supprimer l'habitude",
+  "deleteHabitTitle": "Supprimer cette habitude ?",
+  "deleteHabitDescription": "L'habitude est retirée des listes actives. Vous pouvez annuler immédiatement.",
+  "habitDeleted": "Habitude supprimée.",
+  "undoAction": "Annuler"
 }

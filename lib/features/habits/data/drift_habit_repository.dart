@@ -109,6 +109,98 @@ final class DriftHabitRepository implements domain.HabitRepository {
     });
   }
 
+  @override
+  Future<void> pauseHabit(domain.HabitPausePeriod pause, DateTime updatedAt) {
+    return database.transaction(() async {
+      final open =
+          await (database.select(database.habitPausePeriods)..where(
+                (row) =>
+                    row.habitId.equals(pause.habitId) & row.endDate.isNull(),
+              ))
+              .getSingleOrNull();
+      if (open != null) throw StateError('Habit is already paused');
+      await database
+          .into(database.habitPausePeriods)
+          .insert(
+            db.HabitPausePeriodsCompanion.insert(
+              id: pause.id,
+              habitId: pause.habitId,
+              startDate: pause.startDate.toIso8601String(),
+              createdAt: Value(pause.createdAt),
+            ),
+          );
+      await (database.update(
+        database.habits,
+      )..where((row) => row.id.equals(pause.habitId))).write(
+        db.HabitsCompanion(
+          status: Value(domain.HabitStatus.paused.name),
+          updatedAt: Value(updatedAt),
+        ),
+      );
+    });
+  }
+
+  @override
+  Future<void> resumeHabit(
+    String habitId,
+    domain.LocalDate resumeDate,
+    DateTime updatedAt,
+  ) {
+    return database.transaction(() async {
+      final open =
+          await (database.select(database.habitPausePeriods)..where(
+                (row) => row.habitId.equals(habitId) & row.endDate.isNull(),
+              ))
+              .getSingleOrNull();
+      if (open == null) throw StateError('Habit is not paused');
+      final start = domain.LocalDate.parse(open.startDate);
+      if (resumeDate.isBefore(start)) {
+        throw StateError('Resume date precedes pause');
+      }
+      if (resumeDate == start) {
+        await (database.delete(
+          database.habitPausePeriods,
+        )..where((row) => row.id.equals(open.id))).go();
+      } else {
+        await (database.update(
+          database.habitPausePeriods,
+        )..where((row) => row.id.equals(open.id))).write(
+          db.HabitPausePeriodsCompanion(
+            endDate: Value(resumeDate.addDays(-1).toIso8601String()),
+          ),
+        );
+      }
+      await (database.update(
+        database.habits,
+      )..where((row) => row.id.equals(habitId))).write(
+        db.HabitsCompanion(
+          status: Value(domain.HabitStatus.active.name),
+          updatedAt: Value(updatedAt),
+        ),
+      );
+    });
+  }
+
+  @override
+  Future<void> setHabitStatus(
+    String habitId,
+    domain.HabitStatus status,
+    DateTime updatedAt,
+  ) {
+    final archivedAt = status == domain.HabitStatus.archived ? updatedAt : null;
+    final deletedAt = status == domain.HabitStatus.deleted ? updatedAt : null;
+    return (database.update(
+      database.habits,
+    )..where((row) => row.id.equals(habitId))).write(
+      db.HabitsCompanion(
+        status: Value(status.name),
+        archivedAt: Value(archivedAt),
+        deletedAt: Value(deletedAt),
+        updatedAt: Value(updatedAt),
+      ),
+    );
+  }
+
   Future<void> _queueEntryRefresh(
     String habitId,
     domain.LocalDate date,

@@ -11,6 +11,7 @@ import 'numeric_habit_form_screen.dart';
 import 'avoidance_habit_form_screen.dart';
 import 'timed_habit_form_screen.dart';
 import 'habit_entry_actions.dart';
+import 'habit_lifecycle_actions.dart';
 
 class HabitEditorScreen extends ConsumerWidget {
   const HabitEditorScreen({
@@ -305,6 +306,10 @@ class _BinaryHabitFormScreenState extends ConsumerState<BinaryHabitFormScreen> {
                 HabitEntryActionsButton(
                   habitId: widget.initial!.habit.id,
                   date: ref.watch(currentLocalDateProvider),
+                ),
+                HabitLifecycleActions(
+                  habit: widget.initial!.habit,
+                  onChanged: widget.onSaved,
                 ),
               ],
             ],

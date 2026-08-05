@@ -169,5 +169,14 @@
   "skipEntry": "Skip",
   "markFailed": "Mark missed",
   "saveNote": "Save note",
-  "undoEntry": "Undo entry"
+  "undoEntry": "Undo entry",
+  "pauseHabit": "Pause habit",
+  "resumeHabit": "Resume habit",
+  "archiveHabit": "Archive habit",
+  "restoreHabit": "Restore habit",
+  "deleteHabit": "Delete habit",
+  "deleteHabitTitle": "Delete this habit?",
+  "deleteHabitDescription": "The habit is removed from your active lists. You can undo immediately.",
+  "habitDeleted": "Habit deleted.",
+  "undoAction": "Undo"
 }

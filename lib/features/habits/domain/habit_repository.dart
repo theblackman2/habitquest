@@ -27,6 +27,20 @@ abstract interface class HabitRepository {
     DateTime changedAt,
   );
 
+  Future<void> pauseHabit(HabitPausePeriod pause, DateTime updatedAt);
+
+  Future<void> resumeHabit(
+    String habitId,
+    LocalDate resumeDate,
+    DateTime updatedAt,
+  );
+
+  Future<void> setHabitStatus(
+    String habitId,
+    HabitStatus status,
+    DateTime updatedAt,
+  );
+
   Future<HabitEntry> completeBinary({
     required String habitId,
     required String entryId,
