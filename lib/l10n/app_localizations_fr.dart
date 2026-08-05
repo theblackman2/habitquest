@@ -439,4 +439,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get saveProgress => 'Enregistrer la progression';
+
+  @override
+  String get timedHabit => 'Minuteur';
+
+  @override
+  String get timedHabitDescription =>
+      'Suivez votre temps de concentration vers un objectif.';
+
+  @override
+  String get createTimedHabit => 'Créer une habitude chronométrée';
+
+  @override
+  String get targetMinutes => 'Minutes ciblées';
+
+  @override
+  String get startTimer => 'Démarrer le minuteur';
+
+  @override
+  String get pauseTimer => 'Pause';
+
+  @override
+  String get resumeTimer => 'Reprendre';
+
+  @override
+  String get finishTimer => 'Terminer la session';
+
+  @override
+  String elapsedTime(String time) {
+    return 'Temps écoulé $time';
+  }
 }

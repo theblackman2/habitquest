@@ -104,6 +104,11 @@ final class _RecordingHabitCommandService implements HabitCommandService {
   }
 
   @override
+  Future<HabitAggregate> createTimed(TimedHabitDraft draft) {
+    throw UnimplementedError();
+  }
+
+  @override
   Future<HabitAggregate> updateBinary({
     required HabitAggregate existing,
     required BinaryHabitDraft draft,
@@ -116,6 +121,14 @@ final class _RecordingHabitCommandService implements HabitCommandService {
   Future<HabitAggregate> updateNumeric({
     required HabitAggregate existing,
     required NumericHabitDraft draft,
+  }) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<HabitAggregate> updateTimed({
+    required HabitAggregate existing,
+    required TimedHabitDraft draft,
   }) {
     throw UnimplementedError();
   }

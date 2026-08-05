@@ -433,4 +433,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveProgress => 'Save progress';
+
+  @override
+  String get timedHabit => 'Timer';
+
+  @override
+  String get timedHabitDescription =>
+      'Track focused time toward a duration target.';
+
+  @override
+  String get createTimedHabit => 'Create a timed habit';
+
+  @override
+  String get targetMinutes => 'Target minutes';
+
+  @override
+  String get startTimer => 'Start timer';
+
+  @override
+  String get pauseTimer => 'Pause';
+
+  @override
+  String get resumeTimer => 'Resume';
+
+  @override
+  String get finishTimer => 'Finish session';
+
+  @override
+  String elapsedTime(String time) {
+    return 'Elapsed time $time';
+  }
 }

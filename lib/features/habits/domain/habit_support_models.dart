@@ -193,6 +193,9 @@ final class HabitTimerSession {
     if (status == TimerSessionStatus.paused && pausedAt == null) {
       throw ArgumentError('Paused sessions require pausedAt');
     }
+    if (status == TimerSessionStatus.running && pausedAt != null) {
+      throw ArgumentError('Running sessions cannot have pausedAt');
+    }
   }
 
   final String id;
@@ -202,4 +205,11 @@ final class HabitTimerSession {
   final DateTime? pausedAt;
   final int accumulatedSeconds;
   final TimerSessionStatus status;
+
+  int elapsedSecondsAt(DateTime instant) {
+    requireUtcTimestamp(instant, 'instant');
+    if (status != TimerSessionStatus.running) return accumulatedSeconds;
+    final liveSeconds = instant.difference(startedAt).inSeconds;
+    return accumulatedSeconds + (liveSeconds < 0 ? 0 : liveSeconds);
+  }
 }

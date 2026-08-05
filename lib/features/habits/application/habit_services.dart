@@ -70,6 +70,32 @@ final class NumericHabitDraft {
   bool get isDaily => selectedWeekdays.isEmpty;
 }
 
+final class TimedHabitDraft {
+  TimedHabitDraft({
+    required String name,
+    required this.difficulty,
+    required this.targetSeconds,
+    required this.startDate,
+    required this.timezoneId,
+    this.description,
+  }) : name = name.trim() {
+    if (targetSeconds < 1) {
+      throw ArgumentError.value(
+        targetSeconds,
+        'targetSeconds',
+        'Must be positive',
+      );
+    }
+  }
+
+  final String name;
+  final String? description;
+  final HabitDifficulty difficulty;
+  final int targetSeconds;
+  final LocalDate startDate;
+  final String timezoneId;
+}
+
 abstract interface class HabitCommandService {
   Future<HabitAggregate> createBinary(BinaryHabitDraft draft);
 
@@ -83,6 +109,13 @@ abstract interface class HabitCommandService {
   Future<HabitAggregate> updateNumeric({
     required HabitAggregate existing,
     required NumericHabitDraft draft,
+  });
+
+  Future<HabitAggregate> createTimed(TimedHabitDraft draft);
+
+  Future<HabitAggregate> updateTimed({
+    required HabitAggregate existing,
+    required TimedHabitDraft draft,
   });
 }
 
@@ -145,6 +178,36 @@ final class DefaultHabitCommandService implements HabitCommandService {
         id: ids.next(),
         habitId: habitId,
         draft: draft,
+      ),
+    );
+    await repository.save(aggregate);
+    return aggregate;
+  }
+
+  @override
+  Future<HabitAggregate> createTimed(TimedHabitDraft draft) async {
+    final instant = clock.nowUtc();
+    final habitId = ids.next();
+    final aggregate = HabitAggregate(
+      habit: Habit(
+        id: habitId,
+        name: draft.name,
+        description: _optionalText(draft.description),
+        type: HabitType.timed,
+        iconCode: 'timer',
+        colorValue: 0xFF00B894,
+        difficulty: draft.difficulty,
+        targetValue: draft.targetSeconds.toDouble(),
+        unit: 'seconds',
+        startDate: draft.startDate,
+        status: HabitStatus.active,
+        createdAt: instant,
+        updatedAt: instant,
+      ),
+      schedule: HabitSchedule.daily(
+        id: ids.next(),
+        habitId: habitId,
+        timezoneId: draft.timezoneId,
       ),
     );
     await repository.save(aggregate);
@@ -229,6 +292,42 @@ final class DefaultHabitCommandService implements HabitCommandService {
     );
     await repository.save(updated);
     return updated;
+  }
+
+  @override
+  Future<HabitAggregate> updateTimed({
+    required HabitAggregate existing,
+    required TimedHabitDraft draft,
+  }) async {
+    if (existing.habit.type != HabitType.timed) {
+      throw StateError('Habit is not timed');
+    }
+    final old = existing.habit;
+    final aggregate = HabitAggregate(
+      habit: Habit(
+        id: old.id,
+        name: draft.name,
+        description: _optionalText(draft.description),
+        type: HabitType.timed,
+        categoryId: old.categoryId,
+        iconCode: old.iconCode,
+        colorValue: old.colorValue,
+        difficulty: draft.difficulty,
+        targetValue: draft.targetSeconds.toDouble(),
+        unit: 'seconds',
+        startDate: old.startDate,
+        endDate: old.endDate,
+        status: old.status,
+        shareName: old.shareName,
+        createdAt: old.createdAt,
+        updatedAt: clock.nowUtc(),
+        archivedAt: old.archivedAt,
+        deletedAt: old.deletedAt,
+      ),
+      schedule: existing.schedule,
+    );
+    await repository.save(aggregate);
+    return aggregate;
   }
 
   HabitSchedule _schedule({

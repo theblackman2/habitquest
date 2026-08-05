@@ -122,6 +122,29 @@ void main() {
     expect(result.habit.targetValue, 8);
     expect(result.habit.unit, 'glasses');
   });
+
+  test('creates timed habits with a duration target in seconds', () async {
+    final repository = _MemoryHabitRepository();
+    final service = DefaultHabitCommandService(
+      repository: repository,
+      clock: FixedAppClock(instant),
+      ids: _SequenceIds(),
+    );
+
+    final result = await service.createTimed(
+      TimedHabitDraft(
+        name: 'Focus',
+        difficulty: HabitDifficulty.medium,
+        targetSeconds: 1500,
+        startDate: LocalDate(2026, 8, 5),
+        timezoneId: 'Africa/Kinshasa',
+      ),
+    );
+
+    expect(result.habit.type, HabitType.timed);
+    expect(result.habit.targetValue, 1500);
+    expect(result.habit.unit, 'seconds');
+  });
 }
 
 final class _SequenceIds implements IdGenerator {

@@ -141,5 +141,15 @@
   "numericTarget": "Target: {target} {unit}",
   "@numericTarget": {"placeholders": {"target": {"type": "double"}, "unit": {"type": "String"}}},
   "nonNegativeNumberRequired": "Enter zero or a positive number.",
-  "saveProgress": "Save progress"
+  "saveProgress": "Save progress",
+  "timedHabit": "Timer",
+  "timedHabitDescription": "Track focused time toward a duration target.",
+  "createTimedHabit": "Create a timed habit",
+  "targetMinutes": "Target minutes",
+  "startTimer": "Start timer",
+  "pauseTimer": "Pause",
+  "resumeTimer": "Resume",
+  "finishTimer": "Finish session",
+  "elapsedTime": "Elapsed time {time}",
+  "@elapsedTime": {"placeholders": {"time": {"type": "String"}}}
 }

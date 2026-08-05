@@ -141,5 +141,15 @@
   "numericTarget": "Objectif : {target} {unit}",
   "@numericTarget": {"placeholders": {"target": {"type": "double"}, "unit": {"type": "String"}}},
   "nonNegativeNumberRequired": "Saisissez zéro ou un nombre positif.",
-  "saveProgress": "Enregistrer la progression"
+  "saveProgress": "Enregistrer la progression",
+  "timedHabit": "Minuteur",
+  "timedHabitDescription": "Suivez votre temps de concentration vers un objectif.",
+  "createTimedHabit": "Créer une habitude chronométrée",
+  "targetMinutes": "Minutes ciblées",
+  "startTimer": "Démarrer le minuteur",
+  "pauseTimer": "Pause",
+  "resumeTimer": "Reprendre",
+  "finishTimer": "Terminer la session",
+  "elapsedTime": "Temps écoulé {time}",
+  "@elapsedTime": {"placeholders": {"time": {"type": "String"}}}
 }

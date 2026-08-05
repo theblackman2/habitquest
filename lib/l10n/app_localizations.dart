@@ -901,6 +901,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save progress'**
   String get saveProgress;
+
+  /// No description provided for @timedHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get timedHabit;
+
+  /// No description provided for @timedHabitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track focused time toward a duration target.'**
+  String get timedHabitDescription;
+
+  /// No description provided for @createTimedHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a timed habit'**
+  String get createTimedHabit;
+
+  /// No description provided for @targetMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Target minutes'**
+  String get targetMinutes;
+
+  /// No description provided for @startTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Start timer'**
+  String get startTimer;
+
+  /// No description provided for @pauseTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseTimer;
+
+  /// No description provided for @resumeTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resumeTimer;
+
+  /// No description provided for @finishTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish session'**
+  String get finishTimer;
+
+  /// No description provided for @elapsedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Elapsed time {time}'**
+  String elapsedTime(String time);
 }
 
 class _AppLocalizationsDelegate
