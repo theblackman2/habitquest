@@ -12,6 +12,8 @@ enum ScheduleExclusion {
   inactiveHabit,
   paused,
   unscheduledWeekday,
+  outsideInterval,
+  notSpecificDate,
 }
 
 @immutable
@@ -83,10 +85,34 @@ final class DefaultScheduleEngine implements ScheduleEngine {
             ? ScheduleExclusion.none
             : ScheduleExclusion.unscheduledWeekday,
       ),
-      _ => throw UnsupportedError(
-        '${schedule.type.name} evaluation is not implemented yet',
+      HabitScheduleType.weekdays ||
+      HabitScheduleType.weekends => ScheduleEvaluation(
+        date: date,
+        exclusion: schedule.weekdays.contains(date.weekday)
+            ? ScheduleExclusion.none
+            : ScheduleExclusion.unscheduledWeekday,
+      ),
+      HabitScheduleType.interval => ScheduleEvaluation(
+        date: date,
+        exclusion: _isIntervalDate(schedule, date)
+            ? ScheduleExclusion.none
+            : ScheduleExclusion.outsideInterval,
+      ),
+      HabitScheduleType.specificDates => ScheduleEvaluation(
+        date: date,
+        exclusion: schedule.dates.contains(date)
+            ? ScheduleExclusion.none
+            : ScheduleExclusion.notSpecificDate,
+      ),
+      HabitScheduleType.periodQuota => throw UnsupportedError(
+        'periodQuota evaluation is not implemented yet',
       ),
     };
+  }
+
+  bool _isIntervalDate(HabitSchedule schedule, LocalDate date) {
+    final days = date.daysSince(schedule.anchorDate!);
+    return days >= 0 && days % schedule.intervalDays! == 0;
   }
 
   ScheduleExclusion _habitBoundaryExclusion(Habit habit, LocalDate date) {

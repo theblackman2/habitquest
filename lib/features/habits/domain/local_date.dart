@@ -41,6 +41,14 @@ final class LocalDate implements Comparable<LocalDate> {
     return LocalDate(value.year, value.month, value.day);
   }
 
+  int daysSince(LocalDate other) {
+    return DateTime.utc(
+      year,
+      month,
+      day,
+    ).difference(DateTime.utc(other.year, other.month, other.day)).inDays;
+  }
+
   String toIso8601String() {
     return '${year.toString().padLeft(4, '0')}-'
         '${month.toString().padLeft(2, '0')}-'
