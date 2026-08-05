@@ -6,6 +6,7 @@ import '../features/foundation/presentation/app_navigation_shell.dart';
 import '../features/foundation/presentation/component_gallery_screen.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
 import '../features/habits/presentation/binary_habit_form_screen.dart';
+import '../features/habits/presentation/create_habit_screen.dart';
 import '../features/onboarding/presentation/onboarding_intro_flow.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
 import '../features/onboarding/presentation/onboarding_first_habit_screen.dart';
@@ -197,7 +198,7 @@ class AddRoute extends GoRouteData with $AddRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BinaryHabitFormScreen(onSaved: () => const TodayRoute().go(context));
+    return CreateHabitScreen(onSaved: () => const TodayRoute().go(context));
   }
 }
 

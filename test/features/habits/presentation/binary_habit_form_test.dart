@@ -99,12 +99,25 @@ final class _RecordingHabitCommandService implements HabitCommandService {
   }
 
   @override
+  Future<HabitAggregate> createNumeric(NumericHabitDraft draft) {
+    throw UnimplementedError();
+  }
+
+  @override
   Future<HabitAggregate> updateBinary({
     required HabitAggregate existing,
     required BinaryHabitDraft draft,
   }) async {
     updated = draft;
     return existing;
+  }
+
+  @override
+  Future<HabitAggregate> updateNumeric({
+    required HabitAggregate existing,
+    required NumericHabitDraft draft,
+  }) {
+    throw UnimplementedError();
   }
 }
 
@@ -129,6 +142,15 @@ final class _RecordingCompletionService implements CompletionService {
       createdAt: now,
       updatedAt: now,
     );
+  }
+
+  @override
+  Future<HabitEntry> recordNumeric({
+    required String habitId,
+    required LocalDate logicalDate,
+    required double value,
+  }) {
+    throw UnimplementedError();
   }
 }
 

@@ -38,12 +38,51 @@ final class BinaryHabitDraft {
   bool get isDaily => selectedWeekdays.isEmpty;
 }
 
+final class NumericHabitDraft {
+  NumericHabitDraft({
+    required String name,
+    required this.difficulty,
+    required this.targetValue,
+    required String unit,
+    required this.startDate,
+    required this.timezoneId,
+    this.description,
+    this.selectedWeekdays = const {},
+  }) : name = name.trim(),
+       unit = unit.trim() {
+    if (!targetValue.isFinite || targetValue <= 0) {
+      throw ArgumentError.value(targetValue, 'targetValue', 'Must be positive');
+    }
+    if (this.unit.isEmpty) {
+      throw ArgumentError.value(unit, 'unit', 'Cannot be empty');
+    }
+  }
+
+  final String name;
+  final String? description;
+  final HabitDifficulty difficulty;
+  final double targetValue;
+  final String unit;
+  final LocalDate startDate;
+  final String timezoneId;
+  final Set<int> selectedWeekdays;
+
+  bool get isDaily => selectedWeekdays.isEmpty;
+}
+
 abstract interface class HabitCommandService {
   Future<HabitAggregate> createBinary(BinaryHabitDraft draft);
 
   Future<HabitAggregate> updateBinary({
     required HabitAggregate existing,
     required BinaryHabitDraft draft,
+  });
+
+  Future<HabitAggregate> createNumeric(NumericHabitDraft draft);
+
+  Future<HabitAggregate> updateNumeric({
+    required HabitAggregate existing,
+    required NumericHabitDraft draft,
   });
 }
 
@@ -77,6 +116,36 @@ final class DefaultHabitCommandService implements HabitCommandService {
         updatedAt: instant,
       ),
       schedule: _schedule(id: ids.next(), habitId: habitId, draft: draft),
+    );
+    await repository.save(aggregate);
+    return aggregate;
+  }
+
+  @override
+  Future<HabitAggregate> createNumeric(NumericHabitDraft draft) async {
+    final instant = clock.nowUtc();
+    final habitId = ids.next();
+    final aggregate = HabitAggregate(
+      habit: Habit(
+        id: habitId,
+        name: draft.name,
+        description: _optionalText(draft.description),
+        type: HabitType.numeric,
+        iconCode: 'numbers',
+        colorValue: 0xFF0984E3,
+        difficulty: draft.difficulty,
+        targetValue: draft.targetValue,
+        unit: draft.unit,
+        startDate: draft.startDate,
+        status: HabitStatus.active,
+        createdAt: instant,
+        updatedAt: instant,
+      ),
+      schedule: _numericSchedule(
+        id: ids.next(),
+        habitId: habitId,
+        draft: draft,
+      ),
     );
     await repository.save(aggregate);
     return aggregate;
@@ -122,10 +191,70 @@ final class DefaultHabitCommandService implements HabitCommandService {
     return updated;
   }
 
+  @override
+  Future<HabitAggregate> updateNumeric({
+    required HabitAggregate existing,
+    required NumericHabitDraft draft,
+  }) async {
+    if (existing.habit.type != HabitType.numeric) {
+      throw StateError('Habit is not numeric');
+    }
+    final previous = existing.habit;
+    final updated = HabitAggregate(
+      habit: Habit(
+        id: previous.id,
+        name: draft.name,
+        description: _optionalText(draft.description),
+        type: HabitType.numeric,
+        categoryId: previous.categoryId,
+        iconCode: previous.iconCode,
+        colorValue: previous.colorValue,
+        difficulty: draft.difficulty,
+        targetValue: draft.targetValue,
+        unit: draft.unit,
+        startDate: previous.startDate,
+        endDate: previous.endDate,
+        status: previous.status,
+        shareName: previous.shareName,
+        createdAt: previous.createdAt,
+        updatedAt: clock.nowUtc(),
+        archivedAt: previous.archivedAt,
+        deletedAt: previous.deletedAt,
+      ),
+      schedule: _numericSchedule(
+        id: existing.schedule.id,
+        habitId: previous.id,
+        draft: draft,
+      ),
+    );
+    await repository.save(updated);
+    return updated;
+  }
+
   HabitSchedule _schedule({
     required String id,
     required String habitId,
     required BinaryHabitDraft draft,
+  }) {
+    if (draft.isDaily) {
+      return HabitSchedule.daily(
+        id: id,
+        habitId: habitId,
+        timezoneId: draft.timezoneId,
+      );
+    }
+    return HabitSchedule.selectedDays(
+      id: id,
+      habitId: habitId,
+      timezoneId: draft.timezoneId,
+      weekdays: draft.selectedWeekdays,
+    );
+  }
+
+  HabitSchedule _numericSchedule({
+    required String id,
+    required String habitId,
+    required NumericHabitDraft draft,
   }) {
     if (draft.isDaily) {
       return HabitSchedule.daily(
@@ -147,6 +276,12 @@ abstract interface class CompletionService {
   Future<HabitEntry> completeBinary({
     required String habitId,
     required LocalDate logicalDate,
+  });
+
+  Future<HabitEntry> recordNumeric({
+    required String habitId,
+    required LocalDate logicalDate,
+    required double value,
   });
 }
 
@@ -186,6 +321,32 @@ final class DefaultCompletionService implements CompletionService {
       entryId: ids.next(),
       logicalDate: logicalDate,
       completedAt: clock.nowUtc(),
+    );
+  }
+
+  @override
+  Future<HabitEntry> recordNumeric({
+    required String habitId,
+    required LocalDate logicalDate,
+    required double value,
+  }) async {
+    final aggregate = await repository.findById(habitId);
+    if (aggregate == null) throw StateError('Habit not found');
+    if (aggregate.habit.type != HabitType.numeric) {
+      throw StateError('Habit is not numeric');
+    }
+    final evaluation = scheduleEngine.evaluate(
+      habit: aggregate.habit,
+      schedule: aggregate.schedule,
+      date: logicalDate,
+    );
+    if (!evaluation.isDue) throw StateError('Habit is not due on $logicalDate');
+    return repository.recordNumeric(
+      habitId: habitId,
+      entryId: ids.next(),
+      logicalDate: logicalDate,
+      value: value,
+      recordedAt: clock.nowUtc(),
     );
   }
 }

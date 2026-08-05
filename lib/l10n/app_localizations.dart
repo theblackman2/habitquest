@@ -811,6 +811,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Habit not found.'**
   String get habitNotFound;
+
+  /// No description provided for @chooseTrackingType.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you want to track it?'**
+  String get chooseTrackingType;
+
+  /// No description provided for @binaryHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes or no'**
+  String get binaryHabit;
+
+  /// No description provided for @binaryHabitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the habit complete with one tap.'**
+  String get binaryHabitDescription;
+
+  /// No description provided for @numericHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Number or amount'**
+  String get numericHabit;
+
+  /// No description provided for @numericHabitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Build progress toward a daily target.'**
+  String get numericHabitDescription;
+
+  /// No description provided for @createNumericHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a numeric habit'**
+  String get createNumericHabit;
+
+  /// No description provided for @targetValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get targetValue;
+
+  /// No description provided for @unitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get unitLabel;
+
+  /// No description provided for @positiveNumberRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number greater than zero.'**
+  String get positiveNumberRequired;
+
+  /// No description provided for @unitRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a unit.'**
+  String get unitRequired;
+
+  /// No description provided for @addProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add progress'**
+  String get addProgress;
+
+  /// No description provided for @recordProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Record progress'**
+  String get recordProgress;
+
+  /// No description provided for @numericTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {target} {unit}'**
+  String numericTarget(double target, String unit);
+
+  /// No description provided for @nonNegativeNumberRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter zero or a positive number.'**
+  String get nonNegativeNumberRequired;
+
+  /// No description provided for @saveProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Save progress'**
+  String get saveProgress;
 }
 
 class _AppLocalizationsDelegate

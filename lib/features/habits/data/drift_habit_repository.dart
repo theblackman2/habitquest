@@ -194,6 +194,103 @@ final class DriftHabitRepository implements domain.HabitRepository {
     });
   }
 
+  @override
+  Future<domain.HabitEntry> recordNumeric({
+    required String habitId,
+    required String entryId,
+    required domain.LocalDate logicalDate,
+    required double value,
+    required DateTime recordedAt,
+  }) {
+    if (!recordedAt.isUtc) {
+      throw ArgumentError.value(recordedAt, 'recordedAt', 'Must use UTC');
+    }
+    if (!value.isFinite || value < 0) {
+      throw ArgumentError.value(
+        value,
+        'value',
+        'Must be finite and non-negative',
+      );
+    }
+    return database.transaction(() async {
+      final habit = await (database.select(
+        database.habits,
+      )..where((row) => row.id.equals(habitId))).getSingleOrNull();
+      if (habit == null) throw StateError('Habit not found');
+      if (habit.type != domain.HabitType.numeric.name) {
+        throw StateError('Habit is not numeric');
+      }
+      final target = double.parse(habit.targetValue!);
+      final status = value >= target
+          ? domain.HabitEntryStatus.completed
+          : domain.HabitEntryStatus.partial;
+      final date = logicalDate.toIso8601String();
+      final existing =
+          await (database.select(database.habitEntries)..where(
+                (row) =>
+                    row.habitId.equals(habitId) &
+                    row.scheduledDate.equals(date),
+              ))
+              .getSingleOrNull();
+      if (existing != null &&
+          existing.numericValue == value.toString() &&
+          existing.status == status.name) {
+        return _mapEntry(existing);
+      }
+      if (existing == null) {
+        await database
+            .into(database.habitEntries)
+            .insert(
+              db.HabitEntriesCompanion.insert(
+                id: entryId,
+                habitId: habitId,
+                scheduledDate: date,
+                status: status.name,
+                numericValue: Value(value.toString()),
+                completedAt: Value(
+                  status == domain.HabitEntryStatus.completed
+                      ? recordedAt
+                      : null,
+                ),
+                createdAt: Value(recordedAt),
+                updatedAt: Value(recordedAt),
+              ),
+            );
+      } else {
+        await (database.update(
+          database.habitEntries,
+        )..where((row) => row.id.equals(existing.id))).write(
+          db.HabitEntriesCompanion(
+            status: Value(status.name),
+            numericValue: Value(value.toString()),
+            durationSeconds: const Value(null),
+            completedAt: Value(
+              status == domain.HabitEntryStatus.completed ? recordedAt : null,
+            ),
+            updatedAt: Value(recordedAt),
+          ),
+        );
+      }
+      await database
+          .into(database.widgetSyncJobs)
+          .insert(
+            db.WidgetSyncJobsCompanion.insert(
+              reason: 'habitProgress',
+              payload: Value('$habitId|$date'),
+              createdAt: Value(recordedAt),
+            ),
+          );
+      final saved =
+          await (database.select(database.habitEntries)..where(
+                (row) =>
+                    row.habitId.equals(habitId) &
+                    row.scheduledDate.equals(date),
+              ))
+              .getSingle();
+      return _mapEntry(saved);
+    });
+  }
+
   domain.Habit _mapHabit(db.Habit row) {
     return domain.Habit(
       id: row.id,

@@ -23,4 +23,12 @@ abstract interface class HabitRepository {
     required LocalDate logicalDate,
     required DateTime completedAt,
   });
+
+  Future<HabitEntry> recordNumeric({
+    required String habitId,
+    required String entryId,
+    required LocalDate logicalDate,
+    required double value,
+    required DateTime recordedAt,
+  });
 }

@@ -125,5 +125,21 @@
   "completeToday": "Terminer aujourd'hui",
   "habitCompleted": "Habitude terminée !",
   "habitNotDue": "Cette habitude n'est pas prévue aujourd'hui.",
-  "habitNotFound": "Habitude introuvable."
+  "habitNotFound": "Habitude introuvable.",
+  "chooseTrackingType": "Comment voulez-vous la suivre ?",
+  "binaryHabit": "Oui ou non",
+  "binaryHabitDescription": "Marquez l'habitude comme terminée en un geste.",
+  "numericHabit": "Nombre ou quantité",
+  "numericHabitDescription": "Progressez vers un objectif quotidien.",
+  "createNumericHabit": "Créer une habitude numérique",
+  "targetValue": "Objectif",
+  "unitLabel": "Unité",
+  "positiveNumberRequired": "Saisissez un nombre supérieur à zéro.",
+  "unitRequired": "Saisissez une unité.",
+  "addProgress": "Ajouter une progression",
+  "recordProgress": "Enregistrer la progression",
+  "numericTarget": "Objectif : {target} {unit}",
+  "@numericTarget": {"placeholders": {"target": {"type": "double"}, "unit": {"type": "String"}}},
+  "nonNegativeNumberRequired": "Saisissez zéro ou un nombre positif.",
+  "saveProgress": "Enregistrer la progression"
 }

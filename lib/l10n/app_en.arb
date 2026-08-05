@@ -125,5 +125,21 @@
   "completeToday": "Complete today",
   "habitCompleted": "Habit completed!",
   "habitNotDue": "This habit is not scheduled for today.",
-  "habitNotFound": "Habit not found."
+  "habitNotFound": "Habit not found.",
+  "chooseTrackingType": "How do you want to track it?",
+  "binaryHabit": "Yes or no",
+  "binaryHabitDescription": "Mark the habit complete with one tap.",
+  "numericHabit": "Number or amount",
+  "numericHabitDescription": "Build progress toward a daily target.",
+  "createNumericHabit": "Create a numeric habit",
+  "targetValue": "Target",
+  "unitLabel": "Unit",
+  "positiveNumberRequired": "Enter a number greater than zero.",
+  "unitRequired": "Enter a unit.",
+  "addProgress": "Add progress",
+  "recordProgress": "Record progress",
+  "numericTarget": "Target: {target} {unit}",
+  "@numericTarget": {"placeholders": {"target": {"type": "double"}, "unit": {"type": "String"}}},
+  "nonNegativeNumberRequired": "Enter zero or a positive number.",
+  "saveProgress": "Save progress"
 }

@@ -73,6 +73,17 @@ final class _EmptyHabitRepository implements HabitRepository {
   }
 
   @override
+  Future<HabitEntry> recordNumeric({
+    required String habitId,
+    required String entryId,
+    required LocalDate logicalDate,
+    required double value,
+    required DateTime recordedAt,
+  }) {
+    throw UnimplementedError();
+  }
+
+  @override
   Future<HabitAggregate?> findById(String habitId) async => null;
 
   @override

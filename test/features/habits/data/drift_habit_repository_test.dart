@@ -73,6 +73,51 @@ void main() {
     expect(await database.select(database.habitEntries).get(), hasLength(1));
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(1));
   });
+
+  test('numeric progress moves from partial to completed', () async {
+    final base = _aggregate();
+    await repository.save(
+      domain.HabitAggregate(
+        habit: domain.Habit(
+          id: base.habit.id,
+          name: 'Drink water',
+          type: domain.HabitType.numeric,
+          iconCode: 'numbers',
+          colorValue: 1,
+          difficulty: domain.HabitDifficulty.easy,
+          targetValue: 8,
+          unit: 'glasses',
+          startDate: base.habit.startDate,
+          status: domain.HabitStatus.active,
+          createdAt: base.habit.createdAt,
+          updatedAt: base.habit.updatedAt,
+        ),
+        schedule: base.schedule,
+      ),
+    );
+    final date = domain.LocalDate(2026, 8, 5);
+
+    final partial = await repository.recordNumeric(
+      habitId: 'habit-1',
+      entryId: 'entry-1',
+      logicalDate: date,
+      value: 3,
+      recordedAt: DateTime.utc(2026, 8, 5, 8),
+    );
+    final completed = await repository.recordNumeric(
+      habitId: 'habit-1',
+      entryId: 'entry-2',
+      logicalDate: date,
+      value: 8,
+      recordedAt: DateTime.utc(2026, 8, 5, 9),
+    );
+
+    expect(partial.status, domain.HabitEntryStatus.partial);
+    expect(completed.status, domain.HabitEntryStatus.completed);
+    expect(completed.numericValue, 8);
+    expect(await database.select(database.habitEntries).get(), hasLength(1));
+    expect(await database.select(database.widgetSyncJobs).get(), hasLength(2));
+  });
 }
 
 domain.HabitAggregate _aggregate() {

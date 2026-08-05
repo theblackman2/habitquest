@@ -386,4 +386,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitNotFound => 'Habit not found.';
+
+  @override
+  String get chooseTrackingType => 'How do you want to track it?';
+
+  @override
+  String get binaryHabit => 'Yes or no';
+
+  @override
+  String get binaryHabitDescription => 'Mark the habit complete with one tap.';
+
+  @override
+  String get numericHabit => 'Number or amount';
+
+  @override
+  String get numericHabitDescription => 'Build progress toward a daily target.';
+
+  @override
+  String get createNumericHabit => 'Create a numeric habit';
+
+  @override
+  String get targetValue => 'Target';
+
+  @override
+  String get unitLabel => 'Unit';
+
+  @override
+  String get positiveNumberRequired => 'Enter a number greater than zero.';
+
+  @override
+  String get unitRequired => 'Enter a unit.';
+
+  @override
+  String get addProgress => 'Add progress';
+
+  @override
+  String get recordProgress => 'Record progress';
+
+  @override
+  String numericTarget(double target, String unit) {
+    return 'Target: $target $unit';
+  }
+
+  @override
+  String get nonNegativeNumberRequired => 'Enter zero or a positive number.';
+
+  @override
+  String get saveProgress => 'Save progress';
 }

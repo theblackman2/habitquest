@@ -98,6 +98,30 @@ void main() {
     expect(updated.habit.description, isNull);
     expect(updated.schedule.weekdays, {DateTime.friday});
   });
+
+  test('creates numeric habits with a positive target and unit', () async {
+    final repository = _MemoryHabitRepository();
+    final service = DefaultHabitCommandService(
+      repository: repository,
+      clock: FixedAppClock(instant),
+      ids: _SequenceIds(),
+    );
+
+    final result = await service.createNumeric(
+      NumericHabitDraft(
+        name: 'Drink water',
+        difficulty: HabitDifficulty.easy,
+        targetValue: 8,
+        unit: 'glasses',
+        startDate: LocalDate(2026, 8, 5),
+        timezoneId: 'Africa/Kinshasa',
+      ),
+    );
+
+    expect(result.habit.type, HabitType.numeric);
+    expect(result.habit.targetValue, 8);
+    expect(result.habit.unit, 'glasses');
+  });
 }
 
 final class _SequenceIds implements IdGenerator {
@@ -133,6 +157,26 @@ final class _MemoryHabitRepository implements HabitRepository {
   @override
   Future<HabitAggregate?> findById(String habitId) async {
     return saved?.habit.id == habitId ? saved : null;
+  }
+
+  @override
+  Future<HabitEntry> recordNumeric({
+    required String habitId,
+    required String entryId,
+    required LocalDate logicalDate,
+    required double value,
+    required DateTime recordedAt,
+  }) async {
+    completedEntry = HabitEntry(
+      id: entryId,
+      habitId: habitId,
+      logicalDate: logicalDate,
+      status: HabitEntryStatus.partial,
+      numericValue: value,
+      createdAt: recordedAt,
+      updatedAt: recordedAt,
+    );
+    return completedEntry!;
   }
 
   @override

@@ -7,6 +7,7 @@ import '../../../core/presentation/components/hq_card.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/habit_services.dart';
 import '../domain/habit_models.dart';
+import 'numeric_habit_form_screen.dart';
 
 final currentLocalDateProvider = Provider<LocalDate>(
   (ref) => LocalDate.fromDateTime(DateTime.now()),
@@ -40,6 +41,9 @@ class HabitEditorScreen extends ConsumerWidget {
               child: Text(AppLocalizations.of(context).habitNotFound),
             ),
           );
+        }
+        if (aggregate.habit.type == HabitType.numeric) {
+          return NumericHabitFormScreen(initial: aggregate, onSaved: onSaved);
         }
         return BinaryHabitFormScreen(initial: aggregate, onSaved: onSaved);
       },

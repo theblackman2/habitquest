@@ -389,4 +389,54 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get habitNotFound => 'Habitude introuvable.';
+
+  @override
+  String get chooseTrackingType => 'Comment voulez-vous la suivre ?';
+
+  @override
+  String get binaryHabit => 'Oui ou non';
+
+  @override
+  String get binaryHabitDescription =>
+      'Marquez l\'habitude comme terminée en un geste.';
+
+  @override
+  String get numericHabit => 'Nombre ou quantité';
+
+  @override
+  String get numericHabitDescription =>
+      'Progressez vers un objectif quotidien.';
+
+  @override
+  String get createNumericHabit => 'Créer une habitude numérique';
+
+  @override
+  String get targetValue => 'Objectif';
+
+  @override
+  String get unitLabel => 'Unité';
+
+  @override
+  String get positiveNumberRequired => 'Saisissez un nombre supérieur à zéro.';
+
+  @override
+  String get unitRequired => 'Saisissez une unité.';
+
+  @override
+  String get addProgress => 'Ajouter une progression';
+
+  @override
+  String get recordProgress => 'Enregistrer la progression';
+
+  @override
+  String numericTarget(double target, String unit) {
+    return 'Objectif : $target $unit';
+  }
+
+  @override
+  String get nonNegativeNumberRequired =>
+      'Saisissez zéro ou un nombre positif.';
+
+  @override
+  String get saveProgress => 'Enregistrer la progression';
 }
