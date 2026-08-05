@@ -1,0 +1,100 @@
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:habitquest/core/database/app_database.dart';
+import 'package:habitquest/features/habits/data/drift_habit_repository.dart';
+import 'package:habitquest/features/habits/domain/habit_models.dart' as domain;
+
+void main() {
+  late AppDatabase database;
+  late DriftHabitRepository repository;
+
+  setUp(() {
+    database = AppDatabase(NativeDatabase.memory());
+    repository = DriftHabitRepository(database);
+  });
+
+  tearDown(() => database.close());
+
+  test(
+    'creates and edits a binary habit with its schedule atomically',
+    () async {
+      final original = _aggregate();
+      await repository.save(original);
+
+      final created = await repository.findById(original.habit.id);
+      expect(created?.habit.name, 'Read');
+      expect(created?.schedule.type, domain.HabitScheduleType.daily);
+
+      final updated = domain.HabitAggregate(
+        habit: original.habit.copyWith(
+          name: 'Read a chapter',
+          updatedAt: DateTime.utc(2026, 8, 6),
+        ),
+        schedule: domain.HabitSchedule.selectedDays(
+          id: original.schedule.id,
+          habitId: original.habit.id,
+          timezoneId: 'Africa/Kinshasa',
+          weekdays: {DateTime.monday, DateTime.friday},
+        ),
+      );
+      await repository.save(updated);
+
+      final edited = await repository.findById(original.habit.id);
+      expect(edited?.habit.name, 'Read a chapter');
+      expect(edited?.schedule.weekdays, {DateTime.monday, DateTime.friday});
+      expect(await database.select(database.habits).get(), hasLength(1));
+      expect(
+        await database.select(database.habitSchedules).get(),
+        hasLength(1),
+      );
+    },
+  );
+
+  test('binary completion is idempotent for a logical date', () async {
+    await repository.save(_aggregate());
+    final date = domain.LocalDate(2026, 8, 5);
+
+    final first = await repository.completeBinary(
+      habitId: 'habit-1',
+      entryId: 'entry-1',
+      logicalDate: date,
+      completedAt: DateTime.utc(2026, 8, 5, 8),
+    );
+    final second = await repository.completeBinary(
+      habitId: 'habit-1',
+      entryId: 'entry-2',
+      logicalDate: date,
+      completedAt: DateTime.utc(2026, 8, 5, 9),
+    );
+
+    expect(first.id, 'entry-1');
+    expect(second.id, 'entry-1');
+    expect(second.completedAt, DateTime.utc(2026, 8, 5, 8));
+    expect(await database.select(database.habitEntries).get(), hasLength(1));
+    expect(await database.select(database.widgetSyncJobs).get(), hasLength(1));
+  });
+}
+
+domain.HabitAggregate _aggregate() {
+  final instant = DateTime.utc(2026, 8, 5);
+  final habit = domain.Habit(
+    id: 'habit-1',
+    name: 'Read',
+    type: domain.HabitType.binary,
+    iconCode: 'book',
+    colorValue: 0xFF6C5CE7,
+    difficulty: domain.HabitDifficulty.easy,
+    startDate: domain.LocalDate(2026, 8, 5),
+    status: domain.HabitStatus.active,
+    createdAt: instant,
+    updatedAt: instant,
+  );
+  return domain.HabitAggregate(
+    habit: habit,
+    schedule: domain.HabitSchedule.daily(
+      id: 'schedule-1',
+      habitId: habit.id,
+      timezoneId: 'Africa/Kinshasa',
+    ),
+  );
+}

@@ -328,4 +328,65 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get localDataPrivacyNote =>
       'Vos paramètres et vos habitudes restent sur cet appareil, sauf si vous choisissez de les exporter.';
+
+  @override
+  String get createHabitTitle => 'Créer une habitude';
+
+  @override
+  String get editHabitTitle => 'Modifier l\'habitude';
+
+  @override
+  String get habitNameLabel => 'Nom de l\'habitude';
+
+  @override
+  String get habitNameHint => 'Lire pendant 10 minutes';
+
+  @override
+  String get habitNameRequired => 'Saisissez le nom de l\'habitude.';
+
+  @override
+  String get descriptionOptional => 'Description (facultative)';
+
+  @override
+  String get difficultyTitle => 'Difficulté';
+
+  @override
+  String get difficultyEasy => 'Facile';
+
+  @override
+  String get difficultyMedium => 'Moyenne';
+
+  @override
+  String get difficultyHard => 'Difficile';
+
+  @override
+  String get selectedDaysTitle => 'Choisir des jours précis';
+
+  @override
+  String get selectedDaysDescription =>
+      'L\'habitude apparaît uniquement les jours sélectionnés.';
+
+  @override
+  String get everyDayDescription => 'L\'habitude apparaît tous les jours.';
+
+  @override
+  String get selectOneDay => 'Sélectionnez au moins un jour.';
+
+  @override
+  String get createHabitAction => 'Créer l\'habitude';
+
+  @override
+  String get saveChanges => 'Enregistrer les modifications';
+
+  @override
+  String get completeToday => 'Terminer aujourd\'hui';
+
+  @override
+  String get habitCompleted => 'Habitude terminée !';
+
+  @override
+  String get habitNotDue => 'Cette habitude n\'est pas prévue aujourd\'hui.';
+
+  @override
+  String get habitNotFound => 'Habitude introuvable.';
 }

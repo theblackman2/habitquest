@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:habitquest/app/router.dart';
+import 'package:habitquest/features/habits/application/habit_services.dart';
+import 'package:habitquest/features/habits/domain/habit_models.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
 
 void main() {
@@ -28,8 +31,8 @@ void main() {
     await tester.pumpWidget(_testApplication(router));
     await tester.pumpAndSettle();
 
-    expect(find.text('Habit'), findsWidgets);
-    expect(find.text('habit-123'), findsOneWidget);
+    expect(router.state.uri.path, '/habit/habit-123');
+    expect(find.text('Habit not found.'), findsOneWidget);
   });
 
   testWidgets('renders a safe route error for unknown locations', (
@@ -46,9 +49,37 @@ void main() {
 }
 
 Widget _testApplication(GoRouter router) {
-  return MaterialApp.router(
-    routerConfig: router,
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
+  return ProviderScope(
+    overrides: [
+      habitRepositoryProvider.overrideWithValue(_EmptyHabitRepository()),
+    ],
+    child: MaterialApp.router(
+      routerConfig: router,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+    ),
   );
+}
+
+final class _EmptyHabitRepository implements HabitRepository {
+  @override
+  Future<HabitEntry> completeBinary({
+    required String habitId,
+    required String entryId,
+    required LocalDate logicalDate,
+    required DateTime completedAt,
+  }) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<HabitAggregate?> findById(String habitId) async => null;
+
+  @override
+  Future<void> save(HabitAggregate aggregate) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Stream<List<HabitAggregate>> watchActive() => Stream.value(const []);
 }

@@ -1,0 +1,147 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:habitquest/core/ids/id_generator.dart';
+import 'package:habitquest/core/time/app_clock.dart';
+import 'package:habitquest/features/habits/application/habit_services.dart';
+import 'package:habitquest/features/habits/domain/habit_models.dart';
+
+void main() {
+  final instant = DateTime.utc(2026, 8, 5, 8);
+
+  test('creates a binary habit and selected-day schedule together', () async {
+    final repository = _MemoryHabitRepository();
+    final service = DefaultHabitCommandService(
+      repository: repository,
+      clock: FixedAppClock(instant),
+      ids: _SequenceIds(),
+    );
+
+    final result = await service.createBinary(
+      BinaryHabitDraft(
+        name: '  Read  ',
+        difficulty: HabitDifficulty.medium,
+        startDate: LocalDate(2026, 8, 5),
+        timezoneId: 'Africa/Kinshasa',
+        selectedWeekdays: {DateTime.monday, DateTime.wednesday},
+      ),
+    );
+
+    expect(result.habit.name, 'Read');
+    expect(result.habit.type, HabitType.binary);
+    expect(result.schedule.type, HabitScheduleType.selectedDays);
+    expect(repository.saved, same(result));
+  });
+
+  test('completion rejects an unscheduled day before writing', () async {
+    final repository = _MemoryHabitRepository();
+    final commands = DefaultHabitCommandService(
+      repository: repository,
+      clock: FixedAppClock(instant),
+      ids: _SequenceIds(),
+    );
+    await commands.createBinary(
+      BinaryHabitDraft(
+        name: 'Read',
+        difficulty: HabitDifficulty.easy,
+        startDate: LocalDate(2026, 8, 1),
+        timezoneId: 'Africa/Kinshasa',
+        selectedWeekdays: {DateTime.monday},
+      ),
+    );
+    final completion = DefaultCompletionService(
+      repository: repository,
+      scheduleEngine: const DefaultScheduleEngine(),
+      clock: FixedAppClock(instant),
+      ids: _SequenceIds(),
+    );
+
+    await expectLater(
+      completion.completeBinary(
+        habitId: repository.saved!.habit.id,
+        logicalDate: LocalDate(2026, 8, 5),
+      ),
+      throwsStateError,
+    );
+    expect(repository.completedEntry, isNull);
+  });
+
+  test('editing preserves identity and replaces the schedule', () async {
+    final repository = _MemoryHabitRepository();
+    final service = DefaultHabitCommandService(
+      repository: repository,
+      clock: FixedAppClock(instant),
+      ids: _SequenceIds(),
+    );
+    final original = await service.createBinary(
+      BinaryHabitDraft(
+        name: 'Read',
+        description: 'Before bed',
+        difficulty: HabitDifficulty.easy,
+        startDate: LocalDate(2026, 8, 5),
+        timezoneId: 'Africa/Kinshasa',
+      ),
+    );
+
+    final updated = await service.updateBinary(
+      existing: original,
+      draft: BinaryHabitDraft(
+        name: 'Read a chapter',
+        difficulty: HabitDifficulty.hard,
+        startDate: original.habit.startDate,
+        timezoneId: 'Africa/Kinshasa',
+        selectedWeekdays: {DateTime.friday},
+      ),
+    );
+
+    expect(updated.habit.id, original.habit.id);
+    expect(updated.schedule.id, original.schedule.id);
+    expect(updated.habit.name, 'Read a chapter');
+    expect(updated.habit.description, isNull);
+    expect(updated.schedule.weekdays, {DateTime.friday});
+  });
+}
+
+final class _SequenceIds implements IdGenerator {
+  int _next = 0;
+
+  @override
+  String next() => 'id-${++_next}';
+}
+
+final class _MemoryHabitRepository implements HabitRepository {
+  HabitAggregate? saved;
+  HabitEntry? completedEntry;
+
+  @override
+  Future<HabitEntry> completeBinary({
+    required String habitId,
+    required String entryId,
+    required LocalDate logicalDate,
+    required DateTime completedAt,
+  }) async {
+    completedEntry = HabitEntry(
+      id: entryId,
+      habitId: habitId,
+      logicalDate: logicalDate,
+      status: HabitEntryStatus.completed,
+      completedAt: completedAt,
+      createdAt: completedAt,
+      updatedAt: completedAt,
+    );
+    return completedEntry!;
+  }
+
+  @override
+  Future<HabitAggregate?> findById(String habitId) async {
+    return saved?.habit.id == habitId ? saved : null;
+  }
+
+  @override
+  Future<void> save(HabitAggregate aggregate) async {
+    saved = aggregate;
+  }
+
+  @override
+  Stream<List<HabitAggregate>> watchActive() {
+    return Stream.value(saved == null ? [] : [saved!]);
+  }
+}

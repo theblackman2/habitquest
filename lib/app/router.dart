@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../features/foundation/presentation/app_navigation_shell.dart';
 import '../features/foundation/presentation/component_gallery_screen.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
+import '../features/habits/presentation/binary_habit_form_screen.dart';
 import '../features/onboarding/presentation/onboarding_intro_flow.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
 import '../features/onboarding/presentation/onboarding_first_habit_screen.dart';
@@ -196,10 +197,7 @@ class AddRoute extends GoRouteData with $AddRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return FoundationDestinationScreen(
-      title: AppLocalizations.of(context).add,
-      icon: Icons.add_circle_rounded,
-    );
+    return BinaryHabitFormScreen(onSaved: () => const TodayRoute().go(context));
   }
 }
 
@@ -232,10 +230,9 @@ class HabitRoute extends GoRouteData with $HabitRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return FoundationDestinationScreen(
-      title: AppLocalizations.of(context).habit,
-      subtitle: habitId,
-      icon: Icons.flag_rounded,
+    return HabitEditorScreen(
+      habitId: habitId,
+      onSaved: () => const TodayRoute().go(context),
     );
   }
 }

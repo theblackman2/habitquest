@@ -1,0 +1,318 @@
+import 'package:drift/drift.dart';
+
+import '../../../core/database/app_database.dart' as db;
+import '../domain/habit_models.dart' as domain;
+
+final class DriftHabitRepository implements domain.HabitRepository {
+  const DriftHabitRepository(this.database);
+
+  final db.AppDatabase database;
+
+  @override
+  Stream<List<domain.HabitAggregate>> watchActive() {
+    final query = database.select(database.habits)
+      ..where((row) => row.status.equals(domain.HabitStatus.active.name))
+      ..orderBy([(row) => OrderingTerm.asc(row.createdAt)]);
+    return query.watch().asyncMap((rows) async {
+      final aggregates = <domain.HabitAggregate>[];
+      for (final row in rows) {
+        final habit = _mapHabit(row);
+        final schedule = await _loadSchedule(habit);
+        if (schedule != null) {
+          aggregates.add(
+            domain.HabitAggregate(habit: habit, schedule: schedule),
+          );
+        }
+      }
+      return aggregates;
+    });
+  }
+
+  @override
+  Future<domain.HabitAggregate?> findById(String habitId) async {
+    final row = await (database.select(
+      database.habits,
+    )..where((habit) => habit.id.equals(habitId))).getSingleOrNull();
+    if (row == null) return null;
+    final habit = _mapHabit(row);
+    final schedule = await _loadSchedule(habit);
+    if (schedule == null) return null;
+    return domain.HabitAggregate(habit: habit, schedule: schedule);
+  }
+
+  @override
+  Future<void> save(domain.HabitAggregate aggregate) {
+    final habit = aggregate.habit;
+    final schedule = aggregate.schedule;
+    if (habit.id != schedule.habitId) {
+      throw ArgumentError('Habit and schedule ids do not match');
+    }
+    return database.transaction(() async {
+      await database
+          .into(database.habits)
+          .insertOnConflictUpdate(
+            db.HabitsCompanion.insert(
+              id: habit.id,
+              name: habit.name,
+              description: Value(habit.description),
+              type: habit.type.name,
+              categoryId: Value(habit.categoryId),
+              iconCode: habit.iconCode,
+              colorValue: habit.colorValue,
+              difficulty: habit.difficulty.name,
+              targetValue: Value(habit.targetValue?.toString()),
+              unit: Value(habit.unit),
+              startDate: habit.startDate.toIso8601String(),
+              endDate: Value(habit.endDate?.toIso8601String()),
+              status: habit.status.name,
+              shareName: Value(habit.shareName),
+              createdAt: Value(habit.createdAt),
+              updatedAt: Value(habit.updatedAt),
+              archivedAt: Value(habit.archivedAt),
+              deletedAt: Value(habit.deletedAt),
+            ),
+          );
+      await database
+          .into(database.habitSchedules)
+          .insertOnConflictUpdate(
+            db.HabitSchedulesCompanion.insert(
+              id: schedule.id,
+              habitId: schedule.habitId,
+              scheduleType: schedule.type.name,
+              intervalValue: Value(schedule.intervalDays),
+              timesPerPeriod: Value(schedule.timesPerPeriod),
+              periodType: Value(schedule.period?.name),
+              preferredMinuteOfDay: Value(schedule.preferredMinuteOfDay),
+              timezoneId: schedule.timezoneId,
+              updatedAt: Value(habit.updatedAt),
+            ),
+          );
+      await (database.delete(
+        database.scheduleWeekdays,
+      )..where((row) => row.scheduleId.equals(schedule.id))).go();
+      await (database.delete(
+        database.scheduleDates,
+      )..where((row) => row.scheduleId.equals(schedule.id))).go();
+      for (final weekday in schedule.weekdays) {
+        await database
+            .into(database.scheduleWeekdays)
+            .insert(
+              db.ScheduleWeekdaysCompanion.insert(
+                scheduleId: schedule.id,
+                weekday: weekday,
+              ),
+            );
+      }
+      for (final date in schedule.dates) {
+        await database
+            .into(database.scheduleDates)
+            .insert(
+              db.ScheduleDatesCompanion.insert(
+                scheduleId: schedule.id,
+                scheduledDate: date.toIso8601String(),
+              ),
+            );
+      }
+    });
+  }
+
+  @override
+  Future<domain.HabitEntry> completeBinary({
+    required String habitId,
+    required String entryId,
+    required domain.LocalDate logicalDate,
+    required DateTime completedAt,
+  }) {
+    if (!completedAt.isUtc) {
+      throw ArgumentError.value(completedAt, 'completedAt', 'Must use UTC');
+    }
+    return database.transaction(() async {
+      final habit = await (database.select(
+        database.habits,
+      )..where((row) => row.id.equals(habitId))).getSingleOrNull();
+      if (habit == null) {
+        throw StateError('Habit not found');
+      }
+      if (habit.type != domain.HabitType.binary.name) {
+        throw StateError('Only binary habits can use binary completion');
+      }
+      final date = logicalDate.toIso8601String();
+      final existing =
+          await (database.select(database.habitEntries)..where(
+                (row) =>
+                    row.habitId.equals(habitId) &
+                    row.scheduledDate.equals(date),
+              ))
+              .getSingleOrNull();
+      if (existing?.status == domain.HabitEntryStatus.completed.name) {
+        return _mapEntry(existing!);
+      }
+      if (existing == null) {
+        await database
+            .into(database.habitEntries)
+            .insert(
+              db.HabitEntriesCompanion.insert(
+                id: entryId,
+                habitId: habitId,
+                scheduledDate: date,
+                status: domain.HabitEntryStatus.completed.name,
+                completedAt: Value(completedAt),
+                createdAt: Value(completedAt),
+                updatedAt: Value(completedAt),
+              ),
+            );
+      } else {
+        await (database.update(
+          database.habitEntries,
+        )..where((row) => row.id.equals(existing.id))).write(
+          db.HabitEntriesCompanion(
+            status: Value(domain.HabitEntryStatus.completed.name),
+            numericValue: const Value(null),
+            durationSeconds: const Value(null),
+            completedAt: Value(completedAt),
+            updatedAt: Value(completedAt),
+          ),
+        );
+      }
+      await database
+          .into(database.widgetSyncJobs)
+          .insert(
+            db.WidgetSyncJobsCompanion.insert(
+              reason: 'habitCompletion',
+              payload: Value('$habitId|$date'),
+              createdAt: Value(completedAt),
+            ),
+          );
+      final saved =
+          await (database.select(database.habitEntries)..where(
+                (row) =>
+                    row.habitId.equals(habitId) &
+                    row.scheduledDate.equals(date),
+              ))
+              .getSingle();
+      return _mapEntry(saved);
+    });
+  }
+
+  domain.Habit _mapHabit(db.Habit row) {
+    return domain.Habit(
+      id: row.id,
+      name: row.name,
+      description: row.description,
+      type: _enumByName(domain.HabitType.values, row.type),
+      categoryId: row.categoryId,
+      iconCode: row.iconCode,
+      colorValue: row.colorValue,
+      difficulty: _enumByName(domain.HabitDifficulty.values, row.difficulty),
+      targetValue: row.targetValue == null
+          ? null
+          : double.parse(row.targetValue!),
+      unit: row.unit,
+      startDate: domain.LocalDate.parse(row.startDate),
+      endDate: row.endDate == null
+          ? null
+          : domain.LocalDate.parse(row.endDate!),
+      status: _enumByName(domain.HabitStatus.values, row.status),
+      shareName: row.shareName,
+      createdAt: row.createdAt.toUtc(),
+      updatedAt: row.updatedAt.toUtc(),
+      archivedAt: row.archivedAt?.toUtc(),
+      deletedAt: row.deletedAt?.toUtc(),
+    );
+  }
+
+  Future<domain.HabitSchedule?> _loadSchedule(domain.Habit habit) async {
+    final row =
+        await (database.select(database.habitSchedules)
+              ..where((schedule) => schedule.habitId.equals(habit.id)))
+            .getSingleOrNull();
+    if (row == null) return null;
+    final weekdays =
+        (await (database.select(
+              database.scheduleWeekdays,
+            )..where((day) => day.scheduleId.equals(row.id))).get())
+            .map((value) => value.weekday)
+            .toSet();
+    final dates =
+        (await (database.select(
+              database.scheduleDates,
+            )..where((date) => date.scheduleId.equals(row.id))).get())
+            .map((value) => domain.LocalDate.parse(value.scheduledDate))
+            .toSet();
+
+    return switch (_enumByName(
+      domain.HabitScheduleType.values,
+      row.scheduleType,
+    )) {
+      domain.HabitScheduleType.daily => domain.HabitSchedule.daily(
+        id: row.id,
+        habitId: row.habitId,
+        timezoneId: row.timezoneId,
+        preferredMinuteOfDay: row.preferredMinuteOfDay,
+      ),
+      domain.HabitScheduleType.selectedDays =>
+        domain.HabitSchedule.selectedDays(
+          id: row.id,
+          habitId: row.habitId,
+          timezoneId: row.timezoneId,
+          weekdays: weekdays,
+          preferredMinuteOfDay: row.preferredMinuteOfDay,
+        ),
+      domain.HabitScheduleType.weekdays => domain.HabitSchedule.weekdays(
+        id: row.id,
+        habitId: row.habitId,
+        timezoneId: row.timezoneId,
+      ),
+      domain.HabitScheduleType.weekends => domain.HabitSchedule.weekends(
+        id: row.id,
+        habitId: row.habitId,
+        timezoneId: row.timezoneId,
+      ),
+      domain.HabitScheduleType.interval => domain.HabitSchedule.interval(
+        id: row.id,
+        habitId: row.habitId,
+        timezoneId: row.timezoneId,
+        intervalDays: row.intervalValue!,
+        anchorDate: habit.startDate,
+      ),
+      domain.HabitScheduleType.specificDates =>
+        domain.HabitSchedule.specificDates(
+          id: row.id,
+          habitId: row.habitId,
+          timezoneId: row.timezoneId,
+          dates: dates,
+        ),
+      domain.HabitScheduleType.periodQuota => domain.HabitSchedule.periodQuota(
+        id: row.id,
+        habitId: row.habitId,
+        timezoneId: row.timezoneId,
+        timesPerPeriod: row.timesPerPeriod!,
+        period: _enumByName(domain.SchedulePeriod.values, row.periodType!),
+      ),
+    };
+  }
+
+  domain.HabitEntry _mapEntry(db.HabitEntry row) {
+    return domain.HabitEntry(
+      id: row.id,
+      habitId: row.habitId,
+      logicalDate: domain.LocalDate.parse(row.scheduledDate),
+      status: _enumByName(domain.HabitEntryStatus.values, row.status),
+      numericValue: row.numericValue == null
+          ? null
+          : double.parse(row.numericValue!),
+      durationSeconds: row.durationSeconds,
+      note: row.note,
+      completedAt: row.completedAt?.toUtc(),
+      createdAt: row.createdAt.toUtc(),
+      updatedAt: row.updatedAt.toUtc(),
+    );
+  }
+}
+
+T _enumByName<T extends Enum>(List<T> values, String name) {
+  return values.firstWhere(
+    (value) => value.name == name,
+    orElse: () => throw FormatException('Unknown ${T.toString()} value', name),
+  );
+}

@@ -1,0 +1,26 @@
+import 'habit.dart';
+import 'habit_schedule.dart';
+import 'habit_support_models.dart';
+import 'local_date.dart';
+
+final class HabitAggregate {
+  const HabitAggregate({required this.habit, required this.schedule});
+
+  final Habit habit;
+  final HabitSchedule schedule;
+}
+
+abstract interface class HabitRepository {
+  Stream<List<HabitAggregate>> watchActive();
+
+  Future<HabitAggregate?> findById(String habitId);
+
+  Future<void> save(HabitAggregate aggregate);
+
+  Future<HabitEntry> completeBinary({
+    required String habitId,
+    required String entryId,
+    required LocalDate logicalDate,
+    required DateTime completedAt,
+  });
+}

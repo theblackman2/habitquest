@@ -325,4 +325,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get localDataPrivacyNote =>
       'Your settings and habit data stay on this device unless you explicitly export them.';
+
+  @override
+  String get createHabitTitle => 'Create a habit';
+
+  @override
+  String get editHabitTitle => 'Edit habit';
+
+  @override
+  String get habitNameLabel => 'Habit name';
+
+  @override
+  String get habitNameHint => 'Read for 10 minutes';
+
+  @override
+  String get habitNameRequired => 'Enter a habit name.';
+
+  @override
+  String get descriptionOptional => 'Description (optional)';
+
+  @override
+  String get difficultyTitle => 'Difficulty';
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String get selectedDaysTitle => 'Choose specific days';
+
+  @override
+  String get selectedDaysDescription =>
+      'The habit appears only on your selected days.';
+
+  @override
+  String get everyDayDescription => 'The habit appears every day.';
+
+  @override
+  String get selectOneDay => 'Select at least one day.';
+
+  @override
+  String get createHabitAction => 'Create habit';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get completeToday => 'Complete today';
+
+  @override
+  String get habitCompleted => 'Habit completed!';
+
+  @override
+  String get habitNotDue => 'This habit is not scheduled for today.';
+
+  @override
+  String get habitNotFound => 'Habit not found.';
 }

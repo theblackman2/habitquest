@@ -691,6 +691,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your settings and habit data stay on this device unless you explicitly export them.'**
   String get localDataPrivacyNote;
+
+  /// No description provided for @createHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a habit'**
+  String get createHabitTitle;
+
+  /// No description provided for @editHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit habit'**
+  String get editHabitTitle;
+
+  /// No description provided for @habitNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit name'**
+  String get habitNameLabel;
+
+  /// No description provided for @habitNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read for 10 minutes'**
+  String get habitNameHint;
+
+  /// No description provided for @habitNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a habit name.'**
+  String get habitNameRequired;
+
+  /// No description provided for @descriptionOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get descriptionOptional;
+
+  /// No description provided for @difficultyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get difficultyTitle;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get difficultyMedium;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get difficultyHard;
+
+  /// No description provided for @selectedDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose specific days'**
+  String get selectedDaysTitle;
+
+  /// No description provided for @selectedDaysDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The habit appears only on your selected days.'**
+  String get selectedDaysDescription;
+
+  /// No description provided for @everyDayDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The habit appears every day.'**
+  String get everyDayDescription;
+
+  /// No description provided for @selectOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one day.'**
+  String get selectOneDay;
+
+  /// No description provided for @createHabitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create habit'**
+  String get createHabitAction;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @completeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete today'**
+  String get completeToday;
+
+  /// No description provided for @habitCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit completed!'**
+  String get habitCompleted;
+
+  /// No description provided for @habitNotDue.
+  ///
+  /// In en, this message translates to:
+  /// **'This habit is not scheduled for today.'**
+  String get habitNotDue;
+
+  /// No description provided for @habitNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit not found.'**
+  String get habitNotFound;
 }
 
 class _AppLocalizationsDelegate

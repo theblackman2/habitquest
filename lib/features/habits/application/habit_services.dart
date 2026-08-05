@@ -1,0 +1,213 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/database/app_database.dart' show appDatabaseProvider;
+import '../../../core/ids/id_generator.dart';
+import '../../../core/time/app_clock.dart';
+import '../data/drift_habit_repository.dart';
+import '../domain/habit_models.dart';
+
+final habitRepositoryProvider = Provider<HabitRepository>(
+  (ref) => DriftHabitRepository(ref.read(appDatabaseProvider)),
+);
+
+final activeHabitsProvider = StreamProvider<List<HabitAggregate>>(
+  (ref) => ref.watch(habitRepositoryProvider).watchActive(),
+);
+
+final habitByIdProvider = FutureProvider.family<HabitAggregate?, String>(
+  (ref, habitId) => ref.watch(habitRepositoryProvider).findById(habitId),
+);
+
+final class BinaryHabitDraft {
+  BinaryHabitDraft({
+    required String name,
+    required this.difficulty,
+    required this.startDate,
+    required this.timezoneId,
+    this.description,
+    this.selectedWeekdays = const {},
+  }) : name = name.trim();
+
+  final String name;
+  final String? description;
+  final HabitDifficulty difficulty;
+  final LocalDate startDate;
+  final String timezoneId;
+  final Set<int> selectedWeekdays;
+
+  bool get isDaily => selectedWeekdays.isEmpty;
+}
+
+abstract interface class HabitCommandService {
+  Future<HabitAggregate> createBinary(BinaryHabitDraft draft);
+
+  Future<HabitAggregate> updateBinary({
+    required HabitAggregate existing,
+    required BinaryHabitDraft draft,
+  });
+}
+
+final class DefaultHabitCommandService implements HabitCommandService {
+  const DefaultHabitCommandService({
+    required this.repository,
+    required this.clock,
+    required this.ids,
+  });
+
+  final HabitRepository repository;
+  final AppClock clock;
+  final IdGenerator ids;
+
+  @override
+  Future<HabitAggregate> createBinary(BinaryHabitDraft draft) async {
+    final instant = clock.nowUtc();
+    final habitId = ids.next();
+    final aggregate = HabitAggregate(
+      habit: Habit(
+        id: habitId,
+        name: draft.name,
+        description: _optionalText(draft.description),
+        type: HabitType.binary,
+        iconCode: 'check_circle',
+        colorValue: 0xFF6C5CE7,
+        difficulty: draft.difficulty,
+        startDate: draft.startDate,
+        status: HabitStatus.active,
+        createdAt: instant,
+        updatedAt: instant,
+      ),
+      schedule: _schedule(id: ids.next(), habitId: habitId, draft: draft),
+    );
+    await repository.save(aggregate);
+    return aggregate;
+  }
+
+  @override
+  Future<HabitAggregate> updateBinary({
+    required HabitAggregate existing,
+    required BinaryHabitDraft draft,
+  }) async {
+    if (existing.habit.type != HabitType.binary) {
+      throw StateError('Only binary habits can be edited by this service');
+    }
+    final previous = existing.habit;
+    final updated = HabitAggregate(
+      habit: Habit(
+        id: previous.id,
+        name: draft.name,
+        description: _optionalText(draft.description),
+        type: previous.type,
+        categoryId: previous.categoryId,
+        iconCode: previous.iconCode,
+        colorValue: previous.colorValue,
+        difficulty: draft.difficulty,
+        targetValue: previous.targetValue,
+        unit: previous.unit,
+        startDate: previous.startDate,
+        endDate: previous.endDate,
+        status: previous.status,
+        shareName: previous.shareName,
+        createdAt: previous.createdAt,
+        updatedAt: clock.nowUtc(),
+        archivedAt: previous.archivedAt,
+        deletedAt: previous.deletedAt,
+      ),
+      schedule: _schedule(
+        id: existing.schedule.id,
+        habitId: existing.habit.id,
+        draft: draft,
+      ),
+    );
+    await repository.save(updated);
+    return updated;
+  }
+
+  HabitSchedule _schedule({
+    required String id,
+    required String habitId,
+    required BinaryHabitDraft draft,
+  }) {
+    if (draft.isDaily) {
+      return HabitSchedule.daily(
+        id: id,
+        habitId: habitId,
+        timezoneId: draft.timezoneId,
+      );
+    }
+    return HabitSchedule.selectedDays(
+      id: id,
+      habitId: habitId,
+      timezoneId: draft.timezoneId,
+      weekdays: draft.selectedWeekdays,
+    );
+  }
+}
+
+abstract interface class CompletionService {
+  Future<HabitEntry> completeBinary({
+    required String habitId,
+    required LocalDate logicalDate,
+  });
+}
+
+final class DefaultCompletionService implements CompletionService {
+  const DefaultCompletionService({
+    required this.repository,
+    required this.scheduleEngine,
+    required this.clock,
+    required this.ids,
+  });
+
+  final HabitRepository repository;
+  final ScheduleEngine scheduleEngine;
+  final AppClock clock;
+  final IdGenerator ids;
+
+  @override
+  Future<HabitEntry> completeBinary({
+    required String habitId,
+    required LocalDate logicalDate,
+  }) async {
+    final aggregate = await repository.findById(habitId);
+    if (aggregate == null) throw StateError('Habit not found');
+    if (aggregate.habit.type != HabitType.binary) {
+      throw StateError('Habit is not binary');
+    }
+    final evaluation = scheduleEngine.evaluate(
+      habit: aggregate.habit,
+      schedule: aggregate.schedule,
+      date: logicalDate,
+    );
+    if (!evaluation.isDue) {
+      throw StateError('Habit is not due on $logicalDate');
+    }
+    return repository.completeBinary(
+      habitId: habitId,
+      entryId: ids.next(),
+      logicalDate: logicalDate,
+      completedAt: clock.nowUtc(),
+    );
+  }
+}
+
+final habitCommandServiceProvider = Provider<HabitCommandService>(
+  (ref) => DefaultHabitCommandService(
+    repository: ref.watch(habitRepositoryProvider),
+    clock: ref.watch(appClockProvider),
+    ids: ref.watch(idGeneratorProvider),
+  ),
+);
+
+final completionServiceProvider = Provider<CompletionService>(
+  (ref) => DefaultCompletionService(
+    repository: ref.watch(habitRepositoryProvider),
+    scheduleEngine: const DefaultScheduleEngine(),
+    clock: ref.watch(appClockProvider),
+    ids: ref.watch(idGeneratorProvider),
+  ),
+);
+
+String? _optionalText(String? value) {
+  final trimmed = value?.trim();
+  return trimmed == null || trimmed.isEmpty ? null : trimmed;
+}
