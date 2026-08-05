@@ -6,6 +6,8 @@ import '../features/foundation/presentation/app_navigation_shell.dart';
 import '../features/foundation/presentation/component_gallery_screen.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
 import '../features/onboarding/presentation/onboarding_intro_flow.dart';
+import '../features/onboarding/application/onboarding_controller.dart';
+import '../features/onboarding/presentation/onboarding_first_habit_screen.dart';
 import '../features/onboarding/presentation/onboarding_preferences_screen.dart';
 import '../features/onboarding/presentation/onboarding_reminder_screen.dart';
 import '../features/onboarding/presentation/splash_screen.dart';
@@ -36,7 +38,26 @@ class SplashRoute extends GoRouteData with $SplashRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return SplashScreen(onFinished: () => const OnboardingRoute().go(context));
+    return const _SplashGate();
+  }
+}
+
+class _SplashGate extends ConsumerWidget {
+  const _SplashGate();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return SplashScreen(
+      onFinished: () async {
+        final completed = await ref.read(onboardingControllerProvider.future);
+        if (!context.mounted) return;
+        if (completed) {
+          const TodayRoute().go(context);
+        } else {
+          const OnboardingRoute().go(context);
+        }
+      },
+    );
   }
 }
 
@@ -48,7 +69,7 @@ class OnboardingRoute extends GoRouteData with $OnboardingRoute {
   Widget build(BuildContext context, GoRouterState state) {
     return OnboardingIntroFlow(
       onFinished: () => const OnboardingPreferencesRoute().go(context),
-      onSkip: () => const TodayRoute().go(context),
+      onSkip: () => const OnboardingFirstHabitRoute().go(context),
     );
   }
 }
@@ -74,7 +95,21 @@ class OnboardingReminderRoute extends GoRouteData
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return OnboardingReminderScreen(
-      onContinue: () => const TodayRoute().go(context),
+      onContinue: () => const OnboardingFirstHabitRoute().go(context),
+    );
+  }
+}
+
+@TypedGoRoute<OnboardingFirstHabitRoute>(path: '/onboarding/first-habit')
+class OnboardingFirstHabitRoute extends GoRouteData
+    with $OnboardingFirstHabitRoute {
+  const OnboardingFirstHabitRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return OnboardingFirstHabitScreen(
+      onCreateHabit: () => const AddRoute().go(context),
+      onExplore: () => const TodayRoute().go(context),
     );
   }
 }

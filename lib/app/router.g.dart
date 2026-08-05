@@ -11,6 +11,7 @@ List<RouteBase> get $appRoutes => [
   $onboardingRoute,
   $onboardingPreferencesRoute,
   $onboardingReminderRoute,
+  $onboardingFirstHabitRoute,
   $appShellRoute,
   $habitRoute,
   $completeHabitRoute,
@@ -111,6 +112,33 @@ mixin $OnboardingReminderRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/onboarding/reminder');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $onboardingFirstHabitRoute => GoRouteData.$route(
+  path: '/onboarding/first-habit',
+  hasOverriddenOnExit: false,
+  factory: $OnboardingFirstHabitRoute._fromState,
+);
+
+mixin $OnboardingFirstHabitRoute on GoRouteData {
+  static OnboardingFirstHabitRoute _fromState(GoRouterState state) =>
+      const OnboardingFirstHabitRoute();
+
+  @override
+  String get location => GoRouteData.$location('/onboarding/first-habit');
 
   @override
   void go(BuildContext context) => context.go(location);

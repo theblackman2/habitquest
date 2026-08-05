@@ -278,4 +278,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notNow => 'Pas maintenant';
+
+  @override
+  String get firstHabitTitle => 'Commencez votre première quête';
+
+  @override
+  String get firstHabitDescription =>
+      'Créez une petite habitude maintenant, ou explorez HabitQuest et ajoutez-la quand vous serez prêt.';
+
+  @override
+  String get firstHabitTip =>
+      'Une habitude de deux minutes est un excellent point de départ.';
+
+  @override
+  String get createFirstHabit => 'Créer ma première habitude';
+
+  @override
+  String get exploreFirst => 'Explorer d\'abord';
 }

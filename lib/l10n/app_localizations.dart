@@ -601,6 +601,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get notNow;
+
+  /// No description provided for @firstHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin your first quest'**
+  String get firstHabitTitle;
+
+  /// No description provided for @firstHabitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one small habit now, or explore HabitQuest and add it when you are ready.'**
+  String get firstHabitDescription;
+
+  /// No description provided for @firstHabitTip.
+  ///
+  /// In en, this message translates to:
+  /// **'A habit that takes two minutes is a great place to start.'**
+  String get firstHabitTip;
+
+  /// No description provided for @createFirstHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create my first habit'**
+  String get createFirstHabit;
+
+  /// No description provided for @exploreFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore first'**
+  String get exploreFirst;
 }
 
 class _AppLocalizationsDelegate

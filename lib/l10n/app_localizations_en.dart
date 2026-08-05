@@ -275,4 +275,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notNow => 'Not now';
+
+  @override
+  String get firstHabitTitle => 'Begin your first quest';
+
+  @override
+  String get firstHabitDescription =>
+      'Create one small habit now, or explore HabitQuest and add it when you are ready.';
+
+  @override
+  String get firstHabitTip =>
+      'A habit that takes two minutes is a great place to start.';
+
+  @override
+  String get createFirstHabit => 'Create my first habit';
+
+  @override
+  String get exploreFirst => 'Explore first';
 }
