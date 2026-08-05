@@ -10,10 +10,7 @@ import '../domain/habit_models.dart';
 import 'numeric_habit_form_screen.dart';
 import 'avoidance_habit_form_screen.dart';
 import 'timed_habit_form_screen.dart';
-
-final currentLocalDateProvider = Provider<LocalDate>(
-  (ref) => LocalDate.fromDateTime(DateTime.now()),
-);
+import 'habit_entry_actions.dart';
 
 class HabitEditorScreen extends ConsumerWidget {
   const HabitEditorScreen({
@@ -304,6 +301,10 @@ class _BinaryHabitFormScreenState extends ConsumerState<BinaryHabitFormScreen> {
                   onPressed: _complete,
                   icon: Icons.task_alt_rounded,
                   expand: true,
+                ),
+                HabitEntryActionsButton(
+                  habitId: widget.initial!.habit.id,
+                  date: ref.watch(currentLocalDateProvider),
                 ),
               ],
             ],

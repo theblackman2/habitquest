@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/features/habits/application/timer_service.dart';
+import 'package:habitquest/features/habits/application/habit_services.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/habits/presentation/binary_habit_form_screen.dart';
 import 'package:habitquest/features/habits/presentation/timed_habit_form_screen.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
 

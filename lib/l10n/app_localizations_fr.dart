@@ -504,4 +504,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get avoidanceSuccessRecorded => 'Réussite d\'évitement enregistrée.';
+
+  @override
+  String get manageEntry => 'Gérer l\'entrée';
+
+  @override
+  String get entryNote => 'Note';
+
+  @override
+  String get markComplete => 'Terminer';
+
+  @override
+  String get skipEntry => 'Ignorer';
+
+  @override
+  String get markFailed => 'Marquer comme manquée';
+
+  @override
+  String get saveNote => 'Enregistrer la note';
+
+  @override
+  String get undoEntry => 'Annuler l\'entrée';
 }

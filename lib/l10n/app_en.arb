@@ -162,5 +162,12 @@
   "confirmAvoidanceDescription": "Only confirm after you successfully avoided this behavior for today.",
   "cancelAction": "Cancel",
   "confirmSuccessAction": "Confirm success",
-  "avoidanceSuccessRecorded": "Avoidance success recorded."
+  "avoidanceSuccessRecorded": "Avoidance success recorded.",
+  "manageEntry": "Manage entry",
+  "entryNote": "Note",
+  "markComplete": "Complete",
+  "skipEntry": "Skip",
+  "markFailed": "Mark missed",
+  "saveNote": "Save note",
+  "undoEntry": "Undo entry"
 }

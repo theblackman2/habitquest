@@ -17,6 +17,16 @@ abstract interface class HabitRepository {
 
   Future<void> save(HabitAggregate aggregate);
 
+  Future<HabitEntry?> findEntry(String habitId, LocalDate logicalDate);
+
+  Future<void> saveEntry(HabitEntry entry);
+
+  Future<void> deleteEntry(
+    String habitId,
+    LocalDate logicalDate,
+    DateTime changedAt,
+  );
+
   Future<HabitEntry> completeBinary({
     required String habitId,
     required String entryId,

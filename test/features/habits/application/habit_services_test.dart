@@ -3,6 +3,7 @@ import 'package:habitquest/core/ids/id_generator.dart';
 import 'package:habitquest/core/time/app_clock.dart';
 import 'package:habitquest/features/habits/application/habit_services.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
+import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
 
 void main() {
   final instant = DateTime.utc(2026, 8, 5, 8);
@@ -175,6 +176,65 @@ void main() {
     expect(aggregate.habit.type, HabitType.avoidance);
     expect(entry.status, HabitEntryStatus.completed);
   });
+
+  test(
+    'entry editing enforces seven-day history and supports notes and undo',
+    () async {
+      final repository = _MemoryHabitRepository()..saved = _binaryAggregate();
+      final service = DefaultEntryEditingService(
+        repository: repository,
+        clock: FixedAppClock(instant),
+        ids: _SequenceIds(),
+        today: LocalDate(2026, 8, 10),
+        window: HistoricalEditingWindow.lastSevenDays,
+      );
+
+      final skipped = await service.skip(
+        habitId: 'habit-history',
+        date: LocalDate(2026, 8, 4),
+        note: 'Travel day',
+      );
+      expect(skipped.status, HabitEntryStatus.skipped);
+      expect(skipped.note, 'Travel day');
+      final noted = await service.setNote(
+        habitId: 'habit-history',
+        date: LocalDate(2026, 8, 4),
+        note: 'Planned travel',
+      );
+      expect(noted.note, 'Planned travel');
+      await service.undo(habitId: 'habit-history', date: LocalDate(2026, 8, 4));
+      expect(repository.completedEntry, isNull);
+
+      await expectLater(
+        service.skip(habitId: 'habit-history', date: LocalDate(2026, 8, 3)),
+        throwsStateError,
+      );
+    },
+  );
+}
+
+HabitAggregate _binaryAggregate() {
+  final now = DateTime.utc(2026, 8, 1);
+  final habit = Habit(
+    id: 'habit-history',
+    name: 'Read',
+    type: HabitType.binary,
+    iconCode: 'book',
+    colorValue: 1,
+    difficulty: HabitDifficulty.easy,
+    startDate: LocalDate(2026, 8, 1),
+    status: HabitStatus.active,
+    createdAt: now,
+    updatedAt: now,
+  );
+  return HabitAggregate(
+    habit: habit,
+    schedule: HabitSchedule.daily(
+      id: 'schedule-history',
+      habitId: habit.id,
+      timezoneId: 'Africa/Kinshasa',
+    ),
+  );
 }
 
 final class _SequenceIds implements IdGenerator {
@@ -187,6 +247,20 @@ final class _SequenceIds implements IdGenerator {
 final class _MemoryHabitRepository implements HabitRepository {
   HabitAggregate? saved;
   HabitEntry? completedEntry;
+
+  @override
+  Future<void> deleteEntry(
+    String habitId,
+    LocalDate logicalDate,
+    DateTime changedAt,
+  ) async => completedEntry = null;
+
+  @override
+  Future<HabitEntry?> findEntry(String habitId, LocalDate logicalDate) async =>
+      completedEntry;
+
+  @override
+  Future<void> saveEntry(HabitEntry entry) async => completedEntry = entry;
 
   @override
   Future<HabitEntry> confirmAvoidanceSuccess({

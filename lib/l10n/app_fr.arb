@@ -162,5 +162,12 @@
   "confirmAvoidanceDescription": "Confirmez uniquement après avoir évité ce comportement pendant toute la journée.",
   "cancelAction": "Annuler",
   "confirmSuccessAction": "Confirmer la réussite",
-  "avoidanceSuccessRecorded": "Réussite d'évitement enregistrée."
+  "avoidanceSuccessRecorded": "Réussite d'évitement enregistrée.",
+  "manageEntry": "Gérer l'entrée",
+  "entryNote": "Note",
+  "markComplete": "Terminer",
+  "skipEntry": "Ignorer",
+  "markFailed": "Marquer comme manquée",
+  "saveNote": "Enregistrer la note",
+  "undoEntry": "Annuler l'entrée"
 }

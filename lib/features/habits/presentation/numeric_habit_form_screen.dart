@@ -6,7 +6,7 @@ import '../../../core/presentation/components/hq_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/habit_services.dart';
 import '../domain/habit_models.dart';
-import 'binary_habit_form_screen.dart';
+import 'habit_entry_actions.dart';
 
 class NumericHabitFormScreen extends ConsumerStatefulWidget {
   const NumericHabitFormScreen({
@@ -140,6 +140,11 @@ class _NumericFormState extends ConsumerState<NumericHabitFormScreen> {
                 variant: HqButtonVariant.secondary,
                 onPressed: _progress,
                 expand: true,
+              ),
+            if (widget.initial != null)
+              HabitEntryActionsButton(
+                habitId: widget.initial!.habit.id,
+                date: ref.watch(currentLocalDateProvider),
               ),
           ],
         ),

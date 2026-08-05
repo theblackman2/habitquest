@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/app_database.dart' show appDatabaseProvider;
 import '../../../core/ids/id_generator.dart';
 import '../../../core/time/app_clock.dart';
+import '../../settings/application/habit_preferences_controller.dart';
 import '../data/drift_habit_repository.dart';
 import '../domain/habit_models.dart';
 
@@ -17,6 +18,20 @@ final activeHabitsProvider = StreamProvider<List<HabitAggregate>>(
 final habitByIdProvider = FutureProvider.family<HabitAggregate?, String>(
   (ref, habitId) => ref.watch(habitRepositoryProvider).findById(habitId),
 );
+
+final currentLocalDateProvider = Provider<LocalDate>(
+  (ref) => LocalDate.fromDateTime(DateTime.now()),
+);
+
+final habitEntryProvider =
+    FutureProvider.family<HabitEntry?, ({String habitId, LocalDate date})>((
+      ref,
+      key,
+    ) {
+      return ref
+          .watch(habitRepositoryProvider)
+          .findEntry(key.habitId, key.date);
+    });
 
 final class BinaryHabitDraft {
   BinaryHabitDraft({
@@ -580,6 +595,148 @@ final completionServiceProvider = Provider<CompletionService>(
     ids: ref.watch(idGeneratorProvider),
   ),
 );
+
+abstract interface class EntryEditingService {
+  Future<HabitEntry> skip({
+    required String habitId,
+    required LocalDate date,
+    String? note,
+  });
+
+  Future<HabitEntry> setNote({
+    required String habitId,
+    required LocalDate date,
+    required String? note,
+  });
+
+  Future<void> undo({required String habitId, required LocalDate date});
+
+  Future<HabitEntry> correctBinary({
+    required String habitId,
+    required LocalDate date,
+    required HabitEntryStatus status,
+  });
+}
+
+final class DefaultEntryEditingService implements EntryEditingService {
+  const DefaultEntryEditingService({
+    required this.repository,
+    required this.clock,
+    required this.ids,
+    required this.today,
+    required this.window,
+  });
+
+  final HabitRepository repository;
+  final AppClock clock;
+  final IdGenerator ids;
+  final LocalDate today;
+  final HistoricalEditingWindow window;
+
+  @override
+  Future<HabitEntry> skip({
+    required String habitId,
+    required LocalDate date,
+    String? note,
+  }) => _write(habitId, date, HabitEntryStatus.skipped, note: note);
+
+  @override
+  Future<HabitEntry> setNote({
+    required String habitId,
+    required LocalDate date,
+    required String? note,
+  }) async {
+    _ensureEditable(date);
+    final existing = await repository.findEntry(habitId, date);
+    if (existing == null) throw StateError('Entry not found');
+    final now = clock.nowUtc();
+    final updated = HabitEntry(
+      id: existing.id,
+      habitId: habitId,
+      logicalDate: date,
+      status: existing.status,
+      numericValue: existing.numericValue,
+      durationSeconds: existing.durationSeconds,
+      note: _optionalText(note),
+      completedAt: existing.completedAt,
+      createdAt: existing.createdAt,
+      updatedAt: now,
+    );
+    await repository.saveEntry(updated);
+    return updated;
+  }
+
+  @override
+  Future<void> undo({required String habitId, required LocalDate date}) async {
+    _ensureEditable(date);
+    await repository.deleteEntry(habitId, date, clock.nowUtc());
+  }
+
+  @override
+  Future<HabitEntry> correctBinary({
+    required String habitId,
+    required LocalDate date,
+    required HabitEntryStatus status,
+  }) {
+    if (status != HabitEntryStatus.completed &&
+        status != HabitEntryStatus.skipped &&
+        status != HabitEntryStatus.failed) {
+      throw ArgumentError.value(status, 'status', 'Unsupported correction');
+    }
+    return _write(habitId, date, status);
+  }
+
+  Future<HabitEntry> _write(
+    String habitId,
+    LocalDate date,
+    HabitEntryStatus status, {
+    String? note,
+  }) async {
+    _ensureEditable(date);
+    final aggregate = await repository.findById(habitId);
+    if (aggregate == null) throw StateError('Habit not found');
+    final existing = await repository.findEntry(habitId, date);
+    final now = clock.nowUtc();
+    final entry = HabitEntry(
+      id: existing?.id ?? ids.next(),
+      habitId: habitId,
+      logicalDate: date,
+      status: status,
+      note: _optionalText(note) ?? existing?.note,
+      completedAt: status == HabitEntryStatus.completed ? now : null,
+      createdAt: existing?.createdAt ?? now,
+      updatedAt: now,
+    );
+    await repository.saveEntry(entry);
+    return entry;
+  }
+
+  void _ensureEditable(LocalDate date) {
+    if (date.isAfter(today)) {
+      throw StateError('Future entries cannot be edited');
+    }
+    final age = today.daysSince(date);
+    final allowed = switch (window) {
+      HistoricalEditingWindow.allHistory => true,
+      HistoricalEditingWindow.lastSevenDays => age <= 6,
+      HistoricalEditingWindow.disabled => age == 0,
+    };
+    if (!allowed) throw StateError('Entry is outside the editing window');
+  }
+}
+
+final entryEditingServiceProvider = Provider<EntryEditingService>((ref) {
+  final preferences =
+      ref.watch(habitPreferencesControllerProvider).value ??
+      const HabitPreferences();
+  return DefaultEntryEditingService(
+    repository: ref.watch(habitRepositoryProvider),
+    clock: ref.watch(appClockProvider),
+    ids: ref.watch(idGeneratorProvider),
+    today: ref.watch(currentLocalDateProvider),
+    window: preferences.historicalEditingWindow,
+  );
+});
 
 String? _optionalText(String? value) {
   final trimmed = value?.trim();

@@ -41,6 +41,91 @@ final class DriftHabitRepository implements domain.HabitRepository {
   }
 
   @override
+  Future<domain.HabitEntry?> findEntry(
+    String habitId,
+    domain.LocalDate logicalDate,
+  ) async {
+    final row =
+        await (database.select(database.habitEntries)..where(
+              (entry) =>
+                  entry.habitId.equals(habitId) &
+                  entry.scheduledDate.equals(logicalDate.toIso8601String()),
+            ))
+            .getSingleOrNull();
+    return row == null ? null : _mapEntry(row);
+  }
+
+  @override
+  Future<void> saveEntry(domain.HabitEntry entry) {
+    return database.transaction(() async {
+      final existing =
+          await (database.select(database.habitEntries)..where(
+                (row) =>
+                    row.habitId.equals(entry.habitId) &
+                    row.scheduledDate.equals(
+                      entry.logicalDate.toIso8601String(),
+                    ),
+              ))
+              .getSingleOrNull();
+      final id = existing?.id ?? entry.id;
+      await database
+          .into(database.habitEntries)
+          .insertOnConflictUpdate(
+            db.HabitEntriesCompanion.insert(
+              id: id,
+              habitId: entry.habitId,
+              scheduledDate: entry.logicalDate.toIso8601String(),
+              status: entry.status.name,
+              numericValue: Value(entry.numericValue?.toString()),
+              durationSeconds: Value(entry.durationSeconds),
+              note: Value(entry.note),
+              completedAt: Value(entry.completedAt),
+              createdAt: Value(existing?.createdAt ?? entry.createdAt),
+              updatedAt: Value(entry.updatedAt),
+            ),
+          );
+      await _queueEntryRefresh(
+        entry.habitId,
+        entry.logicalDate,
+        entry.updatedAt,
+      );
+    });
+  }
+
+  @override
+  Future<void> deleteEntry(
+    String habitId,
+    domain.LocalDate logicalDate,
+    DateTime changedAt,
+  ) {
+    return database.transaction(() async {
+      await (database.delete(database.habitEntries)..where(
+            (row) =>
+                row.habitId.equals(habitId) &
+                row.scheduledDate.equals(logicalDate.toIso8601String()),
+          ))
+          .go();
+      await _queueEntryRefresh(habitId, logicalDate, changedAt);
+    });
+  }
+
+  Future<void> _queueEntryRefresh(
+    String habitId,
+    domain.LocalDate date,
+    DateTime createdAt,
+  ) {
+    return database
+        .into(database.widgetSyncJobs)
+        .insert(
+          db.WidgetSyncJobsCompanion.insert(
+            reason: 'habitEntryChanged',
+            payload: Value('$habitId|${date.toIso8601String()}'),
+            createdAt: Value(createdAt),
+          ),
+        );
+  }
+
+  @override
   Future<void> save(domain.HabitAggregate aggregate) {
     final habit = aggregate.habit;
     final schedule = aggregate.schedule;

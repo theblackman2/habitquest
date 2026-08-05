@@ -84,6 +84,17 @@ final class _MemoryTimerRepository implements TimerSessionRepository {
 
 final class _TimedHabitRepository implements HabitRepository {
   @override
+  Future<void> deleteEntry(
+    String habitId,
+    LocalDate logicalDate,
+    DateTime changedAt,
+  ) async {}
+  @override
+  Future<HabitEntry?> findEntry(String habitId, LocalDate logicalDate) async =>
+      null;
+  @override
+  Future<void> saveEntry(HabitEntry entry) async {}
+  @override
   Future<HabitEntry> confirmAvoidanceSuccess({
     required String habitId,
     required String entryId,

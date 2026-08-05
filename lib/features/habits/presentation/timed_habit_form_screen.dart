@@ -10,7 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../application/habit_services.dart';
 import '../application/timer_service.dart';
 import '../domain/habit_models.dart';
-import 'binary_habit_form_screen.dart';
+import 'habit_entry_actions.dart';
 
 class TimedHabitFormScreen extends ConsumerStatefulWidget {
   const TimedHabitFormScreen({required this.onSaved, this.initial, super.key});
@@ -113,6 +113,11 @@ class _TimedHabitFormState extends ConsumerState<TimedHabitFormScreen> {
               isLoading: _saving,
               expand: true,
             ),
+            if (widget.initial != null)
+              HabitEntryActionsButton(
+                habitId: widget.initial!.habit.id,
+                date: ref.watch(currentLocalDateProvider),
+              ),
           ],
         ),
       ),

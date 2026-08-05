@@ -498,4 +498,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get avoidanceSuccessRecorded => 'Avoidance success recorded.';
+
+  @override
+  String get manageEntry => 'Manage entry';
+
+  @override
+  String get entryNote => 'Note';
+
+  @override
+  String get markComplete => 'Complete';
+
+  @override
+  String get skipEntry => 'Skip';
+
+  @override
+  String get markFailed => 'Mark missed';
+
+  @override
+  String get saveNote => 'Save note';
+
+  @override
+  String get undoEntry => 'Undo entry';
 }

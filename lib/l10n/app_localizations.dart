@@ -1021,6 +1021,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Avoidance success recorded.'**
   String get avoidanceSuccessRecorded;
+
+  /// No description provided for @manageEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage entry'**
+  String get manageEntry;
+
+  /// No description provided for @entryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get entryNote;
+
+  /// No description provided for @markComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get markComplete;
+
+  /// No description provided for @skipEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipEntry;
+
+  /// No description provided for @markFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark missed'**
+  String get markFailed;
+
+  /// No description provided for @saveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Save note'**
+  String get saveNote;
+
+  /// No description provided for @undoEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo entry'**
+  String get undoEntry;
 }
 
 class _AppLocalizationsDelegate

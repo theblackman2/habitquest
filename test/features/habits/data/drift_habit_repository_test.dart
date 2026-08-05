@@ -157,6 +157,32 @@ void main() {
     expect(await database.select(database.habitEntries).get(), hasLength(1));
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(1));
   });
+
+  test('generic entry edits and undo are transactional', () async {
+    await repository.save(_aggregate());
+    final now = DateTime.utc(2026, 8, 5, 12);
+    final entry = domain.HabitEntry(
+      id: 'entry-edit',
+      habitId: 'habit-1',
+      logicalDate: domain.LocalDate(2026, 8, 5),
+      status: domain.HabitEntryStatus.skipped,
+      note: 'Rest day',
+      createdAt: now,
+      updatedAt: now,
+    );
+    await repository.saveEntry(entry);
+    expect(
+      (await repository.findEntry('habit-1', entry.logicalDate))?.note,
+      'Rest day',
+    );
+    await repository.deleteEntry(
+      'habit-1',
+      entry.logicalDate,
+      now.add(const Duration(minutes: 1)),
+    );
+    expect(await repository.findEntry('habit-1', entry.logicalDate), isNull);
+    expect(await database.select(database.widgetSyncJobs).get(), hasLength(2));
+  });
 }
 
 domain.HabitAggregate _aggregate() {
