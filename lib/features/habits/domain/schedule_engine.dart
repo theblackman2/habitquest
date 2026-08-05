@@ -14,16 +14,39 @@ enum ScheduleExclusion {
   unscheduledWeekday,
   outsideInterval,
   notSpecificDate,
+  quotaMet,
 }
 
 @immutable
 final class ScheduleEvaluation {
-  const ScheduleEvaluation({required this.date, required this.exclusion});
+  const ScheduleEvaluation({
+    required this.date,
+    required this.exclusion,
+    this.periodProgress,
+  });
 
   final LocalDate date;
   final ScheduleExclusion exclusion;
+  final PeriodQuotaProgress? periodProgress;
 
   bool get isDue => exclusion == ScheduleExclusion.none;
+}
+
+@immutable
+final class PeriodQuotaProgress {
+  const PeriodQuotaProgress({
+    required this.startDate,
+    required this.endDate,
+    required this.completed,
+    required this.target,
+  });
+
+  final LocalDate startDate;
+  final LocalDate endDate;
+  final int completed;
+  final int target;
+
+  bool get isMet => completed >= target;
 }
 
 abstract interface class ScheduleEngine {
@@ -32,6 +55,8 @@ abstract interface class ScheduleEngine {
     required HabitSchedule schedule,
     required LocalDate date,
     Iterable<HabitPausePeriod> pausePeriods = const [],
+    Iterable<HabitEntry> entries = const [],
+    int weekStartWeekday = DateTime.monday,
   });
 }
 
@@ -44,6 +69,8 @@ final class DefaultScheduleEngine implements ScheduleEngine {
     required HabitSchedule schedule,
     required LocalDate date,
     Iterable<HabitPausePeriod> pausePeriods = const [],
+    Iterable<HabitEntry> entries = const [],
+    int weekStartWeekday = DateTime.monday,
   }) {
     if (habit.id != schedule.habitId) {
       throw ArgumentError.value(
@@ -104,10 +131,73 @@ final class DefaultScheduleEngine implements ScheduleEngine {
             ? ScheduleExclusion.none
             : ScheduleExclusion.notSpecificDate,
       ),
-      HabitScheduleType.periodQuota => throw UnsupportedError(
-        'periodQuota evaluation is not implemented yet',
+      HabitScheduleType.periodQuota => _evaluatePeriodQuota(
+        habit: habit,
+        schedule: schedule,
+        date: date,
+        entries: entries,
+        weekStartWeekday: weekStartWeekday,
       ),
     };
+  }
+
+  ScheduleEvaluation _evaluatePeriodQuota({
+    required Habit habit,
+    required HabitSchedule schedule,
+    required LocalDate date,
+    required Iterable<HabitEntry> entries,
+    required int weekStartWeekday,
+  }) {
+    if (weekStartWeekday != DateTime.monday &&
+        weekStartWeekday != DateTime.sunday) {
+      throw ArgumentError.value(
+        weekStartWeekday,
+        'weekStartWeekday',
+        'Only Monday or Sunday is supported',
+      );
+    }
+    final (startDate, endDate) = switch (schedule.period!) {
+      SchedulePeriod.week => _weekWindow(date, weekStartWeekday),
+      SchedulePeriod.month => _monthWindow(date),
+    };
+    var completed = 0;
+    for (final entry in entries) {
+      if (entry.habitId != habit.id ||
+          entry.status != HabitEntryStatus.completed) {
+        continue;
+      }
+      if (!entry.logicalDate.isBefore(startDate) &&
+          !entry.logicalDate.isAfter(endDate)) {
+        completed++;
+      }
+    }
+    final progress = PeriodQuotaProgress(
+      startDate: startDate,
+      endDate: endDate,
+      completed: completed,
+      target: schedule.timesPerPeriod!,
+    );
+    return ScheduleEvaluation(
+      date: date,
+      exclusion: progress.isMet
+          ? ScheduleExclusion.quotaMet
+          : ScheduleExclusion.none,
+      periodProgress: progress,
+    );
+  }
+
+  (LocalDate, LocalDate) _weekWindow(LocalDate date, int weekStartWeekday) {
+    final offset = (date.weekday - weekStartWeekday + 7) % 7;
+    final start = date.addDays(-offset);
+    return (start, start.addDays(6));
+  }
+
+  (LocalDate, LocalDate) _monthWindow(LocalDate date) {
+    final start = LocalDate(date.year, date.month, 1);
+    final nextMonth = date.month == 12
+        ? LocalDate(date.year + 1, 1, 1)
+        : LocalDate(date.year, date.month + 1, 1);
+    return (start, nextMonth.addDays(-1));
   }
 
   bool _isIntervalDate(HabitSchedule schedule, LocalDate date) {
