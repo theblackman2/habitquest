@@ -33,6 +33,7 @@ class SettingsScreen extends ConsumerWidget {
               icon: Icons.translate_rounded,
               child: DropdownButtonFormField<String?>(
                 initialValue: locale?.languageCode,
+                isExpanded: true,
                 decoration: InputDecoration(labelText: strings.languageTitle),
                 items: [
                   DropdownMenuItem(
@@ -138,6 +139,7 @@ class SettingsScreen extends ConsumerWidget {
                 children: [
                   DropdownButtonFormField<WeekStart>(
                     initialValue: preferences.weekStart,
+                    isExpanded: true,
                     decoration: InputDecoration(
                       labelText: strings.weekStartsOn,
                     ),
@@ -163,6 +165,7 @@ class SettingsScreen extends ConsumerWidget {
                   DropdownButtonFormField<HistoricalEditingWindow>(
                     key: const Key('historical-editing-window'),
                     initialValue: preferences.historicalEditingWindow,
+                    isExpanded: true,
                     decoration: InputDecoration(
                       labelText: strings.historicalEditingTitle,
                       helperText: strings.historicalEditingDescription,
@@ -242,7 +245,12 @@ class _SettingsSection extends StatelessWidget {
             children: [
               Icon(icon, color: Theme.of(context).colorScheme.primary),
               SizedBox(width: context.spacing.sm),
-              Text(title, style: Theme.of(context).textTheme.titleMedium),
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
             ],
           ),
           SizedBox(height: context.spacing.lg),

@@ -49,6 +49,7 @@ class HqButton extends StatelessWidget {
       button: true,
       enabled: effectiveOnPressed != null,
       label: label,
+      excludeSemantics: true,
       child: switch (variant) {
         HqButtonVariant.primary => FilledButton(
           onPressed: effectiveOnPressed,
