@@ -96,6 +96,22 @@ final class TimedHabitDraft {
   final String timezoneId;
 }
 
+final class AvoidanceHabitDraft {
+  AvoidanceHabitDraft({
+    required String name,
+    required this.difficulty,
+    required this.startDate,
+    required this.timezoneId,
+    this.description,
+  }) : name = name.trim();
+
+  final String name;
+  final String? description;
+  final HabitDifficulty difficulty;
+  final LocalDate startDate;
+  final String timezoneId;
+}
+
 abstract interface class HabitCommandService {
   Future<HabitAggregate> createBinary(BinaryHabitDraft draft);
 
@@ -116,6 +132,13 @@ abstract interface class HabitCommandService {
   Future<HabitAggregate> updateTimed({
     required HabitAggregate existing,
     required TimedHabitDraft draft,
+  });
+
+  Future<HabitAggregate> createAvoidance(AvoidanceHabitDraft draft);
+
+  Future<HabitAggregate> updateAvoidance({
+    required HabitAggregate existing,
+    required AvoidanceHabitDraft draft,
   });
 }
 
@@ -199,6 +222,34 @@ final class DefaultHabitCommandService implements HabitCommandService {
         difficulty: draft.difficulty,
         targetValue: draft.targetSeconds.toDouble(),
         unit: 'seconds',
+        startDate: draft.startDate,
+        status: HabitStatus.active,
+        createdAt: instant,
+        updatedAt: instant,
+      ),
+      schedule: HabitSchedule.daily(
+        id: ids.next(),
+        habitId: habitId,
+        timezoneId: draft.timezoneId,
+      ),
+    );
+    await repository.save(aggregate);
+    return aggregate;
+  }
+
+  @override
+  Future<HabitAggregate> createAvoidance(AvoidanceHabitDraft draft) async {
+    final instant = clock.nowUtc();
+    final habitId = ids.next();
+    final aggregate = HabitAggregate(
+      habit: Habit(
+        id: habitId,
+        name: draft.name,
+        description: _optionalText(draft.description),
+        type: HabitType.avoidance,
+        iconCode: 'shield',
+        colorValue: 0xFFF39C12,
+        difficulty: draft.difficulty,
         startDate: draft.startDate,
         status: HabitStatus.active,
         createdAt: instant,
@@ -330,6 +381,40 @@ final class DefaultHabitCommandService implements HabitCommandService {
     return aggregate;
   }
 
+  @override
+  Future<HabitAggregate> updateAvoidance({
+    required HabitAggregate existing,
+    required AvoidanceHabitDraft draft,
+  }) async {
+    if (existing.habit.type != HabitType.avoidance) {
+      throw StateError('Habit is not avoidance');
+    }
+    final old = existing.habit;
+    final aggregate = HabitAggregate(
+      habit: Habit(
+        id: old.id,
+        name: draft.name,
+        description: _optionalText(draft.description),
+        type: old.type,
+        categoryId: old.categoryId,
+        iconCode: old.iconCode,
+        colorValue: old.colorValue,
+        difficulty: draft.difficulty,
+        startDate: old.startDate,
+        endDate: old.endDate,
+        status: old.status,
+        shareName: old.shareName,
+        createdAt: old.createdAt,
+        updatedAt: clock.nowUtc(),
+        archivedAt: old.archivedAt,
+        deletedAt: old.deletedAt,
+      ),
+      schedule: existing.schedule,
+    );
+    await repository.save(aggregate);
+    return aggregate;
+  }
+
   HabitSchedule _schedule({
     required String id,
     required String habitId,
@@ -381,6 +466,11 @@ abstract interface class CompletionService {
     required String habitId,
     required LocalDate logicalDate,
     required double value,
+  });
+
+  Future<HabitEntry> confirmAvoidanceSuccess({
+    required String habitId,
+    required LocalDate logicalDate,
   });
 }
 
@@ -446,6 +536,30 @@ final class DefaultCompletionService implements CompletionService {
       logicalDate: logicalDate,
       value: value,
       recordedAt: clock.nowUtc(),
+    );
+  }
+
+  @override
+  Future<HabitEntry> confirmAvoidanceSuccess({
+    required String habitId,
+    required LocalDate logicalDate,
+  }) async {
+    final aggregate = await repository.findById(habitId);
+    if (aggregate == null) throw StateError('Habit not found');
+    if (aggregate.habit.type != HabitType.avoidance) {
+      throw StateError('Habit is not avoidance');
+    }
+    final evaluation = scheduleEngine.evaluate(
+      habit: aggregate.habit,
+      schedule: aggregate.schedule,
+      date: logicalDate,
+    );
+    if (!evaluation.isDue) throw StateError('Habit is not due');
+    return repository.confirmAvoidanceSuccess(
+      habitId: habitId,
+      entryId: ids.next(),
+      logicalDate: logicalDate,
+      confirmedAt: clock.nowUtc(),
     );
   }
 }

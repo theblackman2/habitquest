@@ -145,6 +145,36 @@ void main() {
     expect(result.habit.targetValue, 1500);
     expect(result.habit.unit, 'seconds');
   });
+
+  test('creates and explicitly confirms an avoidance habit', () async {
+    final repository = _MemoryHabitRepository();
+    final commands = DefaultHabitCommandService(
+      repository: repository,
+      clock: FixedAppClock(instant),
+      ids: _SequenceIds(),
+    );
+    final aggregate = await commands.createAvoidance(
+      AvoidanceHabitDraft(
+        name: 'No soda',
+        difficulty: HabitDifficulty.medium,
+        startDate: LocalDate(2026, 8, 5),
+        timezoneId: 'Africa/Kinshasa',
+      ),
+    );
+    final completion = DefaultCompletionService(
+      repository: repository,
+      scheduleEngine: const DefaultScheduleEngine(),
+      clock: FixedAppClock(instant),
+      ids: _SequenceIds(),
+    );
+    final entry = await completion.confirmAvoidanceSuccess(
+      habitId: aggregate.habit.id,
+      logicalDate: LocalDate(2026, 8, 5),
+    );
+
+    expect(aggregate.habit.type, HabitType.avoidance);
+    expect(entry.status, HabitEntryStatus.completed);
+  });
 }
 
 final class _SequenceIds implements IdGenerator {
@@ -157,6 +187,19 @@ final class _SequenceIds implements IdGenerator {
 final class _MemoryHabitRepository implements HabitRepository {
   HabitAggregate? saved;
   HabitEntry? completedEntry;
+
+  @override
+  Future<HabitEntry> confirmAvoidanceSuccess({
+    required String habitId,
+    required String entryId,
+    required LocalDate logicalDate,
+    required DateTime confirmedAt,
+  }) => completeBinary(
+    habitId: habitId,
+    entryId: entryId,
+    logicalDate: logicalDate,
+    completedAt: confirmedAt,
+  );
 
   @override
   Future<HabitEntry> completeBinary({

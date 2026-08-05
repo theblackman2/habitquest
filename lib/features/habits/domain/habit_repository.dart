@@ -24,6 +24,13 @@ abstract interface class HabitRepository {
     required DateTime completedAt,
   });
 
+  Future<HabitEntry> confirmAvoidanceSuccess({
+    required String habitId,
+    required String entryId,
+    required LocalDate logicalDate,
+    required DateTime confirmedAt,
+  });
+
   Future<HabitEntry> recordNumeric({
     required String habitId,
     required String entryId,

@@ -955,6 +955,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Elapsed time {time}'**
   String elapsedTime(String time);
+
+  /// No description provided for @avoidanceHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid something'**
+  String get avoidanceHabit;
+
+  /// No description provided for @avoidanceHabitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm a successful day without the behavior.'**
+  String get avoidanceHabitDescription;
+
+  /// No description provided for @createAvoidanceHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an avoidance habit'**
+  String get createAvoidanceHabit;
+
+  /// No description provided for @avoidanceNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Behavior to avoid'**
+  String get avoidanceNameLabel;
+
+  /// No description provided for @avoidanceNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No sugary drinks'**
+  String get avoidanceNameHint;
+
+  /// No description provided for @iAvoidedIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I avoided it today'**
+  String get iAvoidedIt;
+
+  /// No description provided for @confirmAvoidanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm today\'s success?'**
+  String get confirmAvoidanceTitle;
+
+  /// No description provided for @confirmAvoidanceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Only confirm after you successfully avoided this behavior for today.'**
+  String get confirmAvoidanceDescription;
+
+  /// No description provided for @cancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelAction;
+
+  /// No description provided for @confirmSuccessAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm success'**
+  String get confirmSuccessAction;
+
+  /// No description provided for @avoidanceSuccessRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoidance success recorded.'**
+  String get avoidanceSuccessRecorded;
 }
 
 class _AppLocalizationsDelegate

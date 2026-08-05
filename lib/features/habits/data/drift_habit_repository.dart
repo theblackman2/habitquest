@@ -123,6 +123,38 @@ final class DriftHabitRepository implements domain.HabitRepository {
     required domain.LocalDate logicalDate,
     required DateTime completedAt,
   }) {
+    return _completeBooleanHabit(
+      habitId: habitId,
+      entryId: entryId,
+      logicalDate: logicalDate,
+      completedAt: completedAt,
+      expectedType: domain.HabitType.binary,
+    );
+  }
+
+  @override
+  Future<domain.HabitEntry> confirmAvoidanceSuccess({
+    required String habitId,
+    required String entryId,
+    required domain.LocalDate logicalDate,
+    required DateTime confirmedAt,
+  }) {
+    return _completeBooleanHabit(
+      habitId: habitId,
+      entryId: entryId,
+      logicalDate: logicalDate,
+      completedAt: confirmedAt,
+      expectedType: domain.HabitType.avoidance,
+    );
+  }
+
+  Future<domain.HabitEntry> _completeBooleanHabit({
+    required String habitId,
+    required String entryId,
+    required domain.LocalDate logicalDate,
+    required DateTime completedAt,
+    required domain.HabitType expectedType,
+  }) {
     if (!completedAt.isUtc) {
       throw ArgumentError.value(completedAt, 'completedAt', 'Must use UTC');
     }
@@ -133,8 +165,8 @@ final class DriftHabitRepository implements domain.HabitRepository {
       if (habit == null) {
         throw StateError('Habit not found');
       }
-      if (habit.type != domain.HabitType.binary.name) {
-        throw StateError('Only binary habits can use binary completion');
+      if (habit.type != expectedType.name) {
+        throw StateError('Habit type does not support this completion');
       }
       final date = logicalDate.toIso8601String();
       final existing =

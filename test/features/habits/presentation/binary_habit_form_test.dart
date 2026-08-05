@@ -5,6 +5,7 @@ import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/features/habits/application/habit_services.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
 import 'package:habitquest/features/habits/presentation/binary_habit_form_screen.dart';
+import 'package:habitquest/features/habits/presentation/avoidance_habit_form_screen.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
 
 void main() {
@@ -73,6 +74,37 @@ void main() {
     expect(completion.date, LocalDate(2026, 8, 5));
     expect(find.text('Habit completed!'), findsOneWidget);
   });
+
+  testWidgets('avoidance success requires explicit confirmation', (
+    tester,
+  ) async {
+    final completion = _RecordingCompletionService();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          habitCommandServiceProvider.overrideWithValue(
+            _RecordingHabitCommandService(),
+          ),
+          completionServiceProvider.overrideWithValue(completion),
+          currentLocalDateProvider.overrideWithValue(LocalDate(2026, 8, 5)),
+        ],
+        child: _testApp(
+          AvoidanceHabitFormScreen(
+            initial: _avoidanceAggregate(),
+            onSaved: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('I avoided it today'));
+    await tester.pumpAndSettle();
+    expect(completion.avoidanceConfirmed, isFalse);
+
+    await tester.tap(find.text('Confirm success'));
+    await tester.pumpAndSettle();
+    expect(completion.avoidanceConfirmed, isTrue);
+  });
 }
 
 Widget _testApp(Widget child) {
@@ -93,6 +125,11 @@ final class _RecordingHabitCommandService implements HabitCommandService {
   BinaryHabitDraft? updated;
 
   @override
+  Future<HabitAggregate> createAvoidance(AvoidanceHabitDraft draft) {
+    throw UnimplementedError();
+  }
+
+  @override
   Future<HabitAggregate> createBinary(BinaryHabitDraft draft) async {
     created = draft;
     return _aggregate();
@@ -105,6 +142,14 @@ final class _RecordingHabitCommandService implements HabitCommandService {
 
   @override
   Future<HabitAggregate> createTimed(TimedHabitDraft draft) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<HabitAggregate> updateAvoidance({
+    required HabitAggregate existing,
+    required AvoidanceHabitDraft draft,
+  }) {
     throw UnimplementedError();
   }
 
@@ -137,6 +182,27 @@ final class _RecordingHabitCommandService implements HabitCommandService {
 final class _RecordingCompletionService implements CompletionService {
   String? habitId;
   LocalDate? date;
+  bool avoidanceConfirmed = false;
+
+  @override
+  Future<HabitEntry> confirmAvoidanceSuccess({
+    required String habitId,
+    required LocalDate logicalDate,
+  }) {
+    avoidanceConfirmed = true;
+    final now = DateTime.utc(2026, 8, 5);
+    return Future.value(
+      HabitEntry(
+        id: 'avoid-entry',
+        habitId: habitId,
+        logicalDate: logicalDate,
+        status: HabitEntryStatus.completed,
+        completedAt: now,
+        createdAt: now,
+        updatedAt: now,
+      ),
+    );
+  }
 
   @override
   Future<HabitEntry> completeBinary({
@@ -185,6 +251,30 @@ HabitAggregate _aggregate() {
     habit: habit,
     schedule: HabitSchedule.daily(
       id: 'schedule-1',
+      habitId: habit.id,
+      timezoneId: 'Africa/Kinshasa',
+    ),
+  );
+}
+
+HabitAggregate _avoidanceAggregate() {
+  final base = _aggregate();
+  final habit = Habit(
+    id: base.habit.id,
+    name: 'No soda',
+    type: HabitType.avoidance,
+    iconCode: 'shield',
+    colorValue: 1,
+    difficulty: HabitDifficulty.easy,
+    startDate: base.habit.startDate,
+    status: HabitStatus.active,
+    createdAt: base.habit.createdAt,
+    updatedAt: base.habit.updatedAt,
+  );
+  return HabitAggregate(
+    habit: habit,
+    schedule: HabitSchedule.daily(
+      id: 'avoid-schedule',
       habitId: habit.id,
       timezoneId: 'Africa/Kinshasa',
     ),

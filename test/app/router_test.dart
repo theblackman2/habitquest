@@ -63,6 +63,14 @@ Widget _testApplication(GoRouter router) {
 
 final class _EmptyHabitRepository implements HabitRepository {
   @override
+  Future<HabitEntry> confirmAvoidanceSuccess({
+    required String habitId,
+    required String entryId,
+    required LocalDate logicalDate,
+    required DateTime confirmedAt,
+  }) => throw UnimplementedError();
+
+  @override
   Future<HabitEntry> completeBinary({
     required String habitId,
     required String entryId,

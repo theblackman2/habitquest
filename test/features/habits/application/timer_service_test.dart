@@ -84,6 +84,13 @@ final class _MemoryTimerRepository implements TimerSessionRepository {
 
 final class _TimedHabitRepository implements HabitRepository {
   @override
+  Future<HabitEntry> confirmAvoidanceSuccess({
+    required String habitId,
+    required String entryId,
+    required LocalDate logicalDate,
+    required DateTime confirmedAt,
+  }) => throw UnimplementedError();
+  @override
   Future<HabitAggregate?> findById(String habitId) async => _aggregate();
   @override
   Stream<List<HabitAggregate>> watchActive() => Stream.value([_aggregate()]);

@@ -118,6 +118,45 @@ void main() {
     expect(await database.select(database.habitEntries).get(), hasLength(1));
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(2));
   });
+
+  test('avoidance success is explicit and idempotent', () async {
+    final base = _aggregate();
+    await repository.save(
+      domain.HabitAggregate(
+        habit: domain.Habit(
+          id: base.habit.id,
+          name: 'No soda',
+          type: domain.HabitType.avoidance,
+          iconCode: 'shield',
+          colorValue: 1,
+          difficulty: domain.HabitDifficulty.medium,
+          startDate: base.habit.startDate,
+          status: domain.HabitStatus.active,
+          createdAt: base.habit.createdAt,
+          updatedAt: base.habit.updatedAt,
+        ),
+        schedule: base.schedule,
+      ),
+    );
+    final date = domain.LocalDate(2026, 8, 5);
+    final first = await repository.confirmAvoidanceSuccess(
+      habitId: 'habit-1',
+      entryId: 'entry-1',
+      logicalDate: date,
+      confirmedAt: DateTime.utc(2026, 8, 5, 23),
+    );
+    final second = await repository.confirmAvoidanceSuccess(
+      habitId: 'habit-1',
+      entryId: 'entry-2',
+      logicalDate: date,
+      confirmedAt: DateTime.utc(2026, 8, 5, 23, 30),
+    );
+
+    expect(first.status, domain.HabitEntryStatus.completed);
+    expect(second.id, first.id);
+    expect(await database.select(database.habitEntries).get(), hasLength(1));
+    expect(await database.select(database.widgetSyncJobs).get(), hasLength(1));
+  });
 }
 
 domain.HabitAggregate _aggregate() {

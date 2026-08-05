@@ -151,5 +151,16 @@
   "resumeTimer": "Resume",
   "finishTimer": "Finish session",
   "elapsedTime": "Elapsed time {time}",
-  "@elapsedTime": {"placeholders": {"time": {"type": "String"}}}
+  "@elapsedTime": {"placeholders": {"time": {"type": "String"}}},
+  "avoidanceHabit": "Avoid something",
+  "avoidanceHabitDescription": "Confirm a successful day without the behavior.",
+  "createAvoidanceHabit": "Create an avoidance habit",
+  "avoidanceNameLabel": "Behavior to avoid",
+  "avoidanceNameHint": "No sugary drinks",
+  "iAvoidedIt": "I avoided it today",
+  "confirmAvoidanceTitle": "Confirm today's success?",
+  "confirmAvoidanceDescription": "Only confirm after you successfully avoided this behavior for today.",
+  "cancelAction": "Cancel",
+  "confirmSuccessAction": "Confirm success",
+  "avoidanceSuccessRecorded": "Avoidance success recorded."
 }

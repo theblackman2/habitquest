@@ -463,4 +463,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String elapsedTime(String time) {
     return 'Elapsed time $time';
   }
+
+  @override
+  String get avoidanceHabit => 'Avoid something';
+
+  @override
+  String get avoidanceHabitDescription =>
+      'Confirm a successful day without the behavior.';
+
+  @override
+  String get createAvoidanceHabit => 'Create an avoidance habit';
+
+  @override
+  String get avoidanceNameLabel => 'Behavior to avoid';
+
+  @override
+  String get avoidanceNameHint => 'No sugary drinks';
+
+  @override
+  String get iAvoidedIt => 'I avoided it today';
+
+  @override
+  String get confirmAvoidanceTitle => 'Confirm today\'s success?';
+
+  @override
+  String get confirmAvoidanceDescription =>
+      'Only confirm after you successfully avoided this behavior for today.';
+
+  @override
+  String get cancelAction => 'Cancel';
+
+  @override
+  String get confirmSuccessAction => 'Confirm success';
+
+  @override
+  String get avoidanceSuccessRecorded => 'Avoidance success recorded.';
 }

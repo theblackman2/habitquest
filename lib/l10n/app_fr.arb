@@ -151,5 +151,16 @@
   "resumeTimer": "Reprendre",
   "finishTimer": "Terminer la session",
   "elapsedTime": "Temps écoulé {time}",
-  "@elapsedTime": {"placeholders": {"time": {"type": "String"}}}
+  "@elapsedTime": {"placeholders": {"time": {"type": "String"}}},
+  "avoidanceHabit": "Éviter quelque chose",
+  "avoidanceHabitDescription": "Confirmez une journée réussie sans ce comportement.",
+  "createAvoidanceHabit": "Créer une habitude d'évitement",
+  "avoidanceNameLabel": "Comportement à éviter",
+  "avoidanceNameHint": "Pas de boissons sucrées",
+  "iAvoidedIt": "Je l'ai évité aujourd'hui",
+  "confirmAvoidanceTitle": "Confirmer la réussite du jour ?",
+  "confirmAvoidanceDescription": "Confirmez uniquement après avoir évité ce comportement pendant toute la journée.",
+  "cancelAction": "Annuler",
+  "confirmSuccessAction": "Confirmer la réussite",
+  "avoidanceSuccessRecorded": "Réussite d'évitement enregistrée."
 }

@@ -4,6 +4,7 @@ import '../../../app/theme/design_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/habit_models.dart';
 import 'binary_habit_form_screen.dart';
+import 'avoidance_habit_form_screen.dart';
 import 'numeric_habit_form_screen.dart';
 import 'timed_habit_form_screen.dart';
 
@@ -28,6 +29,9 @@ class _CreateHabitScreenState extends State<CreateHabitScreen> {
     }
     if (_type == HabitType.timed) {
       return TimedHabitFormScreen(onSaved: widget.onSaved);
+    }
+    if (_type == HabitType.avoidance) {
+      return AvoidanceHabitFormScreen(onSaved: widget.onSaved);
     }
     final s = AppLocalizations.of(context);
     return Scaffold(
@@ -56,6 +60,12 @@ class _CreateHabitScreenState extends State<CreateHabitScreen> {
             title: Text(s.timedHabit),
             subtitle: Text(s.timedHabitDescription),
             onTap: () => setState(() => _type = HabitType.timed),
+          ),
+          ListTile(
+            leading: const Icon(Icons.shield_outlined),
+            title: Text(s.avoidanceHabit),
+            subtitle: Text(s.avoidanceHabitDescription),
+            onTap: () => setState(() => _type = HabitType.avoidance),
           ),
         ],
       ),
