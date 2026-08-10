@@ -1,4 +1,4 @@
-package com.dayforge.app
+package app.dayforge.app
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager

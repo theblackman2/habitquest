@@ -1,4 +1,4 @@
-package com.dayforge.app
+package app.dayforge.app
 
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -12,7 +12,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
-            "com.dayforge.app/widgets",
+            "app.dayforge.app/widgets",
         ).setMethodCallHandler { call, result ->
             if (call.method != "writeSnapshot") {
                 result.notImplemented()

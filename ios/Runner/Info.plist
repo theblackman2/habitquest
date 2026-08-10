@@ -14,7 +14,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.dayforge.app</string>
+			<string>app.dayforge.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>dayforge</string>

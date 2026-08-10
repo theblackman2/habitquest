@@ -5,7 +5,7 @@ import '../domain/widget_sync_service.dart';
 
 final class MethodChannelWidgetSnapshotWriter implements WidgetSnapshotWriter {
   const MethodChannelWidgetSnapshotWriter({
-    this.channel = const MethodChannel('com.dayforge.app/widgets'),
+    this.channel = const MethodChannel('app.dayforge.app/widgets'),
   });
 
   final MethodChannel channel;

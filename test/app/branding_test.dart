@@ -30,17 +30,17 @@ void main() {
     ).readAsStringSync();
 
     expect(pubspec, contains('name: dayforge'));
-    expect(androidBuild, contains('applicationId = "com.dayforge.app"'));
+    expect(androidBuild, contains('applicationId = "app.dayforge.app"'));
     expect(androidManifest, contains('android:label="Dayforge"'));
     expect(androidManifest, contains('android:scheme="dayforge"'));
     expect(
       iosProject,
-      contains('PRODUCT_BUNDLE_IDENTIFIER = com.dayforge.app;'),
+      contains('PRODUCT_BUNDLE_IDENTIFIER = app.dayforge.app;'),
     );
     expect(iosInfo, contains('<string>Dayforge</string>'));
     expect(iosInfo, contains('<string>dayforge</string>'));
-    expect(runnerEntitlements, contains('group.com.dayforge.app'));
-    expect(widgetEntitlements, contains('group.com.dayforge.app'));
+    expect(runnerEntitlements, contains('group.app.dayforge.app'));
+    expect(widgetEntitlements, contains('group.app.dayforge.app'));
   });
 
   test('does not retain the previous public identity', () {
@@ -58,6 +58,7 @@ void main() {
       final contents = File(path).readAsStringSync().toLowerCase();
       expect(contents, isNot(contains('habitquest')), reason: path);
       expect(contents, isNot(contains('com.habitquest')), reason: path);
+      expect(contents, isNot(contains('com.dayforge.app')), reason: path);
     }
   });
 }

@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-private let habitAppGroup = "group.com.dayforge.app"
+private let habitAppGroup = "group.app.dayforge.app"
 private let habitSnapshotKey = "snapshot_v1"
 
 private struct HabitSnapshotBundle: Decodable {

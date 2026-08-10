@@ -1,4 +1,4 @@
-package com.dayforge.app
+package app.dayforge.app
 
 import android.app.Activity
 import android.appwidget.AppWidgetManager
