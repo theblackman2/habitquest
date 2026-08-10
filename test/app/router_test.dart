@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:habitquest/app/router.dart';
+import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/features/habits/application/habit_services.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
+import 'package:habitquest/features/today/application/today_dashboard_service.dart';
+import 'package:habitquest/features/today/domain/today_dashboard.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
 
 void main() {
@@ -52,9 +55,26 @@ Widget _testApplication(GoRouter router) {
   return ProviderScope(
     overrides: [
       habitRepositoryProvider.overrideWithValue(_EmptyHabitRepository()),
+      currentLocalDateTimeProvider.overrideWithValue(DateTime(2026, 8, 10, 9)),
+      todayDashboardProvider.overrideWithValue(
+        AsyncData(
+          TodayDashboard(
+            date: LocalDate(2026, 8, 10),
+            sections: {
+              for (final section in TodaySection.values)
+                section: <HabitAggregate>[],
+            },
+          ),
+        ),
+      ),
     ],
     child: MaterialApp.router(
       routerConfig: router,
+      theme: buildAppTheme(
+        brightness: Brightness.light,
+        accent: HabitQuestAccent.violet,
+        reducedMotion: true,
+      ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
     ),
@@ -130,4 +150,14 @@ final class _EmptyHabitRepository implements HabitRepository {
 
   @override
   Stream<List<HabitAggregate>> watchAll() => Stream.value(const []);
+
+  @override
+  Stream<List<HabitEntry>> watchEntriesBetween(
+    LocalDate startDate,
+    LocalDate endDate,
+  ) => Stream.value(const []);
+
+  @override
+  Stream<List<HabitPausePeriod>> watchPausePeriodsFor(LocalDate date) =>
+      Stream.value(const []);
 }

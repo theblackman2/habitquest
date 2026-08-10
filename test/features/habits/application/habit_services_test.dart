@@ -346,4 +346,14 @@ final class _MemoryHabitRepository implements HabitRepository {
 
   @override
   Stream<List<HabitAggregate>> watchAll() => watchActive();
+
+  @override
+  Stream<List<HabitEntry>> watchEntriesBetween(
+    LocalDate startDate,
+    LocalDate endDate,
+  ) => Stream.value(completedEntry == null ? [] : [completedEntry!]);
+
+  @override
+  Stream<List<HabitPausePeriod>> watchPausePeriodsFor(LocalDate date) =>
+      Stream.value(const []);
 }

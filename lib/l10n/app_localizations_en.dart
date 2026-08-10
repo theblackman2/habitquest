@@ -66,6 +66,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dailyProgress => 'Daily progress';
 
   @override
+  String get goodMorning => 'Good morning';
+
+  @override
+  String get goodAfternoon => 'Good afternoon';
+
+  @override
+  String get goodEvening => 'Good evening';
+
+  @override
+  String get morningSection => 'Morning';
+
+  @override
+  String get afternoonSection => 'Afternoon';
+
+  @override
+  String get eveningSection => 'Evening';
+
+  @override
+  String get anytimeSection => 'Anytime';
+
+  @override
   String get experienceProgress => 'Experience progress';
 
   @override

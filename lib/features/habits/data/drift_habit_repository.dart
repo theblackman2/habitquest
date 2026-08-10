@@ -47,6 +47,51 @@ final class DriftHabitRepository implements domain.HabitRepository {
   }
 
   @override
+  Stream<List<domain.HabitEntry>> watchEntriesBetween(
+    domain.LocalDate startDate,
+    domain.LocalDate endDate,
+  ) {
+    final query = database.select(database.habitEntries)
+      ..where(
+        (row) =>
+            row.scheduledDate.isBiggerOrEqualValue(
+              startDate.toIso8601String(),
+            ) &
+            row.scheduledDate.isSmallerOrEqualValue(endDate.toIso8601String()),
+      )
+      ..orderBy([(row) => OrderingTerm.asc(row.scheduledDate)]);
+    return query.watch().map((rows) => rows.map(_mapEntry).toList());
+  }
+
+  @override
+  Stream<List<domain.HabitPausePeriod>> watchPausePeriodsFor(
+    domain.LocalDate date,
+  ) {
+    final value = date.toIso8601String();
+    final query = database.select(database.habitPausePeriods)
+      ..where(
+        (row) =>
+            row.startDate.isSmallerOrEqualValue(value) &
+            (row.endDate.isNull() | row.endDate.isBiggerOrEqualValue(value)),
+      );
+    return query.watch().map(
+      (rows) => rows
+          .map(
+            (row) => domain.HabitPausePeriod(
+              id: row.id,
+              habitId: row.habitId,
+              startDate: domain.LocalDate.parse(row.startDate),
+              endDate: row.endDate == null
+                  ? null
+                  : domain.LocalDate.parse(row.endDate!),
+              createdAt: row.createdAt.toUtc(),
+            ),
+          )
+          .toList(),
+    );
+  }
+
+  @override
   Future<domain.HabitAggregate?> findById(String habitId) async {
     final row = await (database.select(
       database.habits,

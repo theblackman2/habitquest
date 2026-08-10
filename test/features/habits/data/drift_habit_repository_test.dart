@@ -204,6 +204,53 @@ void main() {
       expect(await repository.watchAll().first, isEmpty);
     },
   );
+
+  test(
+    'dashboard streams constrain entries and active pauses by date',
+    () async {
+      await repository.save(_aggregate());
+      final now = DateTime.utc(2026, 8, 5, 8);
+      await repository.saveEntry(
+        domain.HabitEntry(
+          id: 'entry-in-range',
+          habitId: 'habit-1',
+          logicalDate: domain.LocalDate(2026, 8, 5),
+          status: domain.HabitEntryStatus.completed,
+          completedAt: now,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+      await repository.pauseHabit(
+        domain.HabitPausePeriod(
+          id: 'pause-1',
+          habitId: 'habit-1',
+          startDate: domain.LocalDate(2026, 8, 4),
+          createdAt: now,
+        ),
+        now,
+      );
+
+      final entries = await repository
+          .watchEntriesBetween(
+            domain.LocalDate(2026, 8, 1),
+            domain.LocalDate(2026, 8, 5),
+          )
+          .first;
+      final pauses = await repository
+          .watchPausePeriodsFor(domain.LocalDate(2026, 8, 5))
+          .first;
+
+      expect(entries.single.id, 'entry-in-range');
+      expect(pauses.single.id, 'pause-1');
+      expect(
+        await repository
+            .watchPausePeriodsFor(domain.LocalDate(2026, 8, 3))
+            .first,
+        isEmpty,
+      );
+    },
+  );
 }
 
 domain.HabitAggregate _aggregate() {

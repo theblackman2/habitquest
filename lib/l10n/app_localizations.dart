@@ -212,6 +212,48 @@ abstract class AppLocalizations {
   /// **'Daily progress'**
   String get dailyProgress;
 
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get goodMorning;
+
+  /// No description provided for @goodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get goodAfternoon;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get goodEvening;
+
+  /// No description provided for @morningSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get morningSection;
+
+  /// No description provided for @afternoonSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get afternoonSection;
+
+  /// No description provided for @eveningSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get eveningSection;
+
+  /// No description provided for @anytimeSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Anytime'**
+  String get anytimeSection;
+
   /// No description provided for @experienceProgress.
   ///
   /// In en, this message translates to:

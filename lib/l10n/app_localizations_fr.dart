@@ -66,6 +66,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dailyProgress => 'Progression du jour';
 
   @override
+  String get goodMorning => 'Bonjour';
+
+  @override
+  String get goodAfternoon => 'Bon après-midi';
+
+  @override
+  String get goodEvening => 'Bonsoir';
+
+  @override
+  String get morningSection => 'Matin';
+
+  @override
+  String get afternoonSection => 'Après-midi';
+
+  @override
+  String get eveningSection => 'Soir';
+
+  @override
+  String get anytimeSection => 'À tout moment';
+
+  @override
   String get experienceProgress => 'Progression de l’expérience';
 
   @override

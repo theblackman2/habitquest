@@ -16,6 +16,7 @@ import '../features/onboarding/presentation/onboarding_preferences_screen.dart';
 import '../features/onboarding/presentation/onboarding_reminder_screen.dart';
 import '../features/onboarding/presentation/splash_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/today/presentation/today_dashboard_screen.dart';
 import '../l10n/app_localizations.dart';
 
 part 'router.g.dart';
@@ -176,9 +177,9 @@ class TodayRoute extends GoRouteData with $TodayRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return FoundationDestinationScreen(
-      title: AppLocalizations.of(context).today,
-      icon: Icons.today_rounded,
+    return TodayDashboardScreen(
+      onAddHabit: () => const AddRoute().go(context),
+      onOpenHabit: (habitId) => HabitRoute(habitId: habitId).push(context),
     );
   }
 }
