@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/theme/app_theme.dart';
+import 'package:habitquest/features/habits/application/habit_services.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
 import 'package:habitquest/features/today/application/today_dashboard_service.dart';
 import 'package:habitquest/features/today/domain/today_dashboard.dart';
@@ -19,7 +20,7 @@ void main() {
         date: LocalDate(2026, 8, 10),
         sections: {
           for (final section in TodaySection.values)
-            section: <HabitAggregate>[],
+            section: <TodayHabitItem>[],
         },
       ),
       onAddHabit: () => addPressed = true,
@@ -40,7 +41,7 @@ void main() {
       dashboard: TodayDashboard(
         date: LocalDate(2026, 8, 10),
         sections: {
-          TodaySection.morning: [aggregate],
+          TodaySection.morning: [TodayHabitItem(aggregate: aggregate)],
           TodaySection.afternoon: const [],
           TodaySection.evening: const [],
           TodaySection.anytime: const [],
@@ -55,6 +56,124 @@ void main() {
     await tester.tap(find.text('Read'));
     expect(opened, 'habit-1');
   });
+
+  testWidgets('completes a binary habit in one tap', (tester) async {
+    final completion = _RecordingCompletionService();
+    await _pumpDashboard(
+      tester,
+      dashboard: _dashboardWith(_aggregate()),
+      completion: completion,
+    );
+
+    await tester.tap(find.byKey(const Key('habit-action-habit-1')));
+    await tester.pumpAndSettle();
+
+    expect(completion.binaryHabitId, 'habit-1');
+    expect(completion.logicalDate, LocalDate(2026, 8, 10));
+  });
+
+  testWidgets('records numeric progress through a two-step action', (
+    tester,
+  ) async {
+    final completion = _RecordingCompletionService();
+    await _pumpDashboard(
+      tester,
+      dashboard: _dashboardWith(
+        _aggregate(
+          type: HabitType.numeric,
+          name: 'Water',
+          targetValue: 8,
+          unit: 'glasses',
+        ),
+      ),
+      completion: completion,
+    );
+
+    expect(find.text('0 of 8 glasses'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('habit-action-habit-1')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Record progress'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const Key('numeric-progress-value')),
+      '4',
+    );
+    await tester.tap(find.text('Save progress'));
+    await tester.pumpAndSettle();
+
+    expect(completion.numericValue, 4);
+    expect(completion.logicalDate, LocalDate(2026, 8, 10));
+  });
+
+  testWidgets('requires confirmation before recording avoidance success', (
+    tester,
+  ) async {
+    final completion = _RecordingCompletionService();
+    await _pumpDashboard(
+      tester,
+      dashboard: _dashboardWith(
+        _aggregate(type: HabitType.avoidance, name: 'No soda'),
+      ),
+      completion: completion,
+    );
+
+    await tester.tap(find.byKey(const Key('habit-action-habit-1')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text("Confirm today's success?"), findsOneWidget);
+    expect(completion.avoidanceHabitId, isNull);
+    await tester.tap(find.text('Confirm success'));
+    await tester.pumpAndSettle();
+
+    expect(completion.avoidanceHabitId, 'habit-1');
+  });
+
+  testWidgets('opens a timed habit from its primary action', (tester) async {
+    String? started;
+    await _pumpDashboard(
+      tester,
+      dashboard: _dashboardWith(
+        _aggregate(
+          type: HabitType.timed,
+          name: 'Focus',
+          targetValue: 600,
+          unit: 'seconds',
+        ),
+      ),
+      onStartTimedHabit: (id) => started = id,
+    );
+
+    expect(find.text('00:00 of 10:00'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('habit-action-habit-1')));
+    expect(started, 'habit-1');
+  });
+
+  testWidgets('formats card progress for the selected locale', (tester) async {
+    final instant = DateTime.utc(2026, 8, 10, 9);
+    await _pumpDashboard(
+      tester,
+      locale: const Locale('fr'),
+      dashboard: _dashboardWith(
+        _aggregate(
+          type: HabitType.numeric,
+          name: 'Eau',
+          targetValue: 8,
+          unit: 'verres',
+        ),
+        entry: HabitEntry(
+          id: 'entry-1',
+          habitId: 'habit-1',
+          logicalDate: LocalDate(2026, 8, 10),
+          status: HabitEntryStatus.partial,
+          numericValue: 1.5,
+          createdAt: instant,
+          updatedAt: instant,
+        ),
+      ),
+    );
+
+    expect(find.text('1,5 sur 8 verres'), findsOneWidget);
+  });
 }
 
 Future<void> _pumpDashboard(
@@ -62,6 +181,9 @@ Future<void> _pumpDashboard(
   required TodayDashboard dashboard,
   VoidCallback? onAddHabit,
   ValueChanged<String>? onOpenHabit,
+  ValueChanged<String>? onStartTimedHabit,
+  CompletionService? completion,
+  Locale? locale,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -70,8 +192,11 @@ Future<void> _pumpDashboard(
           DateTime(2026, 8, 10, 9),
         ),
         todayDashboardProvider.overrideWithValue(AsyncData(dashboard)),
+        if (completion != null)
+          completionServiceProvider.overrideWithValue(completion),
       ],
       child: MaterialApp(
+        locale: locale,
         theme: buildAppTheme(
           brightness: Brightness.light,
           accent: HabitQuestAccent.violet,
@@ -82,6 +207,7 @@ Future<void> _pumpDashboard(
         home: TodayDashboardScreen(
           onAddHabit: onAddHabit ?? () {},
           onOpenHabit: onOpenHabit ?? (_) {},
+          onStartTimedHabit: onStartTimedHabit ?? (_) {},
         ),
       ),
     ),
@@ -89,15 +215,36 @@ Future<void> _pumpDashboard(
   await tester.pumpAndSettle();
 }
 
-HabitAggregate _aggregate() {
+TodayDashboard _dashboardWith(HabitAggregate aggregate, {HabitEntry? entry}) {
+  return TodayDashboard(
+    date: LocalDate(2026, 8, 10),
+    sections: {
+      TodaySection.morning: [
+        TodayHabitItem(aggregate: aggregate, entry: entry),
+      ],
+      TodaySection.afternoon: const [],
+      TodaySection.evening: const [],
+      TodaySection.anytime: const [],
+    },
+  );
+}
+
+HabitAggregate _aggregate({
+  HabitType type = HabitType.binary,
+  String name = 'Read',
+  double? targetValue,
+  String? unit,
+}) {
   final instant = DateTime.utc(2026, 8, 1);
   final habit = Habit(
     id: 'habit-1',
-    name: 'Read',
-    type: HabitType.binary,
+    name: name,
+    type: type,
     iconCode: 'book',
     colorValue: 0xFF6C5CE7,
     difficulty: HabitDifficulty.easy,
+    targetValue: targetValue,
+    unit: unit,
     startDate: LocalDate(2026, 8, 1),
     status: HabitStatus.active,
     createdAt: instant,
@@ -111,4 +258,56 @@ HabitAggregate _aggregate() {
       timezoneId: 'Africa/Kinshasa',
     ),
   );
+}
+
+final class _RecordingCompletionService implements CompletionService {
+  String? binaryHabitId;
+  String? avoidanceHabitId;
+  LocalDate? logicalDate;
+  double? numericValue;
+
+  @override
+  Future<HabitEntry> completeBinary({
+    required String habitId,
+    required LocalDate logicalDate,
+  }) async {
+    binaryHabitId = habitId;
+    this.logicalDate = logicalDate;
+    return _entry(habitId, logicalDate);
+  }
+
+  @override
+  Future<HabitEntry> confirmAvoidanceSuccess({
+    required String habitId,
+    required LocalDate logicalDate,
+  }) async {
+    avoidanceHabitId = habitId;
+    this.logicalDate = logicalDate;
+    return _entry(habitId, logicalDate);
+  }
+
+  @override
+  Future<HabitEntry> recordNumeric({
+    required String habitId,
+    required LocalDate logicalDate,
+    required double value,
+  }) async {
+    numericValue = value;
+    this.logicalDate = logicalDate;
+    return _entry(habitId, logicalDate, numericValue: value);
+  }
+
+  HabitEntry _entry(String habitId, LocalDate date, {double? numericValue}) {
+    final instant = DateTime.utc(2026, 8, 10, 9);
+    return HabitEntry(
+      id: 'entry-1',
+      habitId: habitId,
+      logicalDate: date,
+      status: HabitEntryStatus.completed,
+      numericValue: numericValue,
+      completedAt: instant,
+      createdAt: instant,
+      updatedAt: instant,
+    );
+  }
 }

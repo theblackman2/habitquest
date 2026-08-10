@@ -180,6 +180,8 @@ class TodayRoute extends GoRouteData with $TodayRoute {
     return TodayDashboardScreen(
       onAddHabit: () => const AddRoute().go(context),
       onOpenHabit: (habitId) => HabitRoute(habitId: habitId).push(context),
+      onStartTimedHabit: (habitId) =>
+          EditHabitRoute(habitId: habitId).push(context),
     );
   }
 }

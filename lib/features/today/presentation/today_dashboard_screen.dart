@@ -2,25 +2,108 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/design_tokens.dart';
-import '../../../core/presentation/components/hq_card.dart';
 import '../../../core/presentation/components/hq_state_panel.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../habits/application/habit_services.dart';
 import '../../habits/domain/habit_models.dart';
+import '../../habits/presentation/numeric_habit_form_screen.dart';
 import '../application/today_dashboard_service.dart';
 import '../domain/today_dashboard.dart';
+import 'widgets/today_habit_card.dart';
 
-class TodayDashboardScreen extends ConsumerWidget {
+class TodayDashboardScreen extends ConsumerStatefulWidget {
   const TodayDashboardScreen({
     required this.onAddHabit,
     required this.onOpenHabit,
+    required this.onStartTimedHabit,
     super.key,
   });
 
   final VoidCallback onAddHabit;
   final ValueChanged<String> onOpenHabit;
+  final ValueChanged<String> onStartTimedHabit;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TodayDashboardScreen> createState() =>
+      _TodayDashboardScreenState();
+}
+
+class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
+  final _busyHabitIds = <String>{};
+
+  Future<void> _performPrimaryAction(TodayHabitItem item) async {
+    final habit = item.aggregate.habit;
+    if (_busyHabitIds.contains(habit.id)) return;
+    if (habit.type == HabitType.timed) {
+      widget.onStartTimedHabit(habit.id);
+      return;
+    }
+    setState(() => _busyHabitIds.add(habit.id));
+    try {
+      final date = ref.read(todayDashboardProvider).requireValue.date;
+      final completion = ref.read(completionServiceProvider);
+      switch (habit.type) {
+        case HabitType.binary:
+          await completion.completeBinary(habitId: habit.id, logicalDate: date);
+        case HabitType.numeric:
+          if (!mounted) return;
+          await showModalBottomSheet<void>(
+            context: context,
+            isScrollControlled: true,
+            builder: (_) => NumericEntrySheet(
+              habit: habit,
+              onSubmit: (value) => completion.recordNumeric(
+                habitId: habit.id,
+                logicalDate: date,
+                value: value,
+              ),
+            ),
+          );
+        case HabitType.avoidance:
+          if (!await _confirmAvoidance()) return;
+          await completion.confirmAvoidanceSuccess(
+            habitId: habit.id,
+            logicalDate: date,
+          );
+        case HabitType.timed:
+          break;
+      }
+    } catch (_) {
+      if (mounted) {
+        final strings = AppLocalizations.of(context);
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(strings.errorStateDescription)));
+      }
+    } finally {
+      if (mounted) setState(() => _busyHabitIds.remove(habit.id));
+    }
+  }
+
+  Future<bool> _confirmAvoidance() async {
+    final strings = AppLocalizations.of(context);
+    return await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(strings.confirmAvoidanceTitle),
+            content: Text(strings.confirmAvoidanceDescription),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(strings.cancelAction),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(strings.confirmSuccessAction),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final localNow = ref.watch(currentLocalDateTimeProvider);
     final dashboard = ref.watch(todayDashboardProvider);
@@ -57,14 +140,16 @@ class TodayDashboardScreen extends ConsumerWidget {
                   title: strings.emptyStateTitle,
                   message: strings.emptyStateDescription,
                   actionLabel: strings.createFirstHabit,
-                  onAction: onAddHabit,
+                  onAction: widget.onAddHabit,
                 )
               else
                 ...value.nonEmptySections.map(
                   (section) => _TodaySection(
                     title: _sectionLabel(strings, section.key),
-                    habits: section.value,
-                    onOpenHabit: onOpenHabit,
+                    items: section.value,
+                    onOpenHabit: widget.onOpenHabit,
+                    onPrimaryAction: _performPrimaryAction,
+                    busyHabitIds: _busyHabitIds,
                   ),
                 ),
             ],
@@ -78,13 +163,17 @@ class TodayDashboardScreen extends ConsumerWidget {
 class _TodaySection extends StatelessWidget {
   const _TodaySection({
     required this.title,
-    required this.habits,
+    required this.items,
     required this.onOpenHabit,
+    required this.onPrimaryAction,
+    required this.busyHabitIds,
   });
 
   final String title;
-  final List<HabitAggregate> habits;
+  final List<TodayHabitItem> items;
   final ValueChanged<String> onOpenHabit;
+  final ValueChanged<TodayHabitItem> onPrimaryAction;
+  final Set<String> busyHabitIds;
 
   @override
   Widget build(BuildContext context) {
@@ -95,20 +184,14 @@ class _TodaySection extends StatelessWidget {
         children: [
           Text(title, style: Theme.of(context).textTheme.titleLarge),
           SizedBox(height: context.spacing.sm),
-          ...habits.map(
-            (aggregate) => Padding(
+          ...items.map(
+            (item) => Padding(
               padding: EdgeInsets.only(bottom: context.spacing.sm),
-              child: HqCard(
-                onTap: () => onOpenHabit(aggregate.habit.id),
-                child: ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: CircleAvatar(
-                    backgroundColor: Color(aggregate.habit.colorValue),
-                    child: const Icon(Icons.flag_rounded, color: Colors.white),
-                  ),
-                  title: Text(aggregate.habit.name),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                ),
+              child: TodayHabitCard(
+                item: item,
+                onOpen: () => onOpenHabit(item.aggregate.habit.id),
+                onPrimaryAction: () => onPrimaryAction(item),
+                isBusy: busyHabitIds.contains(item.aggregate.habit.id),
               ),
             ),
           ),

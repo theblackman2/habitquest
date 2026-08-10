@@ -62,7 +62,7 @@ void main() {
     );
 
     expect(
-      dashboard.sections[TodaySection.morning]!.single.habit.id,
+      dashboard.sections[TodaySection.morning]!.single.aggregate.habit.id,
       'morning',
     );
     expect(dashboard.sections[TodaySection.anytime], isEmpty);
@@ -88,7 +88,10 @@ void main() {
       weekStart: WeekStart.sunday,
     );
 
-    expect(dashboard.sections[TodaySection.anytime]!.single.habit.id, 'quota');
+    expect(
+      dashboard.sections[TodaySection.anytime]!.single.aggregate.habit.id,
+      'quota',
+    );
   });
 }
 

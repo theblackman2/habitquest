@@ -81,7 +81,7 @@ final class TodayDashboardService {
     required WeekStart weekStart,
   }) {
     final sections = {
-      for (final section in TodaySection.values) section: <HabitAggregate>[],
+      for (final section in TodaySection.values) section: <TodayHabitItem>[],
     };
     for (final aggregate in habits) {
       final habitEntries = entries.where(
@@ -101,8 +101,11 @@ final class TodayDashboardService {
             : DateTime.sunday,
       );
       if (!evaluation.isDue) continue;
+      final todayEntry = habitEntries
+          .where((entry) => entry.logicalDate == date)
+          .firstOrNull;
       sections[_sectionFor(aggregate.schedule.preferredMinuteOfDay)]!.add(
-        aggregate,
+        TodayHabitItem(aggregate: aggregate, entry: todayEntry),
       );
     }
     return TodayDashboard(date: date, sections: sections);

@@ -66,6 +66,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dailyProgress => 'Progression du jour';
 
   @override
+  String habitNumericProgress(String value, String target, String unit) {
+    return '$value sur $target $unit';
+  }
+
+  @override
+  String habitTimedProgress(String value, String target) {
+    return '$value sur $target';
+  }
+
+  @override
   String get goodMorning => 'Bonjour';
 
   @override

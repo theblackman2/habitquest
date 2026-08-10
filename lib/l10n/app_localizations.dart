@@ -212,6 +212,18 @@ abstract class AppLocalizations {
   /// **'Daily progress'**
   String get dailyProgress;
 
+  /// No description provided for @habitNumericProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of {target} {unit}'**
+  String habitNumericProgress(String value, String target, String unit);
+
+  /// No description provided for @habitTimedProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of {target}'**
+  String habitTimedProgress(String value, String target);
+
   /// No description provided for @goodMorning.
   ///
   /// In en, this message translates to:

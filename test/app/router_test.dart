@@ -62,7 +62,7 @@ Widget _testApplication(GoRouter router) {
             date: LocalDate(2026, 8, 10),
             sections: {
               for (final section in TodaySection.values)
-                section: <HabitAggregate>[],
+                section: <TodayHabitItem>[],
             },
           ),
         ),
