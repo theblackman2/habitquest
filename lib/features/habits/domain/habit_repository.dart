@@ -24,6 +24,14 @@ abstract interface class HabitRepository {
 
   Stream<List<HabitEntry>> watchAllEntries();
 
+  Stream<List<HabitEntry>> watchEntriesForHabit(String habitId);
+
+  Future<List<HabitEntry>> loadEntriesPage({
+    required String habitId,
+    required int offset,
+    required int limit,
+  });
+
   Stream<List<HabitPausePeriod>> watchAllPausePeriods();
 
   Future<HabitAggregate?> findById(String habitId);

@@ -984,4 +984,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String completionChartSummary(int count, String range) {
     return '$count completions in the $range';
   }
+
+  @override
+  String get loadMoreEntries => 'Load more entries';
 }

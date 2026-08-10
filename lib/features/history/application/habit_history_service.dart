@@ -9,13 +9,19 @@ import 'month_calendar_service.dart';
 
 final habitHistoryEntriesProvider =
     StreamProvider.family<List<HabitEntry>, String>((ref, habitId) {
+      return ref.watch(habitRepositoryProvider).watchEntriesForHabit(habitId);
+    });
+
+typedef HabitEntryPageKey = ({String habitId, int offset, int limit});
+
+final habitEntryPageProvider =
+    FutureProvider.family<List<HabitEntry>, HabitEntryPageKey>((ref, key) {
       return ref
           .watch(habitRepositoryProvider)
-          .watchAllEntries()
-          .map(
-            (entries) => entries
-                .where((entry) => entry.habitId == habitId)
-                .toList(growable: false),
+          .loadEntriesPage(
+            habitId: key.habitId,
+            offset: key.offset,
+            limit: key.limit,
           );
     });
 

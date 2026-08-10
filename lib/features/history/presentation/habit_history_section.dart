@@ -72,14 +72,95 @@ class HabitHistoryView extends StatelessWidget {
         if (history.entries.isEmpty)
           Text(strings.noHabitHistory)
         else
-          ...history.entries
-              .take(10)
-              .map(
-                (entry) => _HistoryEntryTile(
-                  entry: entry,
-                  unit: history.aggregate.habit.unit,
-                ),
-              ),
+          PaginatedHabitTimeline(
+            habitId: history.aggregate.habit.id,
+            unit: history.aggregate.habit.unit,
+          ),
+      ],
+    );
+  }
+}
+
+class PaginatedHabitTimeline extends ConsumerStatefulWidget {
+  const PaginatedHabitTimeline({
+    required this.habitId,
+    required this.unit,
+    super.key,
+  });
+
+  final String habitId;
+  final String? unit;
+
+  @override
+  ConsumerState<PaginatedHabitTimeline> createState() =>
+      _PaginatedHabitTimelineState();
+}
+
+class _PaginatedHabitTimelineState
+    extends ConsumerState<PaginatedHabitTimeline> {
+  static const _pageSize = 20;
+  final _entries = <HabitEntry>[];
+  bool _loading = false;
+  bool _hasMore = true;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    Future<void>.microtask(_loadMore);
+  }
+
+  Future<void> _loadMore() async {
+    if (!mounted || _loading || !_hasMore) return;
+    setState(() {
+      _loading = true;
+    });
+    final key = (
+      habitId: widget.habitId,
+      offset: _entries.length,
+      limit: _pageSize,
+    );
+    if (_error != null) ref.invalidate(habitEntryPageProvider(key));
+    _error = null;
+    try {
+      final page = await ref.read(habitEntryPageProvider(key).future);
+      if (!mounted) return;
+      setState(() {
+        _entries.addAll(page);
+        _hasMore = page.length == _pageSize;
+      });
+    } catch (error) {
+      if (mounted) setState(() => _error = error);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    if (_entries.isEmpty && _loading) {
+      return HqLoadingPanel(label: strings.loading);
+    }
+    if (_entries.isEmpty && _error != null) {
+      return Text(strings.errorStateDescription);
+    }
+    return Column(
+      children: [
+        for (final entry in _entries)
+          _HistoryEntryTile(entry: entry, unit: widget.unit),
+        if (_hasMore || _error != null)
+          TextButton.icon(
+            key: const Key('habit-history-load-more'),
+            onPressed: _loading ? null : _loadMore,
+            icon: _loading
+                ? const SizedBox.square(
+                    dimension: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.expand_more_rounded),
+            label: Text(strings.loadMoreEntries),
+          ),
       ],
     );
   }

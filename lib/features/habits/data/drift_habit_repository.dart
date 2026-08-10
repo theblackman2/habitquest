@@ -123,6 +123,28 @@ final class DriftHabitRepository implements domain.HabitRepository {
   }
 
   @override
+  Stream<List<domain.HabitEntry>> watchEntriesForHabit(String habitId) {
+    final query = database.select(database.habitEntries)
+      ..where((row) => row.habitId.equals(habitId))
+      ..orderBy([(row) => OrderingTerm.desc(row.scheduledDate)]);
+    return query.watch().map((rows) => rows.map(_mapEntry).toList());
+  }
+
+  @override
+  Future<List<domain.HabitEntry>> loadEntriesPage({
+    required String habitId,
+    required int offset,
+    required int limit,
+  }) async {
+    if (offset < 0 || limit < 1) throw ArgumentError('Invalid page bounds');
+    final query = database.select(database.habitEntries)
+      ..where((row) => row.habitId.equals(habitId))
+      ..orderBy([(row) => OrderingTerm.desc(row.scheduledDate)])
+      ..limit(limit, offset: offset);
+    return (await query.get()).map(_mapEntry).toList(growable: false);
+  }
+
+  @override
   Stream<List<domain.HabitPausePeriod>> watchAllPausePeriods() {
     return database
         .select(database.habitPausePeriods)

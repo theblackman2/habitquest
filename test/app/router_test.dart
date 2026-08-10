@@ -181,6 +181,17 @@ final class _EmptyHabitRepository implements HabitRepository {
   Stream<List<HabitEntry>> watchAllEntries() => Stream.value(const []);
 
   @override
+  Stream<List<HabitEntry>> watchEntriesForHabit(String habitId) =>
+      Stream.value(const []);
+
+  @override
+  Future<List<HabitEntry>> loadEntriesPage({
+    required String habitId,
+    required int offset,
+    required int limit,
+  }) async => const [];
+
+  @override
   Stream<List<HabitPausePeriod>> watchAllPausePeriods() =>
       Stream.value(const []);
 }

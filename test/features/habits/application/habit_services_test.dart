@@ -378,6 +378,17 @@ final class _MemoryHabitRepository implements HabitRepository {
       Stream.value(completedEntry == null ? [] : [completedEntry!]);
 
   @override
+  Stream<List<HabitEntry>> watchEntriesForHabit(String habitId) =>
+      watchAllEntries();
+
+  @override
+  Future<List<HabitEntry>> loadEntriesPage({
+    required String habitId,
+    required int offset,
+    required int limit,
+  }) async => (await watchAllEntries().first).skip(offset).take(limit).toList();
+
+  @override
   Stream<List<HabitPausePeriod>> watchAllPausePeriods() =>
       Stream.value(const []);
 }

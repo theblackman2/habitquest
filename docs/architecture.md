@@ -130,6 +130,10 @@ Completion charts query only completed-entry counts for the selected date range.
 The application layer fills empty dates and groups the twelve-week range into
 weekly buckets; seven- and thirty-day views retain daily resolution. The chart
 is code-native, theme-aware, and exposes a localized semantic summary.
+Habit history queries are scoped by habit using the existing composite
+habit/date index instead of filtering the global entry stream. Timeline pages
+load twenty rows at a time through keyed Riverpod futures, which reuse cached
+pages and keep rendering work bounded.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

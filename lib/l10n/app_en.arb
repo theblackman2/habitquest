@@ -322,5 +322,6 @@
   "lastThirtyDays": "Last 30 days",
   "noCompletionData": "No completion data for this range.",
   "completionChartSummary": "{count} completions in the {range}",
-  "@completionChartSummary": {"placeholders": {"count": {"type": "int"}, "range": {"type": "String"}}}
+  "@completionChartSummary": {"placeholders": {"count": {"type": "int"}, "range": {"type": "String"}}},
+  "loadMoreEntries": "Load more entries"
 }

@@ -996,4 +996,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String completionChartSummary(int count, String range) {
     return '$count réussites sur les $range';
   }
+
+  @override
+  String get loadMoreEntries => 'Charger plus d’entrées';
 }

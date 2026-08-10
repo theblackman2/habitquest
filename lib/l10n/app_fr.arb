@@ -322,5 +322,6 @@
   "lastThirtyDays": "30 derniers jours",
   "noCompletionData": "Aucune donnée de réussite pour cette période.",
   "completionChartSummary": "{count} réussites sur les {range}",
-  "@completionChartSummary": {"placeholders": {"count": {"type": "int"}, "range": {"type": "String"}}}
+  "@completionChartSummary": {"placeholders": {"count": {"type": "int"}, "range": {"type": "String"}}},
+  "loadMoreEntries": "Charger plus d’entrées"
 }

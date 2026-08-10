@@ -1837,6 +1837,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} completions in the {range}'**
   String completionChartSummary(int count, String range);
+
+  /// No description provided for @loadMoreEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more entries'**
+  String get loadMoreEntries;
 }
 
 class _AppLocalizationsDelegate

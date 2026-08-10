@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
 import 'package:habitquest/features/history/domain/habit_history.dart';
+import 'package:habitquest/features/history/application/habit_history_service.dart';
 import 'package:habitquest/features/history/presentation/habit_history_section.dart';
 import 'package:habitquest/features/gamification/domain/streak_service.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
@@ -11,22 +13,31 @@ void main() {
   testWidgets('renders accessible heatmap states and recent entries', (
     tester,
   ) async {
+    final history = _history();
     await tester.pumpWidget(
-      MaterialApp(
-        theme: buildAppTheme(
-          brightness: Brightness.dark,
-          accent: HabitQuestAccent.violet,
-          reducedMotion: true,
-        ),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: HabitHistoryView(history: _history()),
+      ProviderScope(
+        overrides: [
+          habitEntryPageProvider.overrideWith((ref, key) async {
+            return history.entries.skip(key.offset).take(key.limit).toList();
+          }),
+        ],
+        child: MaterialApp(
+          theme: buildAppTheme(
+            brightness: Brightness.dark,
+            accent: HabitQuestAccent.violet,
+            reducedMotion: true,
+          ),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: HabitHistoryView(history: history),
+            ),
           ),
         ),
       ),
     );
+    await tester.pumpAndSettle();
 
     expect(find.text('Habit history'), findsOneWidget);
     expect(find.bySemanticsLabel('Completion rate: 75%'), findsOneWidget);
@@ -41,6 +52,59 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('loads cached timeline pages twenty entries at a time', (
+    tester,
+  ) async {
+    final entries = _entries(21);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          habitEntryPageProvider.overrideWith((ref, key) async {
+            return entries.skip(key.offset).take(key.limit).toList();
+          }),
+        ],
+        child: MaterialApp(
+          theme: buildAppTheme(
+            brightness: Brightness.light,
+            accent: HabitQuestAccent.teal,
+            reducedMotion: true,
+          ),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: PaginatedHabitTimeline(habitId: 'water', unit: 'glasses'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ListTile), findsNWidgets(20));
+    final loadMore = find.byKey(const Key('habit-history-load-more'));
+    await tester.ensureVisible(loadMore);
+    await tester.tap(loadMore);
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsNWidgets(21));
+    expect(loadMore, findsNothing);
+  });
+}
+
+List<HabitEntry> _entries(int count) {
+  return [
+    for (var index = 0; index < count; index++)
+      HabitEntry(
+        id: 'entry-$index',
+        habitId: 'water',
+        logicalDate: LocalDate(2026, 8, 10).addDays(-index),
+        status: HabitEntryStatus.completed,
+        numericValue: 8,
+        createdAt: DateTime.utc(2026, 8, 10).subtract(Duration(days: index)),
+        updatedAt: DateTime.utc(2026, 8, 10).subtract(Duration(days: index)),
+      ),
+  ];
 }
 
 HabitHistory _history() {
