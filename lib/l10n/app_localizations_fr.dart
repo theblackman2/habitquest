@@ -621,6 +621,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette sauvegarde ne peut pas être lue en toute sécurité.';
 
   @override
+  String get backupUnsupportedVersion =>
+      'Cette sauvegarde a été créée par une version plus récente de HabitQuest.';
+
+  @override
   String get backupPreview => 'Aperçu de la sauvegarde';
 
   @override

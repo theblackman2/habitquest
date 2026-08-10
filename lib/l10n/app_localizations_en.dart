@@ -614,6 +614,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupReadError => 'This backup could not be read safely.';
 
   @override
+  String get backupUnsupportedVersion =>
+      'This backup was created by a newer HabitQuest version.';
+
+  @override
   String get backupPreview => 'Backup preview';
 
   @override

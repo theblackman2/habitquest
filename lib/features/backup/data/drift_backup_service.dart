@@ -63,7 +63,7 @@ final class DriftBackupService implements BackupService {
     final archive = Archive()
       ..addFile(ArchiveFile.string('manifest.json', manifest.encode()))
       ..addFile(ArchiveFile.string('data.json', data.encode()))
-      ..addFile(ArchiveFile('attachments/', 0, Uint8List(0)));
+      ..addFile(ArchiveFile.directory('attachments/'));
     final encoded = ZipEncoder().encode(archive);
     final stamp = exportedAt.toUtc().toIso8601String().split('T').first;
     return BackupArtifact(

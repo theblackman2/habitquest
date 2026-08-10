@@ -195,6 +195,7 @@
   "inspectBackup": "Examiner une sauvegarde",
   "backupSaved": "Sauvegarde enregistrée.",
   "backupReadError": "Cette sauvegarde ne peut pas être lue en toute sécurité.",
+  "backupUnsupportedVersion": "Cette sauvegarde a été créée par une version plus récente de HabitQuest.",
   "backupPreview": "Aperçu de la sauvegarde",
   "backupRecords": "{count} enregistrements",
   "@backupRecords": {"placeholders": {"count": {"type": "int"}}},

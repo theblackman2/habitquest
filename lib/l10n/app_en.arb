@@ -195,6 +195,7 @@
   "inspectBackup": "Inspect backup",
   "backupSaved": "Backup saved.",
   "backupReadError": "This backup could not be read safely.",
+  "backupUnsupportedVersion": "This backup was created by a newer HabitQuest version.",
   "backupPreview": "Backup preview",
   "backupRecords": "{count} records",
   "@backupRecords": {"placeholders": {"count": {"type": "int"}}},

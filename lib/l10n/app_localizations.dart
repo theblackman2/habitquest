@@ -1136,6 +1136,12 @@ abstract class AppLocalizations {
   /// **'This backup could not be read safely.'**
   String get backupReadError;
 
+  /// No description provided for @backupUnsupportedVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was created by a newer HabitQuest version.'**
+  String get backupUnsupportedVersion;
+
   /// No description provided for @backupPreview.
   ///
   /// In en, this message translates to:

@@ -43,3 +43,15 @@ abstract interface class BackupInspector {
 abstract interface class BackupFilePicker {
   Future<BackupArtifact?> pick();
 }
+
+enum BackupInspectionError { malformed, unsupportedVersion }
+
+final class BackupInspectionException implements Exception {
+  const BackupInspectionException(this.error, [this.details]);
+
+  final BackupInspectionError error;
+  final String? details;
+
+  @override
+  String toString() => 'BackupInspectionException($error, $details)';
+}

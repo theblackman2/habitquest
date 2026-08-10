@@ -51,6 +51,15 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       if (mounted) {
         setState(() => _preview = preview);
       }
+    } on BackupInspectionException catch (error) {
+      if (mounted) {
+        final strings = AppLocalizations.of(context);
+        _message(
+          error.error == BackupInspectionError.unsupportedVersion
+              ? strings.backupUnsupportedVersion
+              : strings.backupReadError,
+        );
+      }
     } catch (_) {
       if (mounted) {
         _message(AppLocalizations.of(context).backupReadError);

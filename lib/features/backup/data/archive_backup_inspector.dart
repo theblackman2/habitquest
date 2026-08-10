@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
 
 import '../domain/backup_schema.dart';
 import '../domain/backup_service.dart';
@@ -39,7 +40,20 @@ final class ArchiveBackupInspector implements BackupInspector {
       throw const FormatException('Required backup entries are missing');
     }
     final manifest = BackupManifest.fromJson(_json(manifestFile));
+    if (manifest.formatVersion != BackupManifest.currentFormatVersion) {
+      throw BackupInspectionException(
+        BackupInspectionError.unsupportedVersion,
+        '${manifest.formatVersion}',
+      );
+    }
     final data = BackupData.fromJson(_json(dataFile));
+    if (!_mapsEqual(manifest.recordCounts, data.recordCounts)) {
+      throw const BackupInspectionException(
+        BackupInspectionError.malformed,
+        'Record counts do not match',
+      );
+    }
+    _validateAttachments(files, manifest);
     return BackupPreview(
       fileName: fileName,
       formatVersion: manifest.formatVersion,
@@ -48,6 +62,45 @@ final class ArchiveBackupInspector implements BackupInspector {
       recordCounts: Map.unmodifiable(manifest.recordCounts),
       checksumValid: manifest.dataSha256 == data.sha256Hex,
     );
+  }
+
+  void _validateAttachments(
+    Map<String, ArchiveFile> files,
+    BackupManifest manifest,
+  ) {
+    final attachmentFiles = files.values.where(
+      (file) => file.isFile && file.name.startsWith('attachments/'),
+    );
+    final attachmentNames = attachmentFiles.map((file) => file.name).toSet();
+    if (!attachmentNames.containsAll(manifest.attachmentSha256.keys) ||
+        !manifest.attachmentSha256.keys.toSet().containsAll(attachmentNames)) {
+      throw const BackupInspectionException(
+        BackupInspectionError.malformed,
+        'Attachment manifest does not match',
+      );
+    }
+    for (final file in attachmentFiles) {
+      final checksum = sha256.convert(file.content).toString();
+      if (manifest.attachmentSha256[file.name] != checksum) {
+        throw const BackupInspectionException(
+          BackupInspectionError.malformed,
+          'Attachment checksum does not match',
+        );
+      }
+    }
+    final unknown = files.keys.where(
+      (name) =>
+          name != 'manifest.json' &&
+          name != 'data.json' &&
+          name != 'attachments/' &&
+          !name.startsWith('attachments/'),
+    );
+    if (unknown.isNotEmpty) {
+      throw const BackupInspectionException(
+        BackupInspectionError.malformed,
+        'Unknown archive entry',
+      );
+    }
   }
 
   Map<String, Object?> _json(ArchiveFile file) {
@@ -61,4 +114,9 @@ final class ArchiveBackupInspector implements BackupInspector {
     }
     return decoded;
   }
+}
+
+bool _mapsEqual(Map<String, int> left, Map<String, int> right) {
+  if (left.length != right.length) return false;
+  return left.entries.every((entry) => right[entry.key] == entry.value);
 }

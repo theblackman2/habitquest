@@ -187,6 +187,9 @@ Inspection is read-only: the selected archive stays in memory, entries are
 never extracted, traversal and duplicate names fail closed, and the localized
 preview shows record totals, export time, and checksum status before restore is
 offered. Input and individual JSON documents are capped at 100 MiB.
+Only backup format version 1 is accepted. Future versions receive a distinct
+localized message; inconsistent record counts, unknown root entries, undeclared
+attachments, and attachment checksum mismatches are treated as malformed.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
