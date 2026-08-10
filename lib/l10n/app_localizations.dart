@@ -1166,6 +1166,24 @@ abstract class AppLocalizations {
   /// **'Checksum does not match'**
   String get backupIntegrityInvalid;
 
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreBackupWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This replaces all current HabitQuest data. If any row fails, nothing will be changed.'**
+  String get restoreBackupWarning;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored.'**
+  String get backupRestored;
+
   /// No description provided for @createHabitTitle.
   ///
   /// In en, this message translates to:

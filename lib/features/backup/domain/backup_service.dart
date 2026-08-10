@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import 'backup_schema.dart';
+
 final class BackupArtifact {
   const BackupArtifact({required this.fileName, required this.bytes});
 
@@ -38,6 +40,21 @@ final class BackupPreview {
 
 abstract interface class BackupInspector {
   BackupPreview inspect({required String fileName, required Uint8List bytes});
+}
+
+final class InspectedBackup {
+  const InspectedBackup({required this.preview, required this.data});
+
+  final BackupPreview preview;
+  final BackupData data;
+}
+
+abstract interface class BackupReader {
+  InspectedBackup read({required String fileName, required Uint8List bytes});
+}
+
+abstract interface class BackupImportService {
+  Future<void> replace(BackupArtifact artifact);
 }
 
 abstract interface class BackupFilePicker {

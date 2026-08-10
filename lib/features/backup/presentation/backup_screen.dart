@@ -17,6 +17,7 @@ class BackupScreen extends ConsumerStatefulWidget {
 
 class _BackupScreenState extends ConsumerState<BackupScreen> {
   BackupPreview? _preview;
+  BackupArtifact? _selectedArtifact;
   bool _busy = false;
 
   Future<void> _export() async {
@@ -49,7 +50,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           .read(backupInspectorProvider)
           .inspect(fileName: artifact.fileName, bytes: artifact.bytes);
       if (mounted) {
-        setState(() => _preview = preview);
+        setState(() {
+          _preview = preview;
+          _selectedArtifact = artifact;
+        });
       }
     } on BackupInspectionException catch (error) {
       if (mounted) {
@@ -68,6 +72,39 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       if (mounted) {
         setState(() => _busy = false);
       }
+    }
+  }
+
+  Future<void> _restore() async {
+    final artifact = _selectedArtifact;
+    if (artifact == null) return;
+    final strings = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(strings.restoreBackup),
+        content: Text(strings.restoreBackupWarning),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(strings.cancelAction),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(strings.restoreBackup),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(backupImportServiceProvider).replace(artifact);
+      if (mounted) _message(strings.backupRestored);
+    } catch (_) {
+      if (mounted) _message(strings.backupReadError);
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -139,6 +176,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                       ),
                     ],
                   ),
+                  if (preview.checksumValid) ...[
+                    SizedBox(height: context.spacing.md),
+                    FilledButton.icon(
+                      onPressed: _busy ? null : _restore,
+                      icon: const Icon(Icons.restore_rounded),
+                      label: Text(strings.restoreBackup),
+                    ),
+                  ],
                 ],
               ),
             ),

@@ -639,6 +639,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backupIntegrityInvalid => 'La somme de contrôle ne correspond pas';
 
   @override
+  String get restoreBackup => 'Restaurer la sauvegarde';
+
+  @override
+  String get restoreBackupWarning =>
+      'Cette action remplace toutes les données HabitQuest actuelles. Si une ligne échoue, rien ne sera modifié.';
+
+  @override
+  String get backupRestored => 'Sauvegarde restaurée.';
+
+  @override
   String get createHabitTitle => 'Créer une habitude';
 
   @override

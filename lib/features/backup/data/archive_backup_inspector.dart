@@ -7,13 +7,18 @@ import 'package:crypto/crypto.dart';
 import '../domain/backup_schema.dart';
 import '../domain/backup_service.dart';
 
-final class ArchiveBackupInspector implements BackupInspector {
+final class ArchiveBackupInspector implements BackupInspector, BackupReader {
   const ArchiveBackupInspector({this.maximumBytes = 100 * 1024 * 1024});
 
   final int maximumBytes;
 
   @override
   BackupPreview inspect({required String fileName, required Uint8List bytes}) {
+    return read(fileName: fileName, bytes: bytes).preview;
+  }
+
+  @override
+  InspectedBackup read({required String fileName, required Uint8List bytes}) {
     if (!fileName.toLowerCase().endsWith('.habitquest')) {
       throw const FormatException('Unsupported backup extension');
     }
@@ -54,7 +59,7 @@ final class ArchiveBackupInspector implements BackupInspector {
       );
     }
     _validateAttachments(files, manifest);
-    return BackupPreview(
+    final preview = BackupPreview(
       fileName: fileName,
       formatVersion: manifest.formatVersion,
       appVersion: manifest.appVersion,
@@ -62,6 +67,7 @@ final class ArchiveBackupInspector implements BackupInspector {
       recordCounts: Map.unmodifiable(manifest.recordCounts),
       checksumValid: manifest.dataSha256 == data.sha256Hex,
     );
+    return InspectedBackup(preview: preview, data: data);
   }
 
   void _validateAttachments(

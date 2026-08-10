@@ -632,6 +632,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupIntegrityInvalid => 'Checksum does not match';
 
   @override
+  String get restoreBackup => 'Restore backup';
+
+  @override
+  String get restoreBackupWarning =>
+      'This replaces all current HabitQuest data. If any row fails, nothing will be changed.';
+
+  @override
+  String get backupRestored => 'Backup restored.';
+
+  @override
   String get createHabitTitle => 'Create a habit';
 
   @override

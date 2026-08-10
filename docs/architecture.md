@@ -190,6 +190,10 @@ offered. Input and individual JSON documents are capped at 100 MiB.
 Only backup format version 1 is accepted. Future versions receive a distinct
 localized message; inconsistent record counts, unknown root entries, undeclared
 attachments, and attachment checksum mismatches are treated as malformed.
+Replace-mode restore validates the complete archive before opening one SQLite
+transaction, deletes child-to-parent, inserts parent-to-child, and commits only
+after every row succeeds. Any constraint or decoding failure rolls the entire
+database back to its pre-import contents.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
