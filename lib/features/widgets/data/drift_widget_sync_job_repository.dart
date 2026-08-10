@@ -10,6 +10,17 @@ final class DriftWidgetSyncJobRepository
   final AppDatabase database;
 
   @override
+  Stream<int> watchPendingCount({required int maxAttempts}) {
+    final query = database.select(database.widgetSyncJobs)
+      ..where(
+        (job) =>
+            job.completedAt.isNull() &
+            job.attempts.isSmallerThanValue(maxAttempts),
+      );
+    return query.watch().map((jobs) => jobs.length).distinct();
+  }
+
+  @override
   Future<List<domain.WidgetSyncJobRecord>> loadPending({
     required int limit,
     required int maxAttempts,

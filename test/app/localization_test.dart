@@ -7,6 +7,7 @@ import 'package:habitquest/app/application.dart';
 import 'package:habitquest/app/localization/locale_controller.dart';
 import 'package:habitquest/app/router.dart';
 import 'package:habitquest/core/database/reference_data_seeder.dart';
+import 'package:habitquest/features/widgets/application/widget_sync_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -21,6 +22,7 @@ void main() {
       ProviderScope(
         overrides: [
           referenceDataInitializationProvider.overrideWith((ref) async {}),
+          pendingWidgetSyncCountProvider.overrideWith((ref) => Stream.value(0)),
           appInitializerProvider.overrideWithValue(_NoopInitializer()),
           appRouterProvider.overrideWith((ref) {
             final router = createAppRouter();

@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/notifications/application/notification_action_coordinator.dart';
 import '../features/notifications/application/daily_reminder_sync_service.dart';
 import '../features/notifications/application/notification_providers.dart';
+import '../features/widgets/application/widget_sync_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'application.dart';
 import 'localization/locale_controller.dart';
@@ -40,6 +42,9 @@ class HabitQuestApp extends ConsumerWidget {
     });
     if (initialization.hasValue) {
       ref.watch(dailyReminderSyncProvider);
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+        ref.watch(widgetOutboxProcessorProvider);
+      }
     }
     final lightTheme = buildAppTheme(
       brightness: Brightness.light,

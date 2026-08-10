@@ -155,6 +155,9 @@ Home-screen widgets consume a versioned JSON snapshot containing daily progress
 and per-habit display state. Database outbox jobs are coalesced into one latest
 snapshot write, processed single-flight, marked complete only after the platform
 channel succeeds, and retained with incremented attempts for up to five retries.
+Android persists that snapshot in app-private preferences, refreshes every
+installed daily-progress widget through `AppWidgetManager`, and renders an
+English/French, light/dark `RemoteViews` layout without exposing habit names.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

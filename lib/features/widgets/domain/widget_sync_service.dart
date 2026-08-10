@@ -17,6 +17,8 @@ final class WidgetSyncJobRecord {
 }
 
 abstract interface class WidgetSyncJobRepository {
+  Stream<int> watchPendingCount({required int maxAttempts});
+
   Future<List<WidgetSyncJobRecord>> loadPending({
     required int limit,
     required int maxAttempts,

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget_daily_progress">HabitQuest · Today</string>
+  <string name="widget_description">Your HabitQuest daily progress</string>
+  <string name="widget_open_to_sync">Open to sync</string>
+  <string name="widget_percent_complete">%1$d%% complete</string>
+  <plurals name="widget_habits_completed">
+    <item quantity="one">%1$d of %2$d habit completed</item>
+    <item quantity="other">%1$d of %2$d habits completed</item>
+  </plurals>
+</resources>

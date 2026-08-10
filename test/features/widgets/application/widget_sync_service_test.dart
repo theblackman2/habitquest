@@ -88,6 +88,13 @@ final class _Jobs implements WidgetSyncJobRepository {
   final failed = <WidgetSyncJobRecord>[];
 
   @override
+  Stream<int> watchPendingCount({required int maxAttempts}) {
+    return Stream.value(
+      pending.where((job) => job.attempts < maxAttempts).length,
+    );
+  }
+
+  @override
   Future<List<WidgetSyncJobRecord>> loadPending({
     required int limit,
     required int maxAttempts,

@@ -46,4 +46,10 @@ void main() {
     expect(rows.first.completedAt?.toUtc(), instant);
     expect(rows.skip(1).every((job) => job.completedAt == null), isTrue);
   });
+
+  test('reactively reports retryable outbox work', () async {
+    final counts = repository.watchPendingCount(maxAttempts: 5);
+
+    expect(await counts.first, 2);
+  });
 }

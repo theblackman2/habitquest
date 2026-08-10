@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/widget_root"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/widget_background"
+  android:gravity="center_vertical"
+  android:orientation="vertical"
+  android:padding="16dp">
+
+  <TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:maxLines="1"
+    android:text="@string/widget_daily_progress"
+    android:textColor="@color/widget_text_primary"
+    android:textSize="14sp"
+    android:textStyle="bold" />
+
+  <TextView
+    android:id="@+id/widget_progress_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:text="@string/widget_open_to_sync"
+    android:textColor="@color/widget_accent"
+    android:textSize="22sp"
+    android:textStyle="bold" />
+
+  <ProgressBar
+    android:id="@+id/widget_progress_bar"
+    style="?android:attr/progressBarStyleHorizontal"
+    android:layout_width="match_parent"
+    android:layout_height="8dp"
+    android:layout_marginTop="8dp"
+    android:max="100"
+    android:progress="0"
+    android:progressTint="@color/widget_accent"
+    android:progressBackgroundTint="@color/widget_progress_track" />
+
+  <TextView
+    android:id="@+id/widget_count_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:ellipsize="end"
+    android:maxLines="1"
+    android:textColor="@color/widget_text_secondary"
+    android:textSize="12sp"
+    android:visibility="gone" />
+</LinearLayout>
