@@ -131,8 +131,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count day streak',
-      one: '1 day streak',
+      other: '$count-day streak',
+      one: '1-day streak',
     );
     return '$_temp0';
   }
@@ -1015,7 +1015,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recentEntries => 'Recent entries';
 
   @override
-  String get noHabitHistory => 'No entries yet.';
+  String get noHabitHistory =>
+      'Complete or skip today to start building your history.';
 
   @override
   String get habitHeatmapLabel => 'Twelve-week habit completion heatmap';

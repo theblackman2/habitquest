@@ -240,6 +240,7 @@ class HabitRoute extends GoRouteData with $HabitRoute {
     return HabitDetailsScreen(
       habitId: habitId,
       onEdit: () => EditHabitRoute(habitId: habitId).push(context),
+      onStartTimedHabit: () => EditHabitRoute(habitId: habitId).push(context),
     );
   }
 }

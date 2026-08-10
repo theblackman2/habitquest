@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../app/theme/design_tokens.dart';
 import '../../../l10n/app_localizations.dart';
-import '../domain/habit_models.dart';
 import 'binary_habit_form_screen.dart';
 import 'avoidance_habit_form_screen.dart';
 import 'numeric_habit_form_screen.dart';
@@ -17,22 +16,12 @@ class CreateHabitScreen extends StatefulWidget {
 }
 
 class _CreateHabitScreenState extends State<CreateHabitScreen> {
-  HabitType? _type;
+  void _openForm(Widget page) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (_type == HabitType.binary) {
-      return BinaryHabitFormScreen(onSaved: widget.onSaved);
-    }
-    if (_type == HabitType.numeric) {
-      return NumericHabitFormScreen(onSaved: widget.onSaved);
-    }
-    if (_type == HabitType.timed) {
-      return TimedHabitFormScreen(onSaved: widget.onSaved);
-    }
-    if (_type == HabitType.avoidance) {
-      return AvoidanceHabitFormScreen(onSaved: widget.onSaved);
-    }
     final s = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(s.createHabitTitle)),
@@ -47,25 +36,29 @@ class _CreateHabitScreenState extends State<CreateHabitScreen> {
             leading: const Icon(Icons.check_circle_outline_rounded),
             title: Text(s.binaryHabit),
             subtitle: Text(s.binaryHabitDescription),
-            onTap: () => setState(() => _type = HabitType.binary),
+            onTap: () =>
+                _openForm(BinaryHabitFormScreen(onSaved: widget.onSaved)),
           ),
           ListTile(
             leading: const Icon(Icons.numbers_rounded),
             title: Text(s.numericHabit),
             subtitle: Text(s.numericHabitDescription),
-            onTap: () => setState(() => _type = HabitType.numeric),
+            onTap: () =>
+                _openForm(NumericHabitFormScreen(onSaved: widget.onSaved)),
           ),
           ListTile(
             leading: const Icon(Icons.timer_outlined),
             title: Text(s.timedHabit),
             subtitle: Text(s.timedHabitDescription),
-            onTap: () => setState(() => _type = HabitType.timed),
+            onTap: () =>
+                _openForm(TimedHabitFormScreen(onSaved: widget.onSaved)),
           ),
           ListTile(
             leading: const Icon(Icons.shield_outlined),
             title: Text(s.avoidanceHabit),
             subtitle: Text(s.avoidanceHabitDescription),
-            onTap: () => setState(() => _type = HabitType.avoidance),
+            onTap: () =>
+                _openForm(AvoidanceHabitFormScreen(onSaved: widget.onSaved)),
           ),
         ],
       ),

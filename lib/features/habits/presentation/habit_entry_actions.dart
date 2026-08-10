@@ -28,6 +28,7 @@ class HabitEntryActionsButton extends ConsumerWidget {
       if (!context.mounted) return;
       await showModalBottomSheet<void>(
         context: context,
+        useRootNavigator: true,
         isScrollControlled: true,
         builder: (_) =>
             _EntryActionsSheet(habitId: habitId, date: date, entry: entry),
@@ -96,21 +97,29 @@ class _EntryActionsSheetState extends ConsumerState<_EntryActionsSheet> {
           context.spacing.lg,
           context.spacing.lg,
           context.spacing.lg,
-          MediaQuery.viewInsetsOf(context).bottom + context.spacing.lg,
+          MediaQuery.viewInsetsOf(context).bottom + context.spacing.xl,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(s.manageEntry, style: Theme.of(context).textTheme.titleLarge),
-            SizedBox(height: context.spacing.md),
+            SizedBox(height: context.spacing.lg),
             TextField(
+              key: const Key('entry-note-field'),
               controller: _note,
-              maxLines: 2,
-              decoration: InputDecoration(labelText: s.entryNote),
+              minLines: 1,
+              maxLines: 3,
+              decoration: InputDecoration(
+                labelText: s.entryNote,
+                alignLabelWithHint: true,
+                filled: true,
+                border: const OutlineInputBorder(),
+              ),
             ),
-            SizedBox(height: context.spacing.md),
+            SizedBox(height: context.spacing.lg),
             Wrap(
+              key: const Key('entry-status-actions'),
               spacing: context.spacing.sm,
               runSpacing: context.spacing.sm,
               children: [
@@ -153,8 +162,9 @@ class _EntryActionsSheetState extends ConsumerState<_EntryActionsSheet> {
               ],
             ),
             if (widget.entry != null) ...[
-              SizedBox(height: context.spacing.md),
+              SizedBox(height: context.spacing.xl),
               HqButton(
+                key: const Key('entry-save-note'),
                 label: s.saveNote,
                 onPressed: _busy
                     ? null
@@ -167,7 +177,9 @@ class _EntryActionsSheetState extends ConsumerState<_EntryActionsSheet> {
                       ),
                 expand: true,
               ),
+              SizedBox(height: context.spacing.sm),
               HqButton(
+                key: const Key('entry-undo'),
                 label: s.undoEntry,
                 variant: HqButtonVariant.destructive,
                 onPressed: _busy

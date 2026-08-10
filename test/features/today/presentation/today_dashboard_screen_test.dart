@@ -260,7 +260,7 @@ void main() {
       ),
     );
 
-    expect(find.text('3 day streak'), findsOneWidget);
+    expect(find.text('3-day streak'), findsOneWidget);
     expect(find.text('Perfect-day streak'), findsOneWidget);
     expect(find.text('2 perfect days'), findsOneWidget);
     expect(find.text('Daily quest'), findsOneWidget);

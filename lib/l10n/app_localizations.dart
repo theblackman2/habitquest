@@ -311,7 +311,7 @@ abstract class AppLocalizations {
   /// No description provided for @habitDayStreak.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1 {1 day streak} other {{count} day streak}}'**
+  /// **'{count, plural, =1 {1-day streak} other {{count}-day streak}}'**
   String habitDayStreak(int count);
 
   /// No description provided for @habitWeekStreak.
@@ -1895,7 +1895,7 @@ abstract class AppLocalizations {
   /// No description provided for @noHabitHistory.
   ///
   /// In en, this message translates to:
-  /// **'No entries yet.'**
+  /// **'Complete or skip today to start building your history.'**
   String get noHabitHistory;
 
   /// No description provided for @habitHeatmapLabel.

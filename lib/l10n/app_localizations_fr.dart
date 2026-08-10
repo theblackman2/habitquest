@@ -1027,7 +1027,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recentEntries => 'Entrées récentes';
 
   @override
-  String get noHabitHistory => 'Aucune entrée pour le moment.';
+  String get noHabitHistory =>
+      'Terminez ou ignorez l’habitude aujourd’hui pour commencer votre historique.';
 
   @override
   String get habitHeatmapLabel =>

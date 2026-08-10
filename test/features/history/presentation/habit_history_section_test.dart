@@ -42,9 +42,11 @@ void main() {
     expect(find.text('Habit history'), findsOneWidget);
     expect(find.bySemanticsLabel('Completion rate: 75%'), findsOneWidget);
     expect(
-      find.bySemanticsLabel('Current streak: 3 day streak'),
+      find.bySemanticsLabel('Current streak: 3-day streak'),
       findsOneWidget,
     );
+    expect(find.byKey(const Key('habit-statistics-card')), findsOneWidget);
+    expect(find.byKey(const Key('habit-history-card')), findsOneWidget);
     expect(find.text('Recent entries'), findsOneWidget);
     expect(find.textContaining('4 glasses'), findsOneWidget);
     expect(
@@ -89,6 +91,55 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ListTile), findsNWidgets(21));
     expect(loadMore, findsNothing);
+  });
+
+  testWidgets('uses a guided empty state and supports large text', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final history = _history();
+    final emptyHistory = HabitHistory(
+      aggregate: history.aggregate,
+      firstWeekday: history.firstWeekday,
+      days: history.days,
+      entries: const [],
+      statistics: history.statistics,
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: buildAppTheme(
+            brightness: Brightness.dark,
+            accent: DayforgeAccent.pink,
+            reducedMotion: true,
+          ),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: const TextScaler.linear(1.5)),
+            child: child!,
+          ),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: HabitHistoryView(history: emptyHistory),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('habit-history-empty-state')), findsOneWidget);
+    expect(
+      find.text('Complete or skip today to start building your history.'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
   });
 }
 

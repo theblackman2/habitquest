@@ -31,7 +31,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       if (mounted && path != null) {
         _message(strings.backupSaved);
       }
-    } catch (_) {
+    } catch (e) {
+      debugPrint(e.toString());
       if (mounted) {
         _message(AppLocalizations.of(context).backupReadError);
       }

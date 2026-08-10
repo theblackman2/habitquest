@@ -48,29 +48,57 @@ class HabitHistoryView extends StatelessWidget {
       children: [
         _HabitStatisticsSummary(statistics: history.statistics),
         SizedBox(height: context.spacing.xl),
-        Text(
-          strings.habitHistoryTitle,
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-        SizedBox(height: context.spacing.sm),
-        Text(
-          strings.lastTwelveWeeks,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
+        HqCard(
+          key: const Key('habit-history-card'),
+          padding: EdgeInsets.all(context.spacing.xl),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                strings.habitHistoryTitle,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              SizedBox(height: context.spacing.xs),
+              Text(
+                strings.lastTwelveWeeks,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+              SizedBox(height: context.spacing.lg),
+              HabitHeatmap(days: history.days),
+              SizedBox(height: context.spacing.lg),
+              Divider(color: Theme.of(context).colorScheme.outlineVariant),
+              SizedBox(height: context.spacing.md),
+              const _HabitHeatmapLegend(),
+            ],
           ),
         ),
-        SizedBox(height: context.spacing.md),
-        HqCard(child: HabitHeatmap(days: history.days)),
-        SizedBox(height: context.spacing.md),
-        const _HabitHeatmapLegend(),
         SizedBox(height: context.spacing.xl),
         Text(
           strings.recentEntries,
-          style: Theme.of(context).textTheme.titleMedium,
+          style: Theme.of(
+            context,
+          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
         SizedBox(height: context.spacing.sm),
         if (history.entries.isEmpty)
-          Text(strings.noHabitHistory)
+          HqCard(
+            key: const Key('habit-history-empty-state'),
+            backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
+            child: Row(
+              children: [
+                Icon(
+                  Icons.auto_graph_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                SizedBox(width: context.spacing.md),
+                Expanded(child: Text(strings.noHabitHistory)),
+              ],
+            ),
+          )
         else
           PaginatedHabitTimeline(
             habitId: history.aggregate.habit.id,
@@ -185,45 +213,95 @@ class _HabitStatisticsSummary extends StatelessWidget {
         statistics.currentStreak.count,
       ),
     };
-    return Wrap(
-      spacing: context.spacing.sm,
-      runSpacing: context.spacing.sm,
-      children: [
-        _HabitStatisticChip(
-          label: strings.totalCompletionsStatistic,
-          value: '${statistics.totalCompletions}',
+    return HqCard(
+      key: const Key('habit-statistics-card'),
+      padding: EdgeInsets.symmetric(
+        horizontal: context.spacing.sm,
+        vertical: context.spacing.lg,
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          children: [
+            Expanded(
+              child: _HabitStatistic(
+                icon: Icons.check_circle_outline_rounded,
+                label: strings.totalCompletionsStatistic,
+                value: '${statistics.totalCompletions}',
+              ),
+            ),
+            const VerticalDivider(),
+            Expanded(
+              child: _HabitStatistic(
+                icon: Icons.donut_large_rounded,
+                label: strings.habitCompletionRate,
+                value: '${statistics.completionPercentage}%',
+              ),
+            ),
+            const VerticalDivider(),
+            Expanded(
+              child: _HabitStatistic(
+                icon: Icons.local_fire_department_outlined,
+                label: strings.currentStreakStatistic,
+                value: streak,
+              ),
+            ),
+          ],
         ),
-        _HabitStatisticChip(
-          label: strings.habitCompletionRate,
-          value: '${statistics.completionPercentage}%',
-        ),
-        _HabitStatisticChip(
-          label: strings.currentStreakStatistic,
-          value: streak,
-        ),
-      ],
+      ),
     );
   }
 }
 
-class _HabitStatisticChip extends StatelessWidget {
-  const _HabitStatisticChip({required this.label, required this.value});
+class _HabitStatistic extends StatelessWidget {
+  const _HabitStatistic({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
 
+  final IconData icon;
   final String label;
   final String value;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
+      container: true,
       label: '$label: $value',
       excludeSemantics: true,
-      child: Chip(
-        avatar: Icon(
-          Icons.insights_rounded,
-          size: 18,
-          color: Theme.of(context).colorScheme.primary,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: context.spacing.xs),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+            SizedBox(height: context.spacing.sm),
+            SizedBox(
+              width: double.infinity,
+              height: 28,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  value,
+                  maxLines: 1,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+            SizedBox(height: context.spacing.xs),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
         ),
-        label: Text('$label · $value'),
       ),
     );
   }
@@ -240,23 +318,59 @@ class HabitHeatmap extends StatelessWidget {
     return Semantics(
       container: true,
       label: AppLocalizations.of(context).habitHeatmapLabel,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (var week = 0; week < 12; week++)
-              Padding(
-                padding: EdgeInsets.only(right: context.spacing.xs),
-                child: Column(
-                  children: [
-                    for (var day = 0; day < 7; day++)
-                      _HeatmapCell(value: days[(week * 7) + day]),
-                  ],
-                ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 20,
+            child: Column(
+              children: [
+                for (var day = 0; day < 7; day++)
+                  SizedBox(
+                    height: 22,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        DateFormat.E(
+                          Localizations.localeOf(context).toLanguageTag(),
+                        ).format(
+                          DateTime(
+                            days[day].date.year,
+                            days[day].date.month,
+                            days[day].date.day,
+                          ),
+                        )[0],
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          SizedBox(width: context.spacing.sm),
+          Expanded(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var week = 0; week < 12; week++)
+                    Padding(
+                      padding: EdgeInsets.only(right: context.spacing.xs),
+                      child: Column(
+                        children: [
+                          for (var day = 0; day < 7; day++)
+                            _HeatmapCell(value: days[(week * 7) + day]),
+                        ],
+                      ),
+                    ),
+                ],
               ),
-          ],
-        ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -283,12 +397,16 @@ class _HeatmapCell extends StatelessWidget {
           key: Key('heatmap-${value.date}'),
           width: 18,
           height: 18,
-          margin: EdgeInsets.only(bottom: context.spacing.xs),
+          margin: const EdgeInsets.only(bottom: 4),
           decoration: BoxDecoration(
             color: _stateColor(context, value.state),
             borderRadius: BorderRadius.circular(context.radii.small / 2),
             border: Border.all(
-              color: Theme.of(context).colorScheme.outlineVariant,
+              color: value.state == HabitHeatmapState.unscheduled
+                  ? Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: 0.1)
+                  : Colors.transparent,
             ),
           ),
         ),
@@ -303,33 +421,50 @@ class _HabitHeatmapLegend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    return Wrap(
-      spacing: context.spacing.md,
-      runSpacing: context.spacing.sm,
-      children: [
-        for (final state in [
-          HabitHeatmapState.completed,
-          HabitHeatmapState.partial,
-          HabitHeatmapState.missed,
-          HabitHeatmapState.skipped,
-          HabitHeatmapState.paused,
-        ])
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(
-                  color: _stateColor(context, state),
-                  shape: BoxShape.circle,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final itemWidth = (constraints.maxWidth - context.spacing.md) / 2;
+        return Wrap(
+          spacing: context.spacing.md,
+          runSpacing: context.spacing.sm,
+          children: [
+            for (final state in [
+              HabitHeatmapState.completed,
+              HabitHeatmapState.partial,
+              HabitHeatmapState.missed,
+              HabitHeatmapState.skipped,
+              HabitHeatmapState.paused,
+            ])
+              SizedBox(
+                width: itemWidth,
+                child: Row(
+                  children: [
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: _stateColor(context, state),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    SizedBox(width: context.spacing.xs),
+                    Expanded(
+                      child: Text(
+                        _stateLabel(strings, state),
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
+                            ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(width: context.spacing.xs),
-              Text(_stateLabel(strings, state)),
-            ],
-          ),
-      ],
+          ],
+        );
+      },
     );
   }
 }
@@ -397,12 +532,18 @@ String _stateLabel(AppLocalizations strings, HabitHeatmapState state) =>
 
 Color _stateColor(BuildContext context, HabitHeatmapState state) {
   final colors = Theme.of(context).colorScheme;
+  final isDark = Theme.of(context).brightness == Brightness.dark;
   return switch (state) {
-    HabitHeatmapState.completed => context.habitQuestColors.questEnd,
-    HabitHeatmapState.partial => colors.secondary,
-    HabitHeatmapState.missed => colors.error,
-    HabitHeatmapState.skipped => colors.tertiary,
-    HabitHeatmapState.paused => colors.outline,
-    HabitHeatmapState.unscheduled => colors.surfaceContainerLow,
+    HabitHeatmapState.completed =>
+      isDark ? const Color(0xFF35C79A) : const Color(0xFF087F62),
+    HabitHeatmapState.partial =>
+      isDark ? const Color(0xFFCE9FE8) : const Color(0xFF8052A0),
+    HabitHeatmapState.missed =>
+      isDark ? const Color(0xFFFF8585) : const Color(0xFFB93C47),
+    HabitHeatmapState.skipped =>
+      isDark ? const Color(0xFFF2B880) : const Color(0xFFA45A19),
+    HabitHeatmapState.paused =>
+      isDark ? const Color(0xFF8F929D) : const Color(0xFF686B75),
+    HabitHeatmapState.unscheduled => colors.surfaceContainerHighest,
   };
 }

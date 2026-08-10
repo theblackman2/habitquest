@@ -6,7 +6,9 @@ import 'package:dayforge/features/habits/application/habit_services.dart';
 import 'package:dayforge/features/habits/domain/habit_models.dart';
 import 'package:dayforge/features/habits/presentation/habit_details_screen.dart';
 import 'package:dayforge/features/habits/presentation/habit_library_screen.dart';
+import 'package:dayforge/features/gamification/domain/streak_service.dart';
 import 'package:dayforge/features/history/application/habit_history_service.dart';
+import 'package:dayforge/features/history/domain/habit_history.dart';
 import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
@@ -50,15 +52,16 @@ void main() {
   testWidgets('localizes habit details instead of exposing enum names', (
     tester,
   ) async {
+    final aggregate = _aggregate('read', 'Lire', HabitType.binary);
+    final today = LocalDate(2026, 8, 10);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          habitByIdProvider('read').overrideWith(
-            (ref) async => _aggregate('read', 'Lire', HabitType.binary),
-          ),
+          currentLocalDateProvider.overrideWithValue(today),
+          habitByIdProvider('read').overrideWith((ref) async => aggregate),
           habitHistoryProvider(
             'read',
-          ).overrideWith((ref) => const AsyncData(null)),
+          ).overrideWith((ref) => AsyncData(_history(aggregate, today))),
         ],
         child: MaterialApp(
           locale: const Locale('fr'),
@@ -75,11 +78,38 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Type de suivi: Oui ou non'), findsOneWidget);
-    expect(find.text('Statut: Active'), findsOneWidget);
-    expect(find.text('Planification: Tous les jours'), findsOneWidget);
+    expect(find.byKey(const Key('habit-overview-card')), findsOneWidget);
+    expect(find.byKey(const Key('habit-today-card')), findsOneWidget);
+    expect(find.byKey(const Key('habit-primary-action')), findsOneWidget);
+    expect(find.byKey(const Key('edit-habit-action')), findsOneWidget);
+    expect(find.text('Oui ou non'), findsOneWidget);
+    expect(find.text('Active'), findsOneWidget);
+    expect(find.text('Tous les jours'), findsOneWidget);
+    expect(find.text('Modifier l’habitude'), findsNothing);
     expect(find.textContaining('HabitScheduleType'), findsNothing);
   });
+}
+
+HabitHistory _history(HabitAggregate aggregate, LocalDate today) {
+  return HabitHistory(
+    aggregate: aggregate,
+    firstWeekday: DateTime.monday,
+    entries: const [],
+    statistics: const HabitStatistics(
+      totalCompletions: 0,
+      completionPercentage: 0,
+      currentStreak: HabitStreak(count: 0, unit: HabitStreakUnit.days),
+    ),
+    days: [
+      for (var offset = 83; offset >= 0; offset--)
+        HabitHeatmapDay(
+          date: today.addDays(-offset),
+          state: offset == 0
+              ? HabitHeatmapState.missed
+              : HabitHeatmapState.unscheduled,
+        ),
+    ],
+  );
 }
 
 HabitAggregate _aggregate(String id, String name, HabitType type) {
