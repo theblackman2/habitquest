@@ -293,5 +293,18 @@
   "historyPartial": "Partiellement terminée",
   "historySkipped": "Ignorée",
   "historyMissed": "Manquée",
-  "historyPending": "Non terminée"
+  "historyPending": "Non terminée",
+  "habitHistoryTitle": "Historique de l’habitude",
+  "lastTwelveWeeks": "12 dernières semaines",
+  "recentEntries": "Entrées récentes",
+  "noHabitHistory": "Aucune entrée pour le moment.",
+  "habitHeatmapLabel": "Carte de progression de l’habitude sur douze semaines",
+  "habitHeatmapDay": "{date} : {state}",
+  "@habitHeatmapDay": {"placeholders": {"date": {"type": "String"}, "state": {"type": "String"}}},
+  "heatmapUnscheduled": "Non planifiée",
+  "heatmapPaused": "En pause",
+  "historyEntryAmount": "{value} {unit}",
+  "@historyEntryAmount": {"placeholders": {"value": {"type": "String"}, "unit": {"type": "String"}}},
+  "historyEntryMinutes": "{minutes} min",
+  "@historyEntryMinutes": {"placeholders": {"minutes": {"type": "int"}}}
 }

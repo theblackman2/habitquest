@@ -913,4 +913,41 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get historyPending => 'Non terminée';
+
+  @override
+  String get habitHistoryTitle => 'Historique de l’habitude';
+
+  @override
+  String get lastTwelveWeeks => '12 dernières semaines';
+
+  @override
+  String get recentEntries => 'Entrées récentes';
+
+  @override
+  String get noHabitHistory => 'Aucune entrée pour le moment.';
+
+  @override
+  String get habitHeatmapLabel =>
+      'Carte de progression de l’habitude sur douze semaines';
+
+  @override
+  String habitHeatmapDay(String date, String state) {
+    return '$date : $state';
+  }
+
+  @override
+  String get heatmapUnscheduled => 'Non planifiée';
+
+  @override
+  String get heatmapPaused => 'En pause';
+
+  @override
+  String historyEntryAmount(String value, String unit) {
+    return '$value $unit';
+  }
+
+  @override
+  String historyEntryMinutes(int minutes) {
+    return '$minutes min';
+  }
 }

@@ -114,6 +114,10 @@ Selecting a day loads its scheduled occurrences reactively; editing controls
 are exposed only when the date falls inside the persisted all-history,
 seven-day, or today-only policy, while the application service repeats that
 authorization check before every write.
+Habit details derive a fixed twelve-week, week-aligned heatmap from the same
+logical-date schedule rules. Heatmap cells distinguish unscheduled, paused,
+skipped, missed, partial, and completed dates, while the recent-entry timeline
+is sourced from the habit's persisted entries and remains independent of color.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

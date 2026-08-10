@@ -293,5 +293,18 @@
   "historyPartial": "Partially completed",
   "historySkipped": "Skipped",
   "historyMissed": "Missed",
-  "historyPending": "Not completed"
+  "historyPending": "Not completed",
+  "habitHistoryTitle": "Habit history",
+  "lastTwelveWeeks": "Last 12 weeks",
+  "recentEntries": "Recent entries",
+  "noHabitHistory": "No entries yet.",
+  "habitHeatmapLabel": "Twelve-week habit completion heatmap",
+  "habitHeatmapDay": "{date}: {state}",
+  "@habitHeatmapDay": {"placeholders": {"date": {"type": "String"}, "state": {"type": "String"}}},
+  "heatmapUnscheduled": "Not scheduled",
+  "heatmapPaused": "Paused",
+  "historyEntryAmount": "{value} {unit}",
+  "@historyEntryAmount": {"placeholders": {"value": {"type": "String"}, "unit": {"type": "String"}}},
+  "historyEntryMinutes": "{minutes} min",
+  "@historyEntryMinutes": {"placeholders": {"minutes": {"type": "int"}}}
 }

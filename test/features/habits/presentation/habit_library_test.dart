@@ -6,6 +6,7 @@ import 'package:habitquest/features/habits/application/habit_services.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
 import 'package:habitquest/features/habits/presentation/habit_details_screen.dart';
 import 'package:habitquest/features/habits/presentation/habit_library_screen.dart';
+import 'package:habitquest/features/history/application/habit_history_service.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
 
 void main() {
@@ -55,6 +56,9 @@ void main() {
           habitByIdProvider('read').overrideWith(
             (ref) async => _aggregate('read', 'Lire', HabitType.binary),
           ),
+          habitHistoryProvider(
+            'read',
+          ).overrideWith((ref) => const AsyncData(null)),
         ],
         child: MaterialApp(
           locale: const Locale('fr'),

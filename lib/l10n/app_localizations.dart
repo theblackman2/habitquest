@@ -1693,6 +1693,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not completed'**
   String get historyPending;
+
+  /// No description provided for @habitHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit history'**
+  String get habitHistoryTitle;
+
+  /// No description provided for @lastTwelveWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 weeks'**
+  String get lastTwelveWeeks;
+
+  /// No description provided for @recentEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent entries'**
+  String get recentEntries;
+
+  /// No description provided for @noHabitHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries yet.'**
+  String get noHabitHistory;
+
+  /// No description provided for @habitHeatmapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve-week habit completion heatmap'**
+  String get habitHeatmapLabel;
+
+  /// No description provided for @habitHeatmapDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {state}'**
+  String habitHeatmapDay(String date, String state);
+
+  /// No description provided for @heatmapUnscheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scheduled'**
+  String get heatmapUnscheduled;
+
+  /// No description provided for @heatmapPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get heatmapPaused;
+
+  /// No description provided for @historyEntryAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} {unit}'**
+  String historyEntryAmount(String value, String unit);
+
+  /// No description provided for @historyEntryMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String historyEntryMinutes(int minutes);
 }
 
 class _AppLocalizationsDelegate

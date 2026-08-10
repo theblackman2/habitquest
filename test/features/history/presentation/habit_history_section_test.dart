@@ -1,0 +1,87 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:habitquest/app/theme/app_theme.dart';
+import 'package:habitquest/features/habits/domain/habit_models.dart';
+import 'package:habitquest/features/history/domain/habit_history.dart';
+import 'package:habitquest/features/history/presentation/habit_history_section.dart';
+import 'package:habitquest/l10n/app_localizations.dart';
+
+void main() {
+  testWidgets('renders accessible heatmap states and recent entries', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(
+          brightness: Brightness.dark,
+          accent: HabitQuestAccent.violet,
+          reducedMotion: true,
+        ),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: HabitHistoryView(history: _history()),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Habit history'), findsOneWidget);
+    expect(find.text('Recent entries'), findsOneWidget);
+    expect(find.textContaining('4 glasses'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Monday, August 10, 2026: Partially completed'),
+      findsOneWidget,
+    );
+  });
+}
+
+HabitHistory _history() {
+  final instant = DateTime.utc(2026, 8, 10, 8);
+  final entry = HabitEntry(
+    id: 'entry-1',
+    habitId: 'water',
+    logicalDate: LocalDate(2026, 8, 10),
+    status: HabitEntryStatus.partial,
+    numericValue: 4,
+    createdAt: instant,
+    updatedAt: instant,
+  );
+  final aggregate = HabitAggregate(
+    habit: Habit(
+      id: 'water',
+      name: 'Water',
+      type: HabitType.numeric,
+      iconCode: 'water',
+      colorValue: 0xFF00B894,
+      difficulty: HabitDifficulty.easy,
+      targetValue: 8,
+      unit: 'glasses',
+      startDate: LocalDate(2026, 5, 1),
+      status: HabitStatus.active,
+      createdAt: instant,
+      updatedAt: instant,
+    ),
+    schedule: HabitSchedule.daily(
+      id: 'schedule-water',
+      habitId: 'water',
+      timezoneId: 'Africa/Kinshasa',
+    ),
+  );
+  return HabitHistory(
+    aggregate: aggregate,
+    firstWeekday: DateTime.monday,
+    entries: [entry],
+    days: [
+      for (var offset = 83; offset >= 0; offset--)
+        HabitHeatmapDay(
+          date: LocalDate(2026, 8, 10).addDays(-offset),
+          state: offset == 0
+              ? HabitHeatmapState.partial
+              : HabitHeatmapState.unscheduled,
+          entry: offset == 0 ? entry : null,
+        ),
+    ],
+  );
+}

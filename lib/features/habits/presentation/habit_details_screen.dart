@@ -5,6 +5,7 @@ import '../../../app/theme/design_tokens.dart';
 import '../../../core/presentation/components/hq_button.dart';
 import '../../../core/presentation/components/hq_card.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../history/presentation/habit_history_section.dart';
 import '../application/habit_services.dart';
 import '../domain/habit_models.dart';
 
@@ -71,6 +72,8 @@ class HabitDetailsScreen extends ConsumerWidget {
                 icon: Icons.edit_rounded,
                 expand: true,
               ),
+              SizedBox(height: context.spacing.xxl),
+              HabitHistorySection(habitId: habitId),
             ],
           ),
         );
