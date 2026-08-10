@@ -1753,6 +1753,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes} min'**
   String historyEntryMinutes(int minutes);
+
+  /// No description provided for @statisticsOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress at a glance'**
+  String get statisticsOverviewTitle;
+
+  /// No description provided for @statisticsOverviewDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A local summary of the habits and milestones you have recorded.'**
+  String get statisticsOverviewDescription;
+
+  /// No description provided for @activeHabitsStatistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Active habits'**
+  String get activeHabitsStatistic;
+
+  /// No description provided for @totalCompletionsStatistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Total completions'**
+  String get totalCompletionsStatistic;
+
+  /// No description provided for @weekCompletionsStatistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed this week'**
+  String get weekCompletionsStatistic;
+
+  /// No description provided for @totalXpStatistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Total XP'**
+  String get totalXpStatistic;
+
+  /// No description provided for @trackedDaysStatistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with activity'**
+  String get trackedDaysStatistic;
 }
 
 class _AppLocalizationsDelegate

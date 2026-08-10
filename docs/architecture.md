@@ -118,6 +118,10 @@ Habit details derive a fixed twelve-week, week-aligned heatmap from the same
 logical-date schedule rules. Heatmap cells distinguish unscheduled, paused,
 skipped, missed, partial, and completed dates, while the recent-entry timeline
 is sourced from the habit's persisted entries and remains independent of color.
+Overview statistics use one reactive SQLite projection with scalar aggregates
+for active habits, completions, XP, weekly completions, and distinct activity
+days. Drift invalidates the projection when any source table changes, avoiding
+full entry hydration and presentation-layer counting.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

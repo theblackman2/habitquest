@@ -950,4 +950,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String historyEntryMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get statisticsOverviewTitle => 'Votre progression en un coup d’œil';
+
+  @override
+  String get statisticsOverviewDescription =>
+      'Un résumé local des habitudes et des étapes que vous avez enregistrées.';
+
+  @override
+  String get activeHabitsStatistic => 'Habitudes actives';
+
+  @override
+  String get totalCompletionsStatistic => 'Total des réussites';
+
+  @override
+  String get weekCompletionsStatistic => 'Réussites cette semaine';
+
+  @override
+  String get totalXpStatistic => 'XP totaux';
+
+  @override
+  String get trackedDaysStatistic => 'Jours avec activité';
 }

@@ -17,6 +17,7 @@ import '../features/onboarding/presentation/onboarding_preferences_screen.dart';
 import '../features/onboarding/presentation/onboarding_reminder_screen.dart';
 import '../features/onboarding/presentation/splash_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/statistics/presentation/statistics_overview_screen.dart';
 import '../features/today/presentation/today_dashboard_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -210,10 +211,7 @@ class ProgressRoute extends GoRouteData with $ProgressRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return FoundationDestinationScreen(
-      title: AppLocalizations.of(context).progress,
-      icon: Icons.insights_rounded,
-    );
+    return const StatisticsOverviewScreen();
   }
 }
 

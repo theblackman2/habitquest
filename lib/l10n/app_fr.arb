@@ -306,5 +306,12 @@
   "historyEntryAmount": "{value} {unit}",
   "@historyEntryAmount": {"placeholders": {"value": {"type": "String"}, "unit": {"type": "String"}}},
   "historyEntryMinutes": "{minutes} min",
-  "@historyEntryMinutes": {"placeholders": {"minutes": {"type": "int"}}}
+  "@historyEntryMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "statisticsOverviewTitle": "Votre progression en un coup d’œil",
+  "statisticsOverviewDescription": "Un résumé local des habitudes et des étapes que vous avez enregistrées.",
+  "activeHabitsStatistic": "Habitudes actives",
+  "totalCompletionsStatistic": "Total des réussites",
+  "weekCompletionsStatistic": "Réussites cette semaine",
+  "totalXpStatistic": "XP totaux",
+  "trackedDaysStatistic": "Jours avec activité"
 }
