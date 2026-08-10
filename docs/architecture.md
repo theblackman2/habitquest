@@ -165,6 +165,10 @@ snapshot. Android stores a selection per
 widget ID through its native configuration activity and removes it with the
 widget. WidgetKit uses the ordered snapshot fallback on iOS 14+, while native
 preview data keeps both platform galleries useful before first sync.
+External navigation uses the allow-listed `habitquest://app` scheme. Flutter's
+Router receives `/today`, `/habit/:id`, `/complete/:id`, and `/quest` paths from
+Android browsable intents, iOS URL dispatch, notifications, and widget taps;
+unknown paths continue through the localized safe error route.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

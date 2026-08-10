@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONObject
@@ -86,8 +87,9 @@ class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.habit_widget_streak, View.VISIBLE)
             }
             val openIntent = Intent(context, MainActivity::class.java).apply {
+                action = Intent.ACTION_VIEW
+                data = Uri.parse("habitquest://app${habit?.openRoute ?: "/today"}")
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                putExtra("habitquest_route", habit?.openRoute ?: "/today")
             }
             val pendingIntent = PendingIntent.getActivity(
                 context,

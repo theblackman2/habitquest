@@ -43,6 +43,25 @@ void main() {
     expect(find.text('Habit not found.'), findsOneWidget);
   });
 
+  testWidgets('resolves completion and quest deep-link contracts', (
+    tester,
+  ) async {
+    final router = createAppRouter(initialLocation: '/complete/habit-123');
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(_testApplication(router));
+    await tester.pumpAndSettle();
+
+    expect(router.state.uri.path, '/complete/habit-123');
+    expect(find.text('Complete habit'), findsWidgets);
+
+    router.go('/quest');
+    await tester.pumpAndSettle();
+
+    expect(router.state.uri.path, '/quest');
+    expect(find.text('Quest'), findsWidgets);
+  });
+
   testWidgets('renders a safe route error for unknown locations', (
     tester,
   ) async {

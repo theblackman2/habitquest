@@ -100,7 +100,7 @@ private struct DailyWidgetView: View {
     }
     .padding()
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-    .widgetURL(URL(string: "habitquest://today"))
+    .widgetURL(URL(string: "habitquest://app/today"))
   }
 
   private var background: some View {
