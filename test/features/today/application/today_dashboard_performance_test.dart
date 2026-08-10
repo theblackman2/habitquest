@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
-import 'package:habitquest/features/today/application/today_dashboard_service.dart';
-import 'package:habitquest/features/today/domain/today_dashboard.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/settings/application/habit_preferences_controller.dart';
+import 'package:dayforge/features/today/application/today_dashboard_service.dart';
+import 'package:dayforge/features/today/domain/today_dashboard.dart';
 
 void main() {
   test(

@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/sharing/data/native_badge_card_share_service.dart';
-import 'package:habitquest/features/sharing/domain/badge_card_share_service.dart';
+import 'package:dayforge/features/sharing/data/native_badge_card_share_service.dart';
+import 'package:dayforge/features/sharing/domain/badge_card_share_service.dart';
 import 'package:share_plus/share_plus.dart';
 
 void main() {
@@ -59,12 +59,12 @@ void main() {
 
     final outcome = await service.sharePng(
       bytes: Uint8List.fromList([137, 80, 78, 71]),
-      fileName: 'habitquest-badge.png',
+      fileName: 'dayforge-badge.png',
       message: 'I unlocked a badge!',
     );
 
     expect(outcome, BadgeShareOutcome.shared);
-    expect(captured?.fileNameOverrides, ['habitquest-badge.png']);
+    expect(captured?.fileNameOverrides, ['dayforge-badge.png']);
     expect(captured?.files, hasLength(1));
     expect(captured?.text, 'I unlocked a badge!');
   });

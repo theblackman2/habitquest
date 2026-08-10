@@ -1,6 +1,6 @@
 # Architecture
 
-HabitQuest uses a feature-first structure with clean dependency boundaries.
+Dayforge uses a feature-first structure with clean dependency boundaries.
 
 ```text
 lib/
@@ -165,7 +165,7 @@ snapshot. Android stores a selection per
 widget ID through its native configuration activity and removes it with the
 widget. WidgetKit uses the ordered snapshot fallback on iOS 14+, while native
 preview data keeps both platform galleries useful before first sync.
-External navigation uses the allow-listed `habitquest://app` scheme. Flutter's
+External navigation uses the allow-listed `dayforge://app` scheme. Flutter's
 Router receives `/today`, `/habit/:id`, `/complete/:id`, and `/quest` paths from
 Android browsable intents, iOS URL dispatch, notifications, and widget taps;
 unknown paths continue through the localized safe error route.
@@ -175,7 +175,7 @@ repository transaction records completion and gamification effects. iOS 17+
 supports the secondary widget link; older iOS widgets and unsupported Android
 launchers retain the whole-widget open-app action as the fallback.
 
-Backups use a versioned `.habitquest` container. Its canonical `data.json`
+Backups use a versioned `.dayforge` container. Its canonical `data.json`
 sorts table and row-object keys before hashing, while `manifest.json` records
 the format/app versions, UTC export instant, SHA-256 data checksum, per-table
 counts, and attachment checksums. Unknown or malformed typed fields fail closed.
@@ -194,7 +194,7 @@ Replace-mode restore validates the complete archive before opening one SQLite
 transaction, deletes child-to-parent, inserts parent-to-child, and commits only
 after every row succeeds. Any constraint or decoding failure rolls the entire
 database back to its pre-import contents.
-Committed `.habitquest` fixtures cover valid v1, checksum-corrupt v1, and
+Committed `.dayforge` fixtures cover valid v1, checksum-corrupt v1, and
 unsupported future v2 archives. `tool/generate_backup_fixtures.dart` rebuilds
 them from the production schema contracts so compatibility tests stay explicit.
 Badge share cards render from an intentionally narrow DTO containing only a

@@ -2,13 +2,13 @@ import 'package:archive/archive.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart';
-import 'package:habitquest/core/time/app_clock.dart';
-import 'package:habitquest/features/backup/data/archive_backup_inspector.dart';
-import 'package:habitquest/features/backup/data/drift_backup_import_service.dart';
-import 'package:habitquest/features/backup/data/drift_backup_service.dart';
-import 'package:habitquest/features/backup/domain/backup_schema.dart';
-import 'package:habitquest/features/backup/domain/backup_service.dart';
+import 'package:dayforge/core/database/app_database.dart';
+import 'package:dayforge/core/time/app_clock.dart';
+import 'package:dayforge/features/backup/data/archive_backup_inspector.dart';
+import 'package:dayforge/features/backup/data/drift_backup_import_service.dart';
+import 'package:dayforge/features/backup/data/drift_backup_service.dart';
+import 'package:dayforge/features/backup/domain/backup_schema.dart';
+import 'package:dayforge/features/backup/domain/backup_service.dart';
 
 void main() {
   test('transactionally replaces every owned table', () async {
@@ -83,7 +83,7 @@ BackupArtifact _artifact(BackupData data) {
     recordCounts: data.recordCounts,
   );
   return BackupArtifact(
-    fileName: 'restore.habitquest',
+    fileName: 'restore.dayforge',
     bytes: Uint8List.fromList(
       ZipEncoder().encode(
         Archive()

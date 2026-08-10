@@ -2,21 +2,21 @@ import 'package:flutter/material.dart';
 
 import 'design_tokens.dart';
 
-enum HabitQuestAccent {
+enum DayforgeAccent {
   violet(Color(0xFF6C5CE7)),
   teal(Color(0xFF00B894)),
   blue(Color(0xFF0984E3)),
   orange(Color(0xFFF39C12)),
   pink(Color(0xFFFD79A8));
 
-  const HabitQuestAccent(this.seedColor);
+  const DayforgeAccent(this.seedColor);
 
   final Color seedColor;
 }
 
 ThemeData buildAppTheme({
   required Brightness brightness,
-  required HabitQuestAccent accent,
+  required DayforgeAccent accent,
   required bool reducedMotion,
 }) {
   final colorScheme = ColorScheme.fromSeed(
@@ -34,7 +34,7 @@ ThemeData buildAppTheme({
       const AppSpacing(),
       const AppRadii(),
       AppMotion.standard(reducedMotion: reducedMotion),
-      HabitQuestPalette.forBrightness(brightness),
+      DayforgePalette.forBrightness(brightness),
     ],
     scaffoldBackgroundColor: isDark ? const Color(0xFF121318) : null,
     cardTheme: CardThemeData(

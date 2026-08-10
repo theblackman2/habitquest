@@ -1,9 +1,9 @@
 import 'package:drift/native.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart';
-import 'package:habitquest/features/habits/data/drift_timer_session_repository.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
+import 'package:dayforge/core/database/app_database.dart';
+import 'package:dayforge/features/habits/data/drift_timer_session_repository.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
 
 void main() {
   late AppDatabase database;

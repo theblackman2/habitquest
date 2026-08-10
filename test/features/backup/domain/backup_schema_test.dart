@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/backup/domain/backup_schema.dart';
+import 'package:dayforge/features/backup/domain/backup_schema.dart';
 
 void main() {
   test('serializes data canonically and calculates a stable checksum', () {

@@ -15,9 +15,9 @@ import 'router.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_controller.dart';
 
-/// Root widget for the HabitQuest application.
-class HabitQuestApp extends ConsumerWidget {
-  const HabitQuestApp({super.key});
+/// Root widget for the Dayforge application.
+class DayforgeApp extends ConsumerWidget {
+  const DayforgeApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

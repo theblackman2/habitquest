@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/statistics/application/statistics_providers.dart';
-import 'package:habitquest/features/statistics/domain/overview_statistics.dart';
-import 'package:habitquest/features/statistics/presentation/statistics_overview_screen.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/statistics/application/statistics_providers.dart';
+import 'package:dayforge/features/statistics/domain/overview_statistics.dart';
+import 'package:dayforge/features/statistics/presentation/statistics_overview_screen.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('renders localized, accessible overview statistics', (
@@ -48,7 +48,7 @@ void main() {
         child: MaterialApp(
           theme: buildAppTheme(
             brightness: Brightness.dark,
-            accent: HabitQuestAccent.blue,
+            accent: DayforgeAccent.blue,
             reducedMotion: true,
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,

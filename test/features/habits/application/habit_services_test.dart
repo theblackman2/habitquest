@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/ids/id_generator.dart';
-import 'package:habitquest/core/time/app_clock.dart';
-import 'package:habitquest/features/habits/application/habit_services.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
+import 'package:dayforge/core/ids/id_generator.dart';
+import 'package:dayforge/core/time/app_clock.dart';
+import 'package:dayforge/features/habits/application/habit_services.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/settings/application/habit_preferences_controller.dart';
 
 void main() {
   final instant = DateTime.utc(2026, 8, 5, 8);

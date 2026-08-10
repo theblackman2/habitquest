@@ -1,4 +1,4 @@
-package com.habitquest.app
+package com.dayforge.app
 
 import android.app.Activity
 import android.appwidget.AppWidgetManager
@@ -11,7 +11,7 @@ import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
 
-class HabitQuestHabitWidgetConfigureActivity : Activity() {
+class DayforgeHabitWidgetConfigureActivity : Activity() {
     private var widgetId = AppWidgetManager.INVALID_APPWIDGET_ID
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +30,7 @@ class HabitQuestHabitWidgetConfigureActivity : Activity() {
             MainActivity.WIDGET_PREFERENCES,
             MODE_PRIVATE,
         ).getString(MainActivity.WIDGET_SNAPSHOT, null)
-        val habits = HabitQuestHabitWidgetProvider.parseHabits(snapshot)
+        val habits = DayforgeHabitWidgetProvider.parseHabits(snapshot)
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(48, 48, 48, 48)
@@ -75,13 +75,13 @@ class HabitQuestHabitWidgetConfigureActivity : Activity() {
 
     private fun saveAndFinish(habitId: String) {
         getSharedPreferences(
-            HabitQuestHabitWidgetProvider.WIDGET_CONFIGURATION,
+            DayforgeHabitWidgetProvider.WIDGET_CONFIGURATION,
             MODE_PRIVATE,
         ).edit()
-            .putString(HabitQuestHabitWidgetProvider.selectionKey(widgetId), habitId)
+            .putString(DayforgeHabitWidgetProvider.selectionKey(widgetId), habitId)
             .apply()
         val manager = AppWidgetManager.getInstance(this)
-        HabitQuestHabitWidgetProvider.updateAll(this, manager, intArrayOf(widgetId))
+        DayforgeHabitWidgetProvider.updateAll(this, manager, intArrayOf(widgetId))
         setResult(
             RESULT_OK,
             intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId),

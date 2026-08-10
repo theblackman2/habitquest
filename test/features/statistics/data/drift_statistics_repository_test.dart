@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart';
-import 'package:habitquest/features/statistics/data/drift_statistics_repository.dart';
+import 'package:dayforge/core/database/app_database.dart';
+import 'package:dayforge/features/statistics/data/drift_statistics_repository.dart';
 
 void main() {
   late AppDatabase database;

@@ -3,7 +3,7 @@
   <uses-permission android:name="android.permission.VIBRATE" />
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
   <application
-    android:label="Habit Quest"
+    android:label="Dayforge"
     android:name="${applicationName}"
     android:icon="@mipmap/ic_launcher">
     <activity
@@ -34,7 +34,7 @@
         <data
           android:host="app"
           android:pathPrefix="/"
-          android:scheme="habitquest" />
+          android:scheme="dayforge" />
       </intent-filter>
     </activity>
     <receiver
@@ -51,7 +51,7 @@
       </intent-filter>
     </receiver>
     <receiver
-      android:name=".HabitQuestDailyWidgetProvider"
+      android:name=".DayforgeDailyWidgetProvider"
       android:exported="true">
       <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -61,7 +61,7 @@
         android:resource="@xml/daily_progress_widget_info" />
     </receiver>
     <receiver
-      android:name=".HabitQuestHabitWidgetProvider"
+      android:name=".DayforgeHabitWidgetProvider"
       android:exported="true">
       <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -71,7 +71,7 @@
         android:resource="@xml/single_habit_widget_info" />
     </receiver>
     <activity
-      android:name=".HabitQuestHabitWidgetConfigureActivity"
+      android:name=".DayforgeHabitWidgetConfigureActivity"
       android:exported="true"
       android:theme="@style/LaunchTheme">
       <intent-filter>

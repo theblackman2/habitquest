@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="widget_daily_progress">HabitQuest · Aujourd’hui</string>
-  <string name="widget_description">Votre progression HabitQuest du jour</string>
+  <string name="widget_daily_progress">Dayforge · Aujourd’hui</string>
+  <string name="widget_description">Votre progression Dayforge du jour</string>
   <string name="widget_open_to_sync">Ouvrir pour synchroniser</string>
   <string name="widget_percent_complete">%1$d%% terminé</string>
   <string name="widget_no_habit">Choisir une habitude</string>
-  <string name="widget_habit_description">Progression d’une habitude HabitQuest</string>
+  <string name="widget_habit_description">Progression d’une habitude Dayforge</string>
   <string name="widget_choose_habit_title">Choisir une habitude</string>
   <string name="widget_add">Ajouter le widget</string>
   <string name="widget_complete">Terminer</string>

@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart' show AppDatabase;
-import 'package:habitquest/core/ids/id_generator.dart';
-import 'package:habitquest/core/time/app_clock.dart';
-import 'package:habitquest/features/habits/application/habit_services.dart';
-import 'package:habitquest/features/habits/data/drift_habit_repository.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/notifications/application/notification_action_coordinator.dart';
-import 'package:habitquest/features/notifications/domain/notification_scheduler.dart';
+import 'package:dayforge/core/database/app_database.dart' show AppDatabase;
+import 'package:dayforge/core/ids/id_generator.dart';
+import 'package:dayforge/core/time/app_clock.dart';
+import 'package:dayforge/features/habits/application/habit_services.dart';
+import 'package:dayforge/features/habits/data/drift_habit_repository.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/notifications/application/notification_action_coordinator.dart';
+import 'package:dayforge/features/notifications/domain/notification_scheduler.dart';
 import 'package:timezone/data/latest_all.dart' as timezone_data;
 
 void main() {

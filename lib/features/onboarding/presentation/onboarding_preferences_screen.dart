@@ -90,7 +90,7 @@ class OnboardingPreferencesScreen extends ConsumerWidget {
                   Wrap(
                     spacing: context.spacing.md,
                     runSpacing: context.spacing.md,
-                    children: HabitQuestAccent.values.map((accent) {
+                    children: DayforgeAccent.values.map((accent) {
                       final selected = theme.accent == accent;
                       return Semantics(
                         button: true,

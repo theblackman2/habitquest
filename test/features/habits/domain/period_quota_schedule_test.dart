@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
 
 void main() {
   const engine = DefaultScheduleEngine();

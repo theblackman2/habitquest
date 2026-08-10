@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/notifications/data/flutter_notification_permission_service.dart';
-import 'package:habitquest/features/notifications/domain/notification_permission_service.dart';
+import 'package:dayforge/features/notifications/data/flutter_notification_permission_service.dart';
+import 'package:dayforge/features/notifications/domain/notification_permission_service.dart';
 
 void main() {
   test('distinguishes first request from a previous denial', () async {

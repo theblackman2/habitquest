@@ -91,8 +91,8 @@ final class AppMotion extends ThemeExtension<AppMotion> {
 }
 
 @immutable
-final class HabitQuestPalette extends ThemeExtension<HabitQuestPalette> {
-  const HabitQuestPalette({
+final class DayforgePalette extends ThemeExtension<DayforgePalette> {
+  const DayforgePalette({
     required this.questStart,
     required this.questEnd,
     required this.experience,
@@ -100,9 +100,9 @@ final class HabitQuestPalette extends ThemeExtension<HabitQuestPalette> {
     required this.successSurface,
   });
 
-  factory HabitQuestPalette.forBrightness(Brightness brightness) {
+  factory DayforgePalette.forBrightness(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
-    return HabitQuestPalette(
+    return DayforgePalette(
       questStart: isDark ? const Color(0xFF5541D8) : const Color(0xFF6C5CE7),
       questEnd: isDark ? const Color(0xFF007A68) : const Color(0xFF00B894),
       experience: isDark ? const Color(0xFFA29BFE) : const Color(0xFF6C5CE7),
@@ -120,14 +120,14 @@ final class HabitQuestPalette extends ThemeExtension<HabitQuestPalette> {
   final Color successSurface;
 
   @override
-  HabitQuestPalette copyWith({
+  DayforgePalette copyWith({
     Color? questStart,
     Color? questEnd,
     Color? experience,
     Color? streak,
     Color? successSurface,
   }) {
-    return HabitQuestPalette(
+    return DayforgePalette(
       questStart: questStart ?? this.questStart,
       questEnd: questEnd ?? this.questEnd,
       experience: experience ?? this.experience,
@@ -137,9 +137,9 @@ final class HabitQuestPalette extends ThemeExtension<HabitQuestPalette> {
   }
 
   @override
-  HabitQuestPalette lerp(HabitQuestPalette? other, double t) {
+  DayforgePalette lerp(DayforgePalette? other, double t) {
     if (other == null) return this;
-    return HabitQuestPalette(
+    return DayforgePalette(
       questStart: Color.lerp(questStart, other.questStart, t)!,
       questEnd: Color.lerp(questEnd, other.questEnd, t)!,
       experience: Color.lerp(experience, other.experience, t)!,
@@ -153,6 +153,6 @@ extension DesignTokenContext on BuildContext {
   AppSpacing get spacing => Theme.of(this).extension<AppSpacing>()!;
   AppRadii get radii => Theme.of(this).extension<AppRadii>()!;
   AppMotion get motion => Theme.of(this).extension<AppMotion>()!;
-  HabitQuestPalette get habitQuestColors =>
-      Theme.of(this).extension<HabitQuestPalette>()!;
+  DayforgePalette get habitQuestColors =>
+      Theme.of(this).extension<DayforgePalette>()!;
 }

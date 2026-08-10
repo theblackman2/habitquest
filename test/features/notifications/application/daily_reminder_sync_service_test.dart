@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/notifications/application/daily_reminder_sync_service.dart';
-import 'package:habitquest/features/notifications/domain/notification_permission_service.dart';
-import 'package:habitquest/features/notifications/domain/notification_scheduler.dart';
-import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/features/notifications/application/daily_reminder_sync_service.dart';
+import 'package:dayforge/features/notifications/domain/notification_permission_service.dart';
+import 'package:dayforge/features/notifications/domain/notification_scheduler.dart';
+import 'package:dayforge/features/settings/application/habit_preferences_controller.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
   test(

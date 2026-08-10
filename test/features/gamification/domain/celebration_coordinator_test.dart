@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/achievements/domain/achievement.dart';
-import 'package:habitquest/features/gamification/domain/celebration_coordinator.dart';
-import 'package:habitquest/features/gamification/domain/level_progress.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/today/domain/today_dashboard.dart';
+import 'package:dayforge/features/achievements/domain/achievement.dart';
+import 'package:dayforge/features/gamification/domain/celebration_coordinator.dart';
+import 'package:dayforge/features/gamification/domain/level_progress.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/today/domain/today_dashboard.dart';
 
 void main() {
   test('emits level-up only above the observed level', () {

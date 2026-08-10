@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/ids/id_generator.dart';
-import 'package:habitquest/core/time/app_clock.dart';
-import 'package:habitquest/features/habits/application/timer_service.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
+import 'package:dayforge/core/ids/id_generator.dart';
+import 'package:dayforge/core/time/app_clock.dart';
+import 'package:dayforge/features/habits/application/timer_service.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
 
 void main() {
   test('pause, resume, and recovery preserve elapsed duration', () async {

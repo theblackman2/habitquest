@@ -97,7 +97,7 @@ class SettingsScreen extends ConsumerWidget {
                   Wrap(
                     spacing: context.spacing.md,
                     runSpacing: context.spacing.md,
-                    children: HabitQuestAccent.values.map((accent) {
+                    children: DayforgeAccent.values.map((accent) {
                       final selected = accent == theme.accent;
                       return Semantics(
                         button: true,

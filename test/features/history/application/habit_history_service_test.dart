@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/history/application/habit_history_service.dart';
-import 'package:habitquest/features/history/domain/habit_history.dart';
-import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/history/application/habit_history_service.dart';
+import 'package:dayforge/features/history/domain/habit_history.dart';
+import 'package:dayforge/features/settings/application/habit_preferences_controller.dart';
 
 void main() {
   test('builds a week-aligned heatmap with distinct history states', () {

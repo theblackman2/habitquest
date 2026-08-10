@@ -1,11 +1,11 @@
-"widget_daily_progress" = "HabitQuest · Today";
+"widget_daily_progress" = "Dayforge · Today";
 "widget_open_to_sync" = "Open to sync";
 "widget_percent_complete" = "%d%% complete";
 "widget_habits_completed" = "%d of %d habits completed";
 "widget_display_name" = "Daily progress";
-"widget_description" = "See today’s HabitQuest progress at a glance.";
+"widget_description" = "See today’s Dayforge progress at a glance.";
 "habit_widget_no_habit" = "Choose a habit";
 "habit_widget_streak" = "%d day streak";
 "habit_widget_display_name" = "Single habit";
-"habit_widget_description" = "Keep one HabitQuest habit in view.";
+"habit_widget_description" = "Keep one Dayforge habit in view.";
 "widget_complete" = "Complete";

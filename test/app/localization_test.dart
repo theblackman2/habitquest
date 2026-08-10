@@ -4,12 +4,12 @@ import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/app.dart';
-import 'package:habitquest/app/application.dart';
-import 'package:habitquest/app/localization/locale_controller.dart';
-import 'package:habitquest/app/router.dart';
-import 'package:habitquest/core/database/reference_data_seeder.dart';
-import 'package:habitquest/features/widgets/application/widget_sync_providers.dart';
+import 'package:dayforge/app/app.dart';
+import 'package:dayforge/app/application.dart';
+import 'package:dayforge/app/localization/locale_controller.dart';
+import 'package:dayforge/app/router.dart';
+import 'package:dayforge/core/database/reference_data_seeder.dart';
+import 'package:dayforge/features/widgets/application/widget_sync_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -35,7 +35,7 @@ void main() {
             _MemoryLocaleRepository(const Locale('fr')),
           ),
         ],
-        child: const HabitQuestApp(),
+        child: const DayforgeApp(),
       ),
     );
     await tester.pump();

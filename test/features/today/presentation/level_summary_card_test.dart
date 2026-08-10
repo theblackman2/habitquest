@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/gamification/domain/level_progress.dart';
-import 'package:habitquest/features/today/presentation/widgets/level_summary_card.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/gamification/domain/level_progress.dart';
+import 'package:dayforge/features/today/presentation/widgets/level_summary_card.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('shows level XP and animates with shared motion', (tester) async {
@@ -11,7 +11,7 @@ void main() {
       MaterialApp(
         theme: buildAppTheme(
           brightness: Brightness.light,
-          accent: HabitQuestAccent.violet,
+          accent: DayforgeAccent.violet,
           reducedMotion: false,
         ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -44,7 +44,7 @@ void main() {
       MaterialApp(
         theme: buildAppTheme(
           brightness: Brightness.dark,
-          accent: HabitQuestAccent.teal,
+          accent: DayforgeAccent.teal,
           reducedMotion: true,
         ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,

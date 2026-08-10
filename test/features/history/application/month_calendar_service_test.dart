@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/history/application/month_calendar_service.dart';
-import 'package:habitquest/features/history/domain/month_calendar.dart';
-import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/history/application/month_calendar_service.dart';
+import 'package:dayforge/features/history/domain/month_calendar.dart';
+import 'package:dayforge/features/settings/application/habit_preferences_controller.dart';
 
 void main() {
   final now = DateTime.utc(2026, 8, 1, 8);

@@ -1,4 +1,4 @@
-package com.habitquest.app
+package com.dayforge.app
 
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -12,7 +12,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
-            "com.habitquest.app/widgets",
+            "com.dayforge.app/widgets",
         ).setMethodCallHandler { call, result ->
             if (call.method != "writeSnapshot") {
                 result.notImplemented()
@@ -29,18 +29,18 @@ class MainActivity : FlutterActivity() {
                 .putString(WIDGET_SNAPSHOT, snapshot)
                 .apply()
             val manager = AppWidgetManager.getInstance(this)
-            val component = ComponentName(this, HabitQuestDailyWidgetProvider::class.java)
+            val component = ComponentName(this, DayforgeDailyWidgetProvider::class.java)
             val widgetIds = manager.getAppWidgetIds(component)
-            HabitQuestDailyWidgetProvider.updateAll(this, manager, widgetIds)
-            val habitComponent = ComponentName(this, HabitQuestHabitWidgetProvider::class.java)
+            DayforgeDailyWidgetProvider.updateAll(this, manager, widgetIds)
+            val habitComponent = ComponentName(this, DayforgeHabitWidgetProvider::class.java)
             val habitWidgetIds = manager.getAppWidgetIds(habitComponent)
-            HabitQuestHabitWidgetProvider.updateAll(this, manager, habitWidgetIds)
+            DayforgeHabitWidgetProvider.updateAll(this, manager, habitWidgetIds)
             result.success(null)
         }
     }
 
     companion object {
-        const val WIDGET_PREFERENCES = "habitquest_widgets"
+        const val WIDGET_PREFERENCES = "dayforge_widgets"
         const val WIDGET_SNAPSHOT = "snapshot_v1"
     }
 }

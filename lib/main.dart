@@ -4,5 +4,5 @@ import 'app/app.dart';
 import 'bootstrap.dart';
 
 Future<void> main() async {
-  await bootstrap(const ProviderScope(child: HabitQuestApp()));
+  await bootstrap(const ProviderScope(child: DayforgeApp()));
 }

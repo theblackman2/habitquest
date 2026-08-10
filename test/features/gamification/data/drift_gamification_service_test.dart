@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart';
-import 'package:habitquest/features/gamification/data/drift_gamification_service.dart';
-import 'package:habitquest/features/gamification/domain/level_progress.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
+import 'package:dayforge/core/database/app_database.dart';
+import 'package:dayforge/features/gamification/data/drift_gamification_service.dart';
+import 'package:dayforge/features/gamification/domain/level_progress.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
 
 void main() {
   late AppDatabase database;

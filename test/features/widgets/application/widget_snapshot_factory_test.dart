@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/time/app_clock.dart';
-import 'package:habitquest/features/gamification/domain/streak_service.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/today/domain/today_dashboard.dart';
-import 'package:habitquest/features/widgets/application/widget_snapshot_factory.dart';
-import 'package:habitquest/features/widgets/domain/widget_snapshot.dart';
+import 'package:dayforge/core/time/app_clock.dart';
+import 'package:dayforge/features/gamification/domain/streak_service.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/today/domain/today_dashboard.dart';
+import 'package:dayforge/features/widgets/application/widget_snapshot_factory.dart';
+import 'package:dayforge/features/widgets/domain/widget_snapshot.dart';
 
 void main() {
   test('builds a versioned daily and single-habit snapshot bundle', () {

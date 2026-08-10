@@ -3,21 +3,21 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/achievements/application/achievement_providers.dart';
-import 'package:habitquest/features/achievements/domain/achievement.dart';
-import 'package:habitquest/features/habits/application/habit_services.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/gamification/application/gamification_providers.dart';
-import 'package:habitquest/features/gamification/domain/level_progress.dart';
-import 'package:habitquest/features/gamification/domain/streak_service.dart';
-import 'package:habitquest/features/quests/application/quest_providers.dart';
-import 'package:habitquest/features/quests/domain/daily_quest.dart';
-import 'package:habitquest/features/today/application/today_dashboard_service.dart';
-import 'package:habitquest/features/today/application/completion_feedback_service.dart';
-import 'package:habitquest/features/today/domain/today_dashboard.dart';
-import 'package:habitquest/features/today/presentation/today_dashboard_screen.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/achievements/application/achievement_providers.dart';
+import 'package:dayforge/features/achievements/domain/achievement.dart';
+import 'package:dayforge/features/habits/application/habit_services.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/gamification/application/gamification_providers.dart';
+import 'package:dayforge/features/gamification/domain/level_progress.dart';
+import 'package:dayforge/features/gamification/domain/streak_service.dart';
+import 'package:dayforge/features/quests/application/quest_providers.dart';
+import 'package:dayforge/features/quests/domain/daily_quest.dart';
+import 'package:dayforge/features/today/application/today_dashboard_service.dart';
+import 'package:dayforge/features/today/application/completion_feedback_service.dart';
+import 'package:dayforge/features/today/domain/today_dashboard.dart';
+import 'package:dayforge/features/today/presentation/today_dashboard_screen.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('shows the localized greeting, date, and empty action', (
@@ -356,7 +356,7 @@ Future<void> _pumpDashboard(
         locale: locale,
         theme: buildAppTheme(
           brightness: Brightness.light,
-          accent: HabitQuestAccent.violet,
+          accent: DayforgeAccent.violet,
           reducedMotion: true,
         ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,

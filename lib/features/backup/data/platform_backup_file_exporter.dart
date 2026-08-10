@@ -25,9 +25,9 @@ final class PlatformBackupFileExporter implements BackupFileExporter {
 
   XTypeGroup _typeGroup(String label) => XTypeGroup(
     label: label,
-    extensions: const ['habitquest'],
+    extensions: const ['dayforge'],
     mimeTypes: const ['application/zip'],
-    uniformTypeIdentifiers: const ['com.habitquest.backup'],
+    uniformTypeIdentifiers: const ['com.dayforge.backup'],
   );
 }
 
@@ -43,8 +43,8 @@ final class PlatformBackupFilePicker implements BackupFilePicker {
 
   XTypeGroup _typeGroup(String label) => XTypeGroup(
     label: label,
-    extensions: const ['habitquest'],
+    extensions: const ['dayforge'],
     mimeTypes: const ['application/zip'],
-    uniformTypeIdentifiers: const ['com.habitquest.backup'],
+    uniformTypeIdentifiers: const ['com.dayforge.backup'],
   );
 }

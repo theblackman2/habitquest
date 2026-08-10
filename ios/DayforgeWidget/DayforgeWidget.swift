@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-private let appGroup = "group.com.habitquest.app"
+private let appGroup = "group.com.dayforge.app"
 private let snapshotKey = "snapshot_v1"
 
 private struct SnapshotBundle: Decodable {
@@ -100,7 +100,7 @@ private struct DailyWidgetView: View {
     }
     .padding()
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-    .widgetURL(URL(string: "habitquest://app/today"))
+    .widgetURL(URL(string: "dayforge://app/today"))
   }
 
   private var background: some View {
@@ -108,8 +108,8 @@ private struct DailyWidgetView: View {
   }
 }
 
-struct HabitQuestDailyWidget: Widget {
-  let kind = "HabitQuestDailyWidget"
+struct DayforgeDailyWidget: Widget {
+  let kind = "DayforgeDailyWidget"
 
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: DailyProvider()) { entry in

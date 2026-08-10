@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'HabitQuest'**
+  /// **'Dayforge'**
   String get appName;
 
   /// No description provided for @today.
@@ -215,7 +215,7 @@ abstract class AppLocalizations {
   /// No description provided for @appStartupError.
   ///
   /// In en, this message translates to:
-  /// **'HabitQuest could not start.'**
+  /// **'Dayforge could not start.'**
   String get appStartupError;
 
   /// No description provided for @tryAgain.
@@ -779,7 +779,7 @@ abstract class AppLocalizations {
   /// No description provided for @personalizeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Make HabitQuest yours'**
+  /// **'Make Dayforge yours'**
   String get personalizeTitle;
 
   /// No description provided for @personalizeDescription.
@@ -881,7 +881,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderSetupDescription.
   ///
   /// In en, this message translates to:
-  /// **'HabitQuest works fully without notifications. Enable a daily reminder only if it helps your routine.'**
+  /// **'Dayforge works fully without notifications. Enable a daily reminder only if it helps your routine.'**
   String get reminderSetupDescription;
 
   /// No description provided for @dailyReminder.
@@ -947,7 +947,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationPermissionGrantedDescription.
   ///
   /// In en, this message translates to:
-  /// **'HabitQuest can deliver the reminders you choose.'**
+  /// **'Dayforge can deliver the reminders you choose.'**
   String get notificationPermissionGrantedDescription;
 
   /// No description provided for @notificationPermissionDeniedTitle.
@@ -983,7 +983,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailyReminderNotificationTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your HabitQuest awaits'**
+  /// **'Your Dayforge awaits'**
   String get dailyReminderNotificationTitle;
 
   /// No description provided for @dailyReminderNotificationBody.
@@ -1001,7 +1001,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderChannelDescription.
   ///
   /// In en, this message translates to:
-  /// **'Reminders scheduled by you in HabitQuest'**
+  /// **'Reminders scheduled by you in Dayforge'**
   String get reminderChannelDescription;
 
   /// No description provided for @notNow.
@@ -1019,7 +1019,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstHabitDescription.
   ///
   /// In en, this message translates to:
-  /// **'Create one small habit now, or explore HabitQuest and add it when you are ready.'**
+  /// **'Create one small habit now, or explore Dayforge and add it when you are ready.'**
   String get firstHabitDescription;
 
   /// No description provided for @firstHabitTip.
@@ -1109,7 +1109,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupFileTypeLabel.
   ///
   /// In en, this message translates to:
-  /// **'HabitQuest backup'**
+  /// **'Dayforge backup'**
   String get backupFileTypeLabel;
 
   /// No description provided for @backupDescription.
@@ -1145,7 +1145,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupUnsupportedVersion.
   ///
   /// In en, this message translates to:
-  /// **'This backup was created by a newer HabitQuest version.'**
+  /// **'This backup was created by a newer Dayforge version.'**
   String get backupUnsupportedVersion;
 
   /// No description provided for @backupPreview.
@@ -1181,7 +1181,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreBackupWarning.
   ///
   /// In en, this message translates to:
-  /// **'This replaces all current HabitQuest data. If any row fails, nothing will be changed.'**
+  /// **'This replaces all current Dayforge data. If any row fails, nothing will be changed.'**
   String get restoreBackupWarning;
 
   /// No description provided for @backupRestored.

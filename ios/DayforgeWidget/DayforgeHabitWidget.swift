@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-private let habitAppGroup = "group.com.habitquest.app"
+private let habitAppGroup = "group.com.dayforge.app"
 private let habitSnapshotKey = "snapshot_v1"
 
 private struct HabitSnapshotBundle: Decodable {
@@ -92,7 +92,7 @@ private struct HabitWidgetView: View {
         .foregroundColor(.secondary)
         if #available(iOSApplicationExtension 17.0, *),
           let route = habit.completeRoute,
-          let url = URL(string: "habitquest://app\(route)")
+          let url = URL(string: "dayforge://app\(route)")
         {
           Link("widget_complete", destination: url)
             .font(.caption.bold())
@@ -121,9 +121,9 @@ private struct HabitWidgetView: View {
 
   private var widgetURL: URL? {
     guard let route = entry.habit?.openRoute else {
-      return URL(string: "habitquest://app/today")
+      return URL(string: "dayforge://app/today")
     }
-    return URL(string: "habitquest://app\(route)")
+    return URL(string: "dayforge://app\(route)")
   }
 
   private func percentText(for habit: HabitSnapshot) -> String {
@@ -141,8 +141,8 @@ private extension Comparable {
   }
 }
 
-struct HabitQuestHabitWidget: Widget {
-  let kind = "HabitQuestHabitWidget"
+struct DayforgeHabitWidget: Widget {
+  let kind = "DayforgeHabitWidget"
 
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: HabitProvider()) { entry in

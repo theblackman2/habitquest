@@ -3,7 +3,7 @@
 This audit covers the automated, host-verifiable portion of Stage 7.10. Device
 profiling and store-release checks remain intentionally outside this stage.
 On 2026-08-10, `flutter analyze` completed without findings and the serial full
-suite completed with 183 passing tests.
+suite completed with 186 passing tests.
 
 ## Performance gates
 

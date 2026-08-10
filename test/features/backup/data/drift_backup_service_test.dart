@@ -4,13 +4,13 @@ import 'package:archive/archive.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart';
-import 'package:habitquest/core/time/app_clock.dart';
-import 'package:habitquest/features/backup/data/drift_backup_service.dart';
-import 'package:habitquest/features/backup/domain/backup_schema.dart';
+import 'package:dayforge/core/database/app_database.dart';
+import 'package:dayforge/core/time/app_clock.dart';
+import 'package:dayforge/features/backup/data/drift_backup_service.dart';
+import 'package:dayforge/features/backup/domain/backup_schema.dart';
 
 void main() {
-  test('exports a complete checksummed habitquest ZIP', () async {
+  test('exports a complete checksummed dayforge ZIP', () async {
     final database = AppDatabase(NativeDatabase.memory());
     addTearDown(database.close);
     await database
@@ -43,7 +43,7 @@ void main() {
           as Map<String, Object?>,
     );
 
-    expect(artifact.fileName, 'habitquest-2026-08-10.habitquest');
+    expect(artifact.fileName, 'dayforge-2026-08-10.dayforge');
     expect(files, contains('attachments/'));
     expect(data.tables['categories'], hasLength(1));
     expect(manifest.dataSha256, data.sha256Hex);

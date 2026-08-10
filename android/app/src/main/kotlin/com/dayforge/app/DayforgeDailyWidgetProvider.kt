@@ -1,4 +1,4 @@
-package com.habitquest.app
+package com.dayforge.app
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -10,7 +10,7 @@ import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONObject
 
-class HabitQuestDailyWidgetProvider : AppWidgetProvider() {
+class DayforgeDailyWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
@@ -71,7 +71,7 @@ class HabitQuestDailyWidgetProvider : AppWidgetProvider() {
             }
             val openIntent = Intent(context, MainActivity::class.java).apply {
                 action = Intent.ACTION_VIEW
-                data = Uri.parse("habitquest://app/today")
+                data = Uri.parse("dayforge://app/today")
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             }
             val pendingIntent = PendingIntent.getActivity(

@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/time/app_clock.dart';
-import 'package:habitquest/features/notifications/data/timezone_notification_scheduler.dart';
-import 'package:habitquest/features/notifications/domain/notification_scheduler.dart';
+import 'package:dayforge/core/time/app_clock.dart';
+import 'package:dayforge/features/notifications/data/timezone_notification_scheduler.dart';
+import 'package:dayforge/features/notifications/domain/notification_scheduler.dart';
 import 'package:timezone/data/latest_all.dart' as timezone_data;
 import 'package:timezone/timezone.dart' as timezone;
 

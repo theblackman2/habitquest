@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/onboarding/presentation/onboarding_reminder_screen.dart';
-import 'package:habitquest/features/notifications/application/notification_permission_controller.dart';
-import 'package:habitquest/features/notifications/domain/notification_permission_service.dart';
-import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/onboarding/presentation/onboarding_reminder_screen.dart';
+import 'package:dayforge/features/notifications/application/notification_permission_controller.dart';
+import 'package:dayforge/features/notifications/domain/notification_permission_service.dart';
+import 'package:dayforge/features/settings/application/habit_preferences_controller.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
   testWidgets(
@@ -88,7 +88,7 @@ Widget _testApp(Widget child) {
   return MaterialApp(
     theme: buildAppTheme(
       brightness: Brightness.light,
-      accent: HabitQuestAccent.violet,
+      accent: DayforgeAccent.violet,
       reducedMotion: false,
     ),
     localizationsDelegates: AppLocalizations.localizationsDelegates,

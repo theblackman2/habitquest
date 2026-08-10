@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/time/app_clock.dart';
-import 'package:habitquest/features/widgets/application/default_widget_sync_service.dart';
-import 'package:habitquest/features/widgets/domain/widget_snapshot.dart';
-import 'package:habitquest/features/widgets/domain/widget_sync_service.dart';
+import 'package:dayforge/core/time/app_clock.dart';
+import 'package:dayforge/features/widgets/application/default_widget_sync_service.dart';
+import 'package:dayforge/features/widgets/domain/widget_snapshot.dart';
+import 'package:dayforge/features/widgets/domain/widget_sync_service.dart';
 
 void main() {
   test('coalesces pending jobs into one snapshot write', () async {

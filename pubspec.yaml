@@ -1,5 +1,5 @@
-name: habitquest
-description: "A new Flutter project."
+name: dayforge
+description: "Dayforge, a private offline-first gamified habit tracker."
 
 publish_to: 'none'
 

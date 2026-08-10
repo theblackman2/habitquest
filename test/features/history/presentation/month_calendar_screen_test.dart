@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/history/domain/month_calendar.dart';
-import 'package:habitquest/features/history/presentation/month_calendar_screen.dart';
-import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/history/domain/month_calendar.dart';
+import 'package:dayforge/features/history/presentation/month_calendar_screen.dart';
+import 'package:dayforge/features/settings/application/habit_preferences_controller.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('renders localized completion indicators and semantic labels', (
@@ -62,7 +62,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         theme: buildAppTheme(
           brightness: Brightness.dark,
-          accent: HabitQuestAccent.teal,
+          accent: DayforgeAccent.teal,
           reducedMotion: true,
         ),
         home: Scaffold(
@@ -118,7 +118,7 @@ Future<void> _pumpGrid(
       supportedLocales: AppLocalizations.supportedLocales,
       theme: buildAppTheme(
         brightness: Brightness.light,
-        accent: HabitQuestAccent.violet,
+        accent: DayforgeAccent.violet,
         reducedMotion: true,
       ),
       home: Scaffold(

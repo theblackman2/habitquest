@@ -37,7 +37,7 @@ abstract interface class LocalDatabase {
 final class AppDatabase extends _$AppDatabase implements LocalDatabase {
   AppDatabase(super.executor);
 
-  AppDatabase.defaults() : super(driftDatabase(name: 'habitquest'));
+  AppDatabase.defaults() : super(driftDatabase(name: 'dayforge'));
 
   @override
   int get schemaVersion => 1;

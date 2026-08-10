@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:archive/archive.dart';
-import 'package:habitquest/features/backup/domain/backup_schema.dart';
+import 'package:dayforge/features/backup/domain/backup_schema.dart';
 
 const _tableNames = <String>[
   'categories',
@@ -41,21 +41,21 @@ void main() {
   final data = BackupData(tables: tables);
   _write(
     directory,
-    'valid-v1.habitquest',
+    'valid-v1.dayforge',
     data,
     version: 1,
     checksum: data.sha256Hex,
   );
   _write(
     directory,
-    'corrupt-checksum-v1.habitquest',
+    'corrupt-checksum-v1.dayforge',
     data,
     version: 1,
     checksum: '0' * 64,
   );
   _write(
     directory,
-    'future-v2.habitquest',
+    'future-v2.dayforge',
     data,
     version: 2,
     checksum: data.sha256Hex,

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/history/domain/habit_history.dart';
-import 'package:habitquest/features/history/application/habit_history_service.dart';
-import 'package:habitquest/features/history/presentation/habit_history_section.dart';
-import 'package:habitquest/features/gamification/domain/streak_service.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/history/domain/habit_history.dart';
+import 'package:dayforge/features/history/application/habit_history_service.dart';
+import 'package:dayforge/features/history/presentation/habit_history_section.dart';
+import 'package:dayforge/features/gamification/domain/streak_service.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('renders accessible heatmap states and recent entries', (
@@ -24,7 +24,7 @@ void main() {
         child: MaterialApp(
           theme: buildAppTheme(
             brightness: Brightness.dark,
-            accent: HabitQuestAccent.violet,
+            accent: DayforgeAccent.violet,
             reducedMotion: true,
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -67,7 +67,7 @@ void main() {
         child: MaterialApp(
           theme: buildAppTheme(
             brightness: Brightness.light,
-            accent: HabitQuestAccent.teal,
+            accent: DayforgeAccent.teal,
             reducedMotion: true,
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,

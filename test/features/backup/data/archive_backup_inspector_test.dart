@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/backup/data/archive_backup_inspector.dart';
-import 'package:habitquest/features/backup/domain/backup_schema.dart';
-import 'package:habitquest/features/backup/domain/backup_service.dart';
+import 'package:dayforge/features/backup/data/archive_backup_inspector.dart';
+import 'package:dayforge/features/backup/domain/backup_schema.dart';
+import 'package:dayforge/features/backup/domain/backup_service.dart';
 
 void main() {
   test('previews counts and checksum without extracting', () {
@@ -23,7 +23,7 @@ void main() {
     );
 
     final preview = const ArchiveBackupInspector().inspect(
-      fileName: 'safe.habitquest',
+      fileName: 'safe.dayforge',
       bytes: Uint8List.fromList(bytes),
     );
 
@@ -32,7 +32,7 @@ void main() {
     expect(preview.appVersion, '1.0.0+1');
   });
 
-  test('rejects traversal, duplicates, and non-habitquest files', () {
+  test('rejects traversal, duplicates, and non-dayforge files', () {
     Uint8List zipWith(String name) => Uint8List.fromList(
       ZipEncoder().encode(Archive()..addFile(ArchiveFile.string(name, '{}'))),
     );
@@ -44,7 +44,7 @@ void main() {
     );
     expect(
       () => inspector.inspect(
-        fileName: 'bad.habitquest',
+        fileName: 'bad.dayforge',
         bytes: zipWith('../manifest.json'),
       ),
       throwsFormatException,
@@ -73,7 +73,7 @@ void main() {
     const inspector = ArchiveBackupInspector();
     expect(
       () => inspector.inspect(
-        fileName: 'future.habitquest',
+        fileName: 'future.dayforge',
         bytes: backup(version: 2, count: 0),
       ),
       throwsA(
@@ -86,7 +86,7 @@ void main() {
     );
     expect(
       () => inspector.inspect(
-        fileName: 'counts.habitquest',
+        fileName: 'counts.dayforge',
         bytes: backup(version: 1, count: 1),
       ),
       throwsA(isA<BackupInspectionException>()),

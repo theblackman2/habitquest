@@ -43,7 +43,7 @@ class BadgeShareCard extends StatelessWidget {
                         color: Colors.white,
                       ),
                       SizedBox(width: context.spacing.sm),
-                      const Text('HABITQUEST'),
+                      const Text('DAYFORGE'),
                     ],
                   ),
                   const Spacer(),

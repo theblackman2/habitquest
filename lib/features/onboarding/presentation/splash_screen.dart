@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../app/theme/design_tokens.dart';
-import '../../../core/presentation/components/habitquest_mark.dart';
+import '../../../core/presentation/components/dayforge_mark.dart';
 import '../../../l10n/app_localizations.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -59,7 +59,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const HabitQuestMark(size: 112),
+                    const DayforgeMark(size: 112),
                     SizedBox(height: context.spacing.xl),
                     Text(
                       strings.appName,

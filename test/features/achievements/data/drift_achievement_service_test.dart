@@ -1,11 +1,11 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart';
-import 'package:habitquest/core/database/reference_data_seeder.dart';
-import 'package:habitquest/core/logging/app_logger.dart';
-import 'package:habitquest/core/time/app_clock.dart';
-import 'package:habitquest/features/achievements/data/drift_achievement_service.dart';
-import 'package:habitquest/features/achievements/domain/achievement.dart';
+import 'package:dayforge/core/database/app_database.dart';
+import 'package:dayforge/core/database/reference_data_seeder.dart';
+import 'package:dayforge/core/logging/app_logger.dart';
+import 'package:dayforge/core/time/app_clock.dart';
+import 'package:dayforge/features/achievements/data/drift_achievement_service.dart';
+import 'package:dayforge/features/achievements/domain/achievement.dart';
 
 void main() {
   late AppDatabase database;

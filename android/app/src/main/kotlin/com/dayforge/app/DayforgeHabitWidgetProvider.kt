@@ -1,4 +1,4 @@
-package com.habitquest.app
+package com.dayforge.app
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -10,7 +10,7 @@ import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONObject
 
-class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
+class DayforgeHabitWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
@@ -92,7 +92,7 @@ class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
                 } else {
                     val completeIntent = Intent(context, MainActivity::class.java).apply {
                         action = Intent.ACTION_VIEW
-                        data = Uri.parse("habitquest://app$completeRoute")
+                        data = Uri.parse("dayforge://app$completeRoute")
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                     }
                     val completePendingIntent = PendingIntent.getActivity(
@@ -110,7 +110,7 @@ class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
             }
             val openIntent = Intent(context, MainActivity::class.java).apply {
                 action = Intent.ACTION_VIEW
-                data = Uri.parse("habitquest://app${habit?.openRoute ?: "/today"}")
+                data = Uri.parse("dayforge://app${habit?.openRoute ?: "/today"}")
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             }
             val pendingIntent = PendingIntent.getActivity(
@@ -150,7 +150,7 @@ class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
 
         internal fun selectionKey(widgetId: Int) = "habit_$widgetId"
 
-        internal const val WIDGET_CONFIGURATION = "habitquest_widget_configuration"
+        internal const val WIDGET_CONFIGURATION = "dayforge_widget_configuration"
     }
 }
 

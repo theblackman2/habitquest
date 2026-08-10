@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/app/theme/design_tokens.dart';
-import 'package:habitquest/core/presentation/components/hq_button.dart';
-import 'package:habitquest/core/presentation/components/hq_progress.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/app/theme/design_tokens.dart';
+import 'package:dayforge/core/presentation/components/hq_button.dart';
+import 'package:dayforge/core/presentation/components/hq_progress.dart';
 
 void main() {
   testWidgets('exposes design tokens and accessible component states', (
@@ -13,7 +13,7 @@ void main() {
       MaterialApp(
         theme: buildAppTheme(
           brightness: Brightness.light,
-          accent: HabitQuestAccent.violet,
+          accent: DayforgeAccent.violet,
           reducedMotion: false,
         ),
         home: Scaffold(

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/app.dart';
-import 'package:habitquest/app/application.dart';
-import 'package:habitquest/app/localization/locale_controller.dart';
-import 'package:habitquest/app/router.dart';
-import 'package:habitquest/app/theme/theme_controller.dart';
-import 'package:habitquest/core/database/reference_data_seeder.dart';
-import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
-import 'package:habitquest/features/widgets/application/widget_sync_providers.dart';
+import 'package:dayforge/app/app.dart';
+import 'package:dayforge/app/application.dart';
+import 'package:dayforge/app/localization/locale_controller.dart';
+import 'package:dayforge/app/router.dart';
+import 'package:dayforge/app/theme/theme_controller.dart';
+import 'package:dayforge/core/database/reference_data_seeder.dart';
+import 'package:dayforge/features/settings/application/habit_preferences_controller.dart';
+import 'package:dayforge/features/widgets/application/widget_sync_providers.dart';
 
 void main() {
   testWidgets('applies and persists onboarding personalization choices', (
@@ -35,23 +35,23 @@ void main() {
           themeSettingsRepositoryProvider.overrideWithValue(themeRepository),
           habitPreferencesRepositoryProvider.overrideWithValue(habitRepository),
         ],
-        child: const HabitQuestApp(),
+        child: const DayforgeApp(),
       ),
     );
     await _pumpAsyncState(tester);
 
-    expect(find.text('Make HabitQuest yours'), findsOneWidget);
+    expect(find.text('Make Dayforge yours'), findsOneWidget);
 
     await tester.tap(find.text('French'));
     await _pumpAsyncState(tester);
     expect(localeRepository.saved, const Locale('fr'));
-    expect(find.text('Personnalisez HabitQuest'), findsOneWidget);
+    expect(find.text('Personnalisez Dayforge'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Sombre'));
     await tester.tap(find.text('Sombre'));
     await _pumpAsyncState(tester);
     expect(themeRepository.saved?.mode, ThemeMode.dark);
-    final darkContext = tester.element(find.text('Personnalisez HabitQuest'));
+    final darkContext = tester.element(find.text('Personnalisez Dayforge'));
     expect(Theme.of(darkContext).brightness, Brightness.dark);
 
     await tester.drag(find.byType(ListView), const Offset(0, -200));

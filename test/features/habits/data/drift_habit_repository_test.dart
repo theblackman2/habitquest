@@ -1,13 +1,13 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart';
-import 'package:habitquest/features/achievements/domain/achievement.dart';
-import 'package:habitquest/features/habits/data/drift_habit_repository.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart' as domain;
-import 'package:habitquest/features/quests/domain/daily_quest.dart';
-import 'package:habitquest/features/gamification/domain/gamification_service.dart';
-import 'package:habitquest/features/gamification/domain/level_progress.dart';
+import 'package:dayforge/core/database/app_database.dart';
+import 'package:dayforge/features/achievements/domain/achievement.dart';
+import 'package:dayforge/features/habits/data/drift_habit_repository.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart' as domain;
+import 'package:dayforge/features/quests/domain/daily_quest.dart';
+import 'package:dayforge/features/gamification/domain/gamification_service.dart';
+import 'package:dayforge/features/gamification/domain/level_progress.dart';
 
 void main() {
   late AppDatabase database;

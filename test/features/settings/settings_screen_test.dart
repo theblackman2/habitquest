@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/localization/locale_controller.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/app/theme/theme_controller.dart';
-import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
-import 'package:habitquest/features/settings/presentation/settings_screen.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/localization/locale_controller.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/app/theme/theme_controller.dart';
+import 'package:dayforge/features/settings/application/habit_preferences_controller.dart';
+import 'package:dayforge/features/settings/presentation/settings_screen.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -60,7 +60,7 @@ void main() {
         child: MaterialApp(
           theme: buildAppTheme(
             brightness: Brightness.light,
-            accent: HabitQuestAccent.violet,
+            accent: DayforgeAccent.violet,
             reducedMotion: false,
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,

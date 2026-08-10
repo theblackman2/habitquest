@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/onboarding/presentation/onboarding_first_habit_screen.dart';
-import 'package:habitquest/features/onboarding/presentation/onboarding_intro_flow.dart';
-import 'package:habitquest/features/settings/presentation/settings_screen.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/onboarding/presentation/onboarding_first_habit_screen.dart';
+import 'package:dayforge/features/onboarding/presentation/onboarding_intro_flow.dart';
+import 'package:dayforge/features/settings/presentation/settings_screen.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -116,7 +116,7 @@ Widget _testApp(
     locale: locale,
     theme: buildAppTheme(
       brightness: brightness,
-      accent: HabitQuestAccent.violet,
+      accent: DayforgeAccent.violet,
       reducedMotion: false,
     ),
     localizationsDelegates: AppLocalizations.localizationsDelegates,

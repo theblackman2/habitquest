@@ -1,6 +1,6 @@
-# HabitQuest
+# Dayforge
 
-HabitQuest is a private, playful, offline-first habit tracker for Android and
+Dayforge is a private, playful, offline-first habit tracker for Android and
 iOS. The application is being implemented incrementally from the product and
 UI/UX specifications, with every completed feature validated and committed as
 an atomic change.

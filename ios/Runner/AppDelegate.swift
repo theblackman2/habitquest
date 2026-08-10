@@ -16,7 +16,7 @@ import WidgetKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     let channel = FlutterMethodChannel(
-      name: "com.habitquest.app/widgets",
+      name: "com.dayforge.app/widgets",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
     )
     widgetChannel = channel
@@ -30,7 +30,7 @@ import WidgetKit
         let schemaVersion = arguments["schemaVersion"] as? Int,
         schemaVersion == 1,
         let snapshot = arguments["snapshot"] as? String,
-        let defaults = UserDefaults(suiteName: "group.com.habitquest.app")
+        let defaults = UserDefaults(suiteName: "group.com.dayforge.app")
       else {
         result(
           FlutterError(

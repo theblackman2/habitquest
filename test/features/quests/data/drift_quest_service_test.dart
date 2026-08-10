@@ -1,10 +1,10 @@
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/quests/data/drift_quest_service.dart';
-import 'package:habitquest/features/quests/domain/daily_quest.dart';
+import 'package:dayforge/core/database/app_database.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/quests/data/drift_quest_service.dart';
+import 'package:dayforge/features/quests/domain/daily_quest.dart';
 
 void main() {
   late AppDatabase database;

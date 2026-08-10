@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:habitquest/app/router.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/habits/application/habit_services.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/gamification/application/gamification_providers.dart';
-import 'package:habitquest/features/gamification/domain/level_progress.dart';
-import 'package:habitquest/features/today/application/today_dashboard_service.dart';
-import 'package:habitquest/features/today/domain/today_dashboard.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/router.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/habits/application/habit_services.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/gamification/application/gamification_providers.dart';
+import 'package:dayforge/features/gamification/domain/level_progress.dart';
+import 'package:dayforge/features/today/application/today_dashboard_service.dart';
+import 'package:dayforge/features/today/domain/today_dashboard.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -108,7 +108,7 @@ Widget _testApplication(GoRouter router) {
       routerConfig: router,
       theme: buildAppTheme(
         brightness: Brightness.light,
-        accent: HabitQuestAccent.violet,
+        accent: DayforgeAccent.violet,
         reducedMotion: true,
       ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,

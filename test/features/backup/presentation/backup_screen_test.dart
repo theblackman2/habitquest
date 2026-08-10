@@ -3,11 +3,11 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/backup/application/backup_providers.dart';
-import 'package:habitquest/features/backup/domain/backup_service.dart';
-import 'package:habitquest/features/backup/presentation/backup_screen.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/backup/application/backup_providers.dart';
+import 'package:dayforge/features/backup/domain/backup_service.dart';
+import 'package:dayforge/features/backup/presentation/backup_screen.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('shows a localized checksum preview before restore', (
@@ -23,7 +23,7 @@ void main() {
         child: MaterialApp(
           theme: buildAppTheme(
             brightness: Brightness.light,
-            accent: HabitQuestAccent.violet,
+            accent: DayforgeAccent.violet,
             reducedMotion: true,
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -36,10 +36,10 @@ void main() {
     await tester.tap(find.text('Inspect backup'));
     await tester.pumpAndSettle();
 
-    expect(find.text('safe.habitquest'), findsOneWidget);
+    expect(find.text('safe.dayforge'), findsOneWidget);
     expect(find.text('Checksum verified'), findsOneWidget);
     expect(find.text('3 records'), findsOneWidget);
-    expect(picker.typeLabel, 'HabitQuest backup');
+    expect(picker.typeLabel, 'Dayforge backup');
   });
 
   testWidgets('supports French dark mode and large text on a narrow phone', (
@@ -61,7 +61,7 @@ void main() {
           locale: const Locale('fr'),
           theme: buildAppTheme(
             brightness: Brightness.dark,
-            accent: HabitQuestAccent.violet,
+            accent: DayforgeAccent.violet,
             reducedMotion: true,
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -80,7 +80,7 @@ void main() {
     expect(find.text('Sauvegarde et restauration'), findsOneWidget);
     await tester.tap(find.text('Examiner une sauvegarde'));
     await tester.pumpAndSettle();
-    expect(picker.typeLabel, 'Sauvegarde HabitQuest');
+    expect(picker.typeLabel, 'Sauvegarde Dayforge');
     await tester.scrollUntilVisible(
       find.text('Restaurer la sauvegarde'),
       300,
@@ -97,7 +97,7 @@ final class _Picker implements BackupFilePicker {
   @override
   Future<BackupArtifact?> pick({required String typeLabel}) async {
     this.typeLabel = typeLabel;
-    return BackupArtifact(fileName: 'safe.habitquest', bytes: Uint8List(1));
+    return BackupArtifact(fileName: 'safe.dayforge', bytes: Uint8List(1));
   }
 }
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class HabitQuestMark extends StatelessWidget {
-  const HabitQuestMark({this.size = 96, super.key});
+class DayforgeMark extends StatelessWidget {
+  const DayforgeMark({this.size = 96, super.key});
 
   final double size;
 
@@ -10,7 +10,7 @@ class HabitQuestMark extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Semantics(
       image: true,
-      label: 'HabitQuest',
+      label: 'Dayforge',
       child: Container(
         width: size,
         height: size,

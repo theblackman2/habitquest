@@ -51,7 +51,7 @@ final class PrivacySafeDebugLogger implements AppLogger {
             : '[redacted]',
     };
     final errorType = error == null ? '' : ' errorType=${error.runtimeType}';
-    _sink('[HabitQuest][${level.name}][${event.code}] $safeMetadata$errorType');
+    _sink('[Dayforge][${level.name}][${event.code}] $safeMetadata$errorType');
   }
 }
 

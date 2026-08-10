@@ -7,17 +7,17 @@ import 'app_theme.dart';
 final class AppThemeSettings {
   const AppThemeSettings({
     this.mode = ThemeMode.system,
-    this.accent = HabitQuestAccent.violet,
+    this.accent = DayforgeAccent.violet,
     this.reducedMotion = false,
   });
 
   final ThemeMode mode;
-  final HabitQuestAccent accent;
+  final DayforgeAccent accent;
   final bool reducedMotion;
 
   AppThemeSettings copyWith({
     ThemeMode? mode,
-    HabitQuestAccent? accent,
+    DayforgeAccent? accent,
     bool? reducedMotion,
   }) {
     return AppThemeSettings(
@@ -61,9 +61,9 @@ final class SharedPreferencesThemeSettingsRepository
         ThemeMode.system,
       ),
       accent: _enumByName(
-        HabitQuestAccent.values,
+        DayforgeAccent.values,
         preferences.getString(_accentKey),
-        HabitQuestAccent.violet,
+        DayforgeAccent.violet,
       ),
       reducedMotion: preferences.getBool(_reducedMotionKey) ?? false,
     );

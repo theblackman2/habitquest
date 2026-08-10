@@ -344,9 +344,9 @@ final class FlutterLocalNotificationGateway
 }
 
 final class NotificationPayloadCodec {
-  static const completeActionId = 'habitquest.complete';
-  static const snoozeActionId = 'habitquest.snooze';
-  static const openActionId = 'habitquest.open';
+  static const completeActionId = 'dayforge.complete';
+  static const snoozeActionId = 'dayforge.snooze';
+  static const openActionId = 'dayforge.open';
 
   static String encode(DailyNotificationRequest request) => jsonEncode({
     'version': 1,

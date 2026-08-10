@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/statistics/application/statistics_providers.dart';
-import 'package:habitquest/features/statistics/domain/overview_statistics.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/statistics/application/statistics_providers.dart';
+import 'package:dayforge/features/statistics/domain/overview_statistics.dart';
 
 void main() {
   test('fills missing days in the seven-day range', () {

@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'HabitQuest';
+  String get appName => 'Dayforge';
 
   @override
   String get today => 'Today';
@@ -74,7 +74,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get questCompleted => 'Quest complete';
 
   @override
-  String get appStartupError => 'HabitQuest could not start.';
+  String get appStartupError => 'Dayforge could not start.';
 
   @override
   String get tryAgain => 'Try again';
@@ -416,7 +416,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get personalizeTitle => 'Make HabitQuest yours';
+  String get personalizeTitle => 'Make Dayforge yours';
 
   @override
   String get personalizeDescription =>
@@ -471,7 +471,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderSetupDescription =>
-      'HabitQuest works fully without notifications. Enable a daily reminder only if it helps your routine.';
+      'Dayforge works fully without notifications. Enable a daily reminder only if it helps your routine.';
 
   @override
   String get dailyReminder => 'Remind me each day';
@@ -507,7 +507,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationPermissionGrantedDescription =>
-      'HabitQuest can deliver the reminders you choose.';
+      'Dayforge can deliver the reminders you choose.';
 
   @override
   String get notificationPermissionDeniedTitle => 'Notifications are off';
@@ -528,7 +528,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Notification controls are not available on this device, but habit tracking still works.';
 
   @override
-  String get dailyReminderNotificationTitle => 'Your HabitQuest awaits';
+  String get dailyReminderNotificationTitle => 'Your Dayforge awaits';
 
   @override
   String get dailyReminderNotificationBody =>
@@ -539,7 +539,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderChannelDescription =>
-      'Reminders scheduled by you in HabitQuest';
+      'Reminders scheduled by you in Dayforge';
 
   @override
   String get notNow => 'Not now';
@@ -549,7 +549,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get firstHabitDescription =>
-      'Create one small habit now, or explore HabitQuest and add it when you are ready.';
+      'Create one small habit now, or explore Dayforge and add it when you are ready.';
 
   @override
   String get firstHabitTip =>
@@ -598,7 +598,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupTitle => 'Backup and restore';
 
   @override
-  String get backupFileTypeLabel => 'HabitQuest backup';
+  String get backupFileTypeLabel => 'Dayforge backup';
 
   @override
   String get backupDescription =>
@@ -618,7 +618,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupUnsupportedVersion =>
-      'This backup was created by a newer HabitQuest version.';
+      'This backup was created by a newer Dayforge version.';
 
   @override
   String get backupPreview => 'Backup preview';
@@ -639,7 +639,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreBackupWarning =>
-      'This replaces all current HabitQuest data. If any row fails, nothing will be changed.';
+      'This replaces all current Dayforge data. If any row fails, nothing will be changed.';
 
   @override
   String get backupRestored => 'Backup restored.';

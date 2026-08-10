@@ -1,7 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart';
-import 'package:habitquest/features/habits/data/drift_habit_repository.dart';
+import 'package:dayforge/core/database/app_database.dart';
+import 'package:dayforge/features/habits/data/drift_habit_repository.dart';
 
 void main() {
   test(

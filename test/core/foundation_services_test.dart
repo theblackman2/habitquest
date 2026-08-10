@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/ids/id_generator.dart';
-import 'package:habitquest/core/logging/app_logger.dart';
-import 'package:habitquest/core/time/app_clock.dart';
+import 'package:dayforge/core/ids/id_generator.dart';
+import 'package:dayforge/core/logging/app_logger.dart';
+import 'package:dayforge/core/time/app_clock.dart';
 import 'package:uuid/uuid.dart';
 
 void main() {

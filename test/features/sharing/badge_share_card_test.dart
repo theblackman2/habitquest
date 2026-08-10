@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/sharing/application/badge_card_renderer.dart';
-import 'package:habitquest/features/sharing/domain/badge_share_card.dart';
-import 'package:habitquest/features/sharing/presentation/badge_share_card.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/sharing/application/badge_card_renderer.dart';
+import 'package:dayforge/features/sharing/domain/badge_share_card.dart';
+import 'package:dayforge/features/sharing/presentation/badge_share_card.dart';
 
 void main() {
   testWidgets('renders a privacy-safe badge card as PNG', (tester) async {
@@ -12,7 +12,7 @@ void main() {
       MaterialApp(
         theme: buildAppTheme(
           brightness: Brightness.light,
-          accent: HabitQuestAccent.violet,
+          accent: DayforgeAccent.violet,
           reducedMotion: true,
         ),
         home: Center(

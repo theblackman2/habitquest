@@ -19,7 +19,7 @@ final class ArchiveBackupInspector implements BackupInspector, BackupReader {
 
   @override
   InspectedBackup read({required String fileName, required Uint8List bytes}) {
-    if (!fileName.toLowerCase().endsWith('.habitquest')) {
+    if (!fileName.toLowerCase().endsWith('.dayforge')) {
       throw const FormatException('Unsupported backup extension');
     }
     if (bytes.isEmpty || bytes.length > maximumBytes) {

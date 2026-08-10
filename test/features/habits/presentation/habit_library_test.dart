@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/habits/application/habit_services.dart';
-import 'package:habitquest/features/habits/domain/habit_models.dart';
-import 'package:habitquest/features/habits/presentation/habit_details_screen.dart';
-import 'package:habitquest/features/habits/presentation/habit_library_screen.dart';
-import 'package:habitquest/features/history/application/habit_history_service.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/habits/application/habit_services.dart';
+import 'package:dayforge/features/habits/domain/habit_models.dart';
+import 'package:dayforge/features/habits/presentation/habit_details_screen.dart';
+import 'package:dayforge/features/habits/presentation/habit_library_screen.dart';
+import 'package:dayforge/features/history/application/habit_history_service.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('searches and filters the habit library', (tester) async {
@@ -25,7 +25,7 @@ void main() {
         child: MaterialApp(
           theme: buildAppTheme(
             brightness: Brightness.light,
-            accent: HabitQuestAccent.violet,
+            accent: DayforgeAccent.violet,
             reducedMotion: true,
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -64,7 +64,7 @@ void main() {
           locale: const Locale('fr'),
           theme: buildAppTheme(
             brightness: Brightness.light,
-            accent: HabitQuestAccent.violet,
+            accent: DayforgeAccent.violet,
             reducedMotion: true,
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,

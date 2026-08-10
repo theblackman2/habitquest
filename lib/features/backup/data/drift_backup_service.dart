@@ -67,7 +67,7 @@ final class DriftBackupService implements BackupService {
     final encoded = ZipEncoder().encode(archive);
     final stamp = exportedAt.toUtc().toIso8601String().split('T').first;
     return BackupArtifact(
-      fileName: 'habitquest-$stamp.habitquest',
+      fileName: 'dayforge-$stamp.dayforge',
       bytes: Uint8List.fromList(encoded),
     );
   }

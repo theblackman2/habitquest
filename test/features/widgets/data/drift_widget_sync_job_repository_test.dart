@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habitquest/core/database/app_database.dart';
-import 'package:habitquest/features/widgets/data/drift_widget_sync_job_repository.dart';
+import 'package:dayforge/core/database/app_database.dart';
+import 'package:dayforge/features/widgets/data/drift_widget_sync_job_repository.dart';
 
 void main() {
   late AppDatabase database;

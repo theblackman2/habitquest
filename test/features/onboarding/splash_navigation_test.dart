@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habitquest/app/router.dart';
-import 'package:habitquest/app/theme/app_theme.dart';
-import 'package:habitquest/features/onboarding/application/onboarding_controller.dart';
-import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:dayforge/app/router.dart';
+import 'package:dayforge/app/theme/app_theme.dart';
+import 'package:dayforge/features/onboarding/application/onboarding_controller.dart';
+import 'package:dayforge/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('splash presents the brand and enters onboarding', (
@@ -24,7 +24,7 @@ void main() {
           routerConfig: router,
           theme: buildAppTheme(
             brightness: Brightness.light,
-            accent: HabitQuestAccent.violet,
+            accent: DayforgeAccent.violet,
             reducedMotion: false,
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -33,7 +33,7 @@ void main() {
       ),
     );
 
-    expect(find.text('HabitQuest'), findsOneWidget);
+    expect(find.text('Dayforge'), findsOneWidget);
     expect(find.text('Small steps, epic progress'), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 350));
@@ -58,7 +58,7 @@ void main() {
           routerConfig: router,
           theme: buildAppTheme(
             brightness: Brightness.light,
-            accent: HabitQuestAccent.violet,
+            accent: DayforgeAccent.violet,
             reducedMotion: false,
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
