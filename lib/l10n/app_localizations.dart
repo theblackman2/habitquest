@@ -1106,6 +1106,12 @@ abstract class AppLocalizations {
   /// **'Backup and restore'**
   String get backupTitle;
 
+  /// No description provided for @backupFileTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'HabitQuest backup'**
+  String get backupFileTypeLabel;
+
   /// No description provided for @backupDescription.
   ///
   /// In en, this message translates to:

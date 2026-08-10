@@ -23,10 +23,13 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   Future<void> _export() async {
     setState(() => _busy = true);
     try {
+      final strings = AppLocalizations.of(context);
       final artifact = await ref.read(backupServiceProvider).createExport();
-      final path = await ref.read(backupFileExporterProvider).save(artifact);
+      final path = await ref
+          .read(backupFileExporterProvider)
+          .save(artifact, typeLabel: strings.backupFileTypeLabel);
       if (mounted && path != null) {
-        _message(AppLocalizations.of(context).backupSaved);
+        _message(strings.backupSaved);
       }
     } catch (_) {
       if (mounted) {
@@ -42,7 +45,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   Future<void> _inspect() async {
     setState(() => _busy = true);
     try {
-      final artifact = await ref.read(backupFilePickerProvider).pick();
+      final strings = AppLocalizations.of(context);
+      final artifact = await ref
+          .read(backupFilePickerProvider)
+          .pick(typeLabel: strings.backupFileTypeLabel);
       if (artifact == null) {
         return;
       }

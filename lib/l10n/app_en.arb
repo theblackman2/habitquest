@@ -190,6 +190,7 @@
   "historicalEditingDisabled": "Do not allow",
   "localDataPrivacyNote": "Your settings and habit data stay on this device unless you explicitly export them.",
   "backupTitle": "Backup and restore",
+  "backupFileTypeLabel": "HabitQuest backup",
   "backupDescription": "Export your local data or inspect a backup before restoring it.",
   "exportBackup": "Export backup",
   "inspectBackup": "Inspect backup",

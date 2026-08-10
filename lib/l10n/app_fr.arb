@@ -190,6 +190,7 @@
   "historicalEditingDisabled": "Ne pas autoriser",
   "localDataPrivacyNote": "Vos paramètres et vos habitudes restent sur cet appareil, sauf si vous choisissez de les exporter.",
   "backupTitle": "Sauvegarde et restauration",
+  "backupFileTypeLabel": "Sauvegarde HabitQuest",
   "backupDescription": "Exportez vos données locales ou examinez une sauvegarde avant de la restaurer.",
   "exportBackup": "Exporter la sauvegarde",
   "inspectBackup": "Examiner une sauvegarde",

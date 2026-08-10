@@ -13,10 +13,11 @@ void main() {
   testWidgets('shows a localized checksum preview before restore', (
     tester,
   ) async {
+    final picker = _Picker();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          backupFilePickerProvider.overrideWithValue(_Picker()),
+          backupFilePickerProvider.overrideWithValue(picker),
           backupInspectorProvider.overrideWithValue(_Inspector()),
         ],
         child: MaterialApp(
@@ -38,13 +39,66 @@ void main() {
     expect(find.text('safe.habitquest'), findsOneWidget);
     expect(find.text('Checksum verified'), findsOneWidget);
     expect(find.text('3 records'), findsOneWidget);
+    expect(picker.typeLabel, 'HabitQuest backup');
+  });
+
+  testWidgets('supports French dark mode and large text on a narrow phone', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final picker = _Picker();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          backupFilePickerProvider.overrideWithValue(picker),
+          backupInspectorProvider.overrideWithValue(_Inspector()),
+        ],
+        child: MaterialApp(
+          locale: const Locale('fr'),
+          theme: buildAppTheme(
+            brightness: Brightness.dark,
+            accent: HabitQuestAccent.violet,
+            reducedMotion: true,
+          ),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: const BackupScreen(),
+        ),
+      ),
+    );
+
+    expect(find.text('Sauvegarde et restauration'), findsOneWidget);
+    await tester.tap(find.text('Examiner une sauvegarde'));
+    await tester.pumpAndSettle();
+    expect(picker.typeLabel, 'Sauvegarde HabitQuest');
+    await tester.scrollUntilVisible(
+      find.text('Restaurer la sauvegarde'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Restaurer la sauvegarde'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
 
 final class _Picker implements BackupFilePicker {
+  String? typeLabel;
+
   @override
-  Future<BackupArtifact?> pick() async =>
-      BackupArtifact(fileName: 'safe.habitquest', bytes: Uint8List(1));
+  Future<BackupArtifact?> pick({required String typeLabel}) async {
+    this.typeLabel = typeLabel;
+    return BackupArtifact(fileName: 'safe.habitquest', bytes: Uint8List(1));
+  }
 }
 
 final class _Inspector implements BackupInspector {

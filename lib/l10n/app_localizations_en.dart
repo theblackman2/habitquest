@@ -598,6 +598,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupTitle => 'Backup and restore';
 
   @override
+  String get backupFileTypeLabel => 'HabitQuest backup';
+
+  @override
   String get backupDescription =>
       'Export your local data or inspect a backup before restoring it.';
 

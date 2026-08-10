@@ -604,6 +604,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backupTitle => 'Sauvegarde et restauration';
 
   @override
+  String get backupFileTypeLabel => 'Sauvegarde HabitQuest';
+
+  @override
   String get backupDescription =>
       'Exportez vos données locales ou examinez une sauvegarde avant de la restaurer.';
 

@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -45,6 +47,21 @@ void main() {
     expect(find.text('Progrès'), findsOneWidget);
   });
 
+  test('English and French catalogs expose the same non-empty messages', () {
+    final english = _readCatalog('lib/l10n/app_en.arb');
+    final french = _readCatalog('lib/l10n/app_fr.arb');
+
+    expect(french.keys.toSet(), english.keys.toSet());
+    for (final catalog in [english, french]) {
+      for (final entry in catalog.entries.where(
+        (entry) => !entry.key.startsWith('@'),
+      )) {
+        expect(entry.value, isA<String>());
+        expect((entry.value! as String).trim(), isNotEmpty, reason: entry.key);
+      }
+    }
+  });
+
   test('persists an explicit locale selection', () async {
     final repository = _MemoryLocaleRepository(null);
     final container = ProviderContainer(
@@ -61,6 +78,9 @@ void main() {
     expect(container.read(localeControllerProvider).value, const Locale('fr'));
   });
 }
+
+Map<String, Object?> _readCatalog(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, Object?>;
 
 final class _NoopInitializer implements AppInitializer {
   @override

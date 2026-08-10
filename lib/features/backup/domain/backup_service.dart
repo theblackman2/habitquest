@@ -14,7 +14,7 @@ abstract interface class BackupService {
 }
 
 abstract interface class BackupFileExporter {
-  Future<String?> save(BackupArtifact artifact);
+  Future<String?> save(BackupArtifact artifact, {required String typeLabel});
 }
 
 final class BackupPreview {
@@ -58,7 +58,7 @@ abstract interface class BackupImportService {
 }
 
 abstract interface class BackupFilePicker {
-  Future<BackupArtifact?> pick();
+  Future<BackupArtifact?> pick({required String typeLabel});
 }
 
 enum BackupInspectionError { malformed, unsupportedVersion }
