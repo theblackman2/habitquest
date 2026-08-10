@@ -1567,6 +1567,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weekly or monthly goal'**
   String get schedulePeriodQuota;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @calendarLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar completion legend'**
+  String get calendarLegend;
+
+  /// No description provided for @completedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completedDay;
+
+  /// No description provided for @partialDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get partialDay;
+
+  /// No description provided for @missedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get missedDay;
+
+  /// No description provided for @calendarDayNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: no habits scheduled'**
+  String calendarDayNoActivity(String date);
+
+  /// No description provided for @calendarDayProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {percentage}% complete across {scheduled} scheduled habits'**
+  String calendarDayProgress(String date, int percentage, int scheduled);
 }
 
 class _AppLocalizationsDelegate

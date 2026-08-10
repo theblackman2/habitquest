@@ -9,6 +9,7 @@ import '../features/habits/presentation/binary_habit_form_screen.dart';
 import '../features/habits/presentation/create_habit_screen.dart';
 import '../features/habits/presentation/habit_details_screen.dart';
 import '../features/habits/presentation/habit_library_screen.dart';
+import '../features/history/presentation/month_calendar_screen.dart';
 import '../features/onboarding/presentation/onboarding_intro_flow.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
 import '../features/onboarding/presentation/onboarding_first_habit_screen.dart';
@@ -191,10 +192,7 @@ class CalendarRoute extends GoRouteData with $CalendarRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return FoundationDestinationScreen(
-      title: AppLocalizations.of(context).calendar,
-      icon: Icons.calendar_month_rounded,
-    );
+    return const MonthCalendarScreen();
   }
 }
 

@@ -840,4 +840,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get schedulePeriodQuota => 'Objectif hebdomadaire ou mensuel';
+
+  @override
+  String get previousMonth => 'Mois précédent';
+
+  @override
+  String get nextMonth => 'Mois suivant';
+
+  @override
+  String get calendarLegend => 'Légende de progression du calendrier';
+
+  @override
+  String get completedDay => 'Terminée';
+
+  @override
+  String get partialDay => 'Partielle';
+
+  @override
+  String get missedDay => 'Manquée';
+
+  @override
+  String calendarDayNoActivity(String date) {
+    return '$date : aucune habitude planifiée';
+  }
+
+  @override
+  String calendarDayProgress(String date, int percentage, int scheduled) {
+    return '$date : $percentage % terminés sur $scheduled habitudes planifiées';
+  }
 }

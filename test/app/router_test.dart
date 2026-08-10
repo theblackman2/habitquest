@@ -11,8 +11,11 @@ import 'package:habitquest/features/gamification/domain/level_progress.dart';
 import 'package:habitquest/features/today/application/today_dashboard_service.dart';
 import 'package:habitquest/features/today/domain/today_dashboard.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('navigates between primary shell destinations', (tester) async {
     final router = createAppRouter();
     addTearDown(router.dispose);

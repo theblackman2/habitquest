@@ -268,5 +268,15 @@
   "scheduleWeekends": "Week-ends",
   "scheduleInterval": "Tous les quelques jours",
   "scheduleSpecificDates": "Dates précises",
-  "schedulePeriodQuota": "Objectif hebdomadaire ou mensuel"
+  "schedulePeriodQuota": "Objectif hebdomadaire ou mensuel",
+  "previousMonth": "Mois précédent",
+  "nextMonth": "Mois suivant",
+  "calendarLegend": "Légende de progression du calendrier",
+  "completedDay": "Terminée",
+  "partialDay": "Partielle",
+  "missedDay": "Manquée",
+  "calendarDayNoActivity": "{date} : aucune habitude planifiée",
+  "@calendarDayNoActivity": {"placeholders": {"date": {"type": "String"}}},
+  "calendarDayProgress": "{date} : {percentage} % terminés sur {scheduled} habitudes planifiées",
+  "@calendarDayProgress": {"placeholders": {"date": {"type": "String"}, "percentage": {"type": "int"}, "scheduled": {"type": "int"}}}
 }

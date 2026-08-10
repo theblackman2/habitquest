@@ -32,7 +32,9 @@ void main() {
         child: const HabitQuestApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump();
 
     expect(find.text('Aujourd’hui'), findsWidgets);
     expect(find.text('Calendrier'), findsOneWidget);

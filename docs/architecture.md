@@ -102,6 +102,14 @@ transactionally and removes the entry, its idempotent habit XP, any qualifying
 daily-quest increment/reward, and queues a widget refresh. Earned achievements
 remain monotonic and are not revoked.
 
+The monthly history calendar derives immutable day summaries from habits,
+entries, pause periods, and the saved week-start preference. Each day is replayed
+using only earlier entries, so a period-quota habit remains due through the
+completion that satisfies its quota and disappears from later days in that
+period. Completed habits count fully, numeric and timed partial entries count
+proportionally, skips are excluded, and future dates remain unscored. Localized
+semantic labels expose the same status conveyed by the visual indicators.
+
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
 unapproved metadata, and become a no-op in release builds. Versioned reference
