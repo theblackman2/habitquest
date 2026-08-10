@@ -496,6 +496,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'L’autorisation système est demandée uniquement lorsqu’un rappel doit être programmé. En cas de refus, toutes les fonctions de suivi restent disponibles.';
 
   @override
+  String get notificationActionComplete => 'Terminer';
+
+  @override
+  String get notificationActionSnooze => 'Reporter';
+
+  @override
+  String get notificationActionOpen => 'Ouvrir';
+
+  @override
   String get notNow => 'Pas maintenant';
 
   @override

@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../features/notifications/application/notification_action_coordinator.dart';
+import '../features/notifications/application/notification_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'application.dart';
 import 'localization/locale_controller.dart';
@@ -19,6 +23,20 @@ class HabitQuestApp extends ConsumerWidget {
     final themeSettings =
         ref.watch(themeControllerProvider).value ?? const AppThemeSettings();
     final router = ref.watch(appRouterProvider);
+    ref.listen(notificationInteractionsProvider, (_, interaction) {
+      interaction.whenData((value) {
+        unawaited(() async {
+          try {
+            final route = await ref
+                .read(notificationActionCoordinatorProvider)
+                .handle(value);
+            if (route != null) router.go(route);
+          } catch (_) {
+            router.go(value.request.payload);
+          }
+        }());
+      });
+    });
     final lightTheme = buildAppTheme(
       brightness: Brightness.light,
       accent: themeSettings.accent,

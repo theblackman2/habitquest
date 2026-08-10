@@ -141,6 +141,10 @@ and asks the native plugin to repeat by local time. Android uses inexact
 allow-while-idle alarms, avoiding exact-alarm permission for ordinary reminders;
 boot receivers restore schedules after reboot or app replacement. Permission
 prompts remain disabled during initialization and are handled by explicit UI.
+Reminder payloads are versioned JSON envelopes, and localized native actions
+flow through a single coordinator. Complete uses the habit's local logical date,
+snooze creates a one-off replacement, and open routes through GoRouter. Unknown
+or stale action payloads fail closed without mutating habit data.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

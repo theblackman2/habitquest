@@ -914,6 +914,24 @@ abstract class AppLocalizations {
   /// **'System permission is requested only when a reminder is ready to be scheduled. If you decline, every tracking feature still works.'**
   String get notificationPermissionEducation;
 
+  /// No description provided for @notificationActionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get notificationActionComplete;
+
+  /// No description provided for @notificationActionSnooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze'**
+  String get notificationActionSnooze;
+
+  /// No description provided for @notificationActionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get notificationActionOpen;
+
   /// No description provided for @notNow.
   ///
   /// In en, this message translates to:

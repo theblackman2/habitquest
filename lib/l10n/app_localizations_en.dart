@@ -491,6 +491,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'System permission is requested only when a reminder is ready to be scheduled. If you decline, every tracking feature still works.';
 
   @override
+  String get notificationActionComplete => 'Complete';
+
+  @override
+  String get notificationActionSnooze => 'Snooze';
+
+  @override
+  String get notificationActionOpen => 'Open';
+
+  @override
   String get notNow => 'Not now';
 
   @override

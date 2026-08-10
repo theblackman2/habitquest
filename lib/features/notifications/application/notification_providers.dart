@@ -5,9 +5,11 @@ import '../data/timezone_notification_scheduler.dart';
 import '../domain/notification_scheduler.dart';
 
 final notificationPlatformGatewayProvider =
-    Provider<NotificationPlatformGateway>(
-      (ref) => FlutterLocalNotificationGateway(),
-    );
+    Provider<NotificationPlatformGateway>((ref) {
+      final gateway = FlutterLocalNotificationGateway();
+      ref.onDispose(gateway.dispose);
+      return gateway;
+    });
 
 final deviceTimezoneResolverProvider = Provider<DeviceTimezoneResolver>(
   (ref) => SystemDeviceTimezoneResolver(),
@@ -20,3 +22,8 @@ final notificationSchedulerProvider = Provider<NotificationScheduler>(
     clock: ref.watch(appClockProvider),
   ),
 );
+
+final notificationInteractionsProvider =
+    StreamProvider<NotificationInteraction>(
+      (ref) => ref.watch(notificationSchedulerProvider).interactions,
+    );
