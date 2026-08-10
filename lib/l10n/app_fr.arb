@@ -39,6 +39,7 @@
   "eveningSection": "Soir",
   "anytimeSection": "À tout moment",
   "experienceProgress": "Progression de l’expérience",
+  "xpHabitCompletion": "Habitude terminée",
   "emptyStateTitle": "Votre aventure commence ici",
   "emptyStateDescription": "Créez votre première habitude et commencez à gagner de l’XP.",
   "errorStateTitle": "Un problème est survenu",

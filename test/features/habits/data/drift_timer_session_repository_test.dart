@@ -64,6 +64,10 @@ void main() {
     expect(entry.durationSeconds, 60);
     expect(await repository.findActive('habit-1'), isNull);
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(1));
+    final rewards = await database
+        .select(database.experienceTransactions)
+        .get();
+    expect(rewards.single.amount, 10);
   });
 }
 

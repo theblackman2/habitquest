@@ -1,12 +1,18 @@
 import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart' as db;
+import '../../gamification/data/drift_gamification_service.dart';
+import '../../gamification/domain/gamification_service.dart';
 import '../domain/habit_models.dart';
 
 final class DriftTimerSessionRepository implements TimerSessionRepository {
-  const DriftTimerSessionRepository(this.database);
+  DriftTimerSessionRepository(
+    this.database, {
+    GamificationService? gamification,
+  }) : _gamification = gamification ?? DriftGamificationService(database);
 
   final db.AppDatabase database;
+  final GamificationService _gamification;
 
   Expression<bool> _isActive(db.$TimerSessionsTable row, String habitId) {
     return row.habitId.equals(habitId) &
@@ -68,6 +74,10 @@ final class DriftTimerSessionRepository implements TimerSessionRepository {
     required DateTime finishedAt,
   }) {
     return database.transaction(() async {
+      final habit = await (database.select(
+        database.habits,
+      )..where((row) => row.id.equals(session.habitId))).getSingleOrNull();
+      if (habit == null) throw StateError('Habit not found');
       final duration = session.accumulatedSeconds;
       final status = duration >= targetSeconds
           ? HabitEntryStatus.completed
@@ -107,6 +117,14 @@ final class DriftTimerSessionRepository implements TimerSessionRepository {
           status: Value(TimerSessionStatus.completed.name),
         ),
       );
+      if (status == HabitEntryStatus.completed) {
+        await _gamification.awardHabitCompletion(
+          habitId: habit.id,
+          difficulty: HabitDifficulty.values.byName(habit.difficulty),
+          logicalDate: logicalDate,
+          earnedAt: finishedAt,
+        );
+      }
       await database
           .into(database.widgetSyncJobs)
           .insert(

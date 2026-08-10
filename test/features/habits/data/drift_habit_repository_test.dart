@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/core/database/app_database.dart';
 import 'package:habitquest/features/habits/data/drift_habit_repository.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart' as domain;
+import 'package:habitquest/features/gamification/domain/gamification_service.dart';
 
 void main() {
   late AppDatabase database;
@@ -72,6 +73,10 @@ void main() {
     expect(second.completedAt, DateTime.utc(2026, 8, 5, 8));
     expect(await database.select(database.habitEntries).get(), hasLength(1));
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(1));
+    final rewards = await database
+        .select(database.experienceTransactions)
+        .get();
+    expect(rewards.single.amount, 10);
   });
 
   test('numeric progress moves from partial to completed', () async {
@@ -117,6 +122,10 @@ void main() {
     expect(completed.numericValue, 8);
     expect(await database.select(database.habitEntries).get(), hasLength(1));
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(2));
+    expect(
+      await database.select(database.experienceTransactions).get(),
+      hasLength(1),
+    );
   });
 
   test('avoidance success is explicit and idempotent', () async {
@@ -156,6 +165,10 @@ void main() {
     expect(second.id, first.id);
     expect(await database.select(database.habitEntries).get(), hasLength(1));
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(1));
+    final rewards = await database
+        .select(database.experienceTransactions)
+        .get();
+    expect(rewards.single.amount, 20);
   });
 
   test('generic entry edits and undo are transactional', () async {
@@ -251,6 +264,44 @@ void main() {
       );
     },
   );
+
+  test('completion rolls back when its XP award fails', () async {
+    final failing = DriftHabitRepository(
+      database,
+      gamification: _FailingGamificationService(),
+    );
+    await failing.save(_aggregate());
+
+    await expectLater(
+      failing.completeBinary(
+        habitId: 'habit-1',
+        entryId: 'entry-1',
+        logicalDate: domain.LocalDate(2026, 8, 5),
+        completedAt: DateTime.utc(2026, 8, 5, 9),
+      ),
+      throwsStateError,
+    );
+
+    expect(await database.select(database.habitEntries).get(), isEmpty);
+    expect(
+      await database.select(database.experienceTransactions).get(),
+      isEmpty,
+    );
+    expect(await database.select(database.widgetSyncJobs).get(), isEmpty);
+  });
+}
+
+final class _FailingGamificationService implements GamificationService {
+  @override
+  Future<int> awardHabitCompletion({
+    required String habitId,
+    required domain.HabitDifficulty difficulty,
+    required domain.LocalDate logicalDate,
+    required DateTime earnedAt,
+  }) => throw StateError('XP write failed');
+
+  @override
+  Stream<int> watchTotalExperience() => Stream.value(0);
 }
 
 domain.HabitAggregate _aggregate() {

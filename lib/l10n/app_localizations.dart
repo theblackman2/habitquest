@@ -308,6 +308,12 @@ abstract class AppLocalizations {
   /// **'Experience progress'**
   String get experienceProgress;
 
+  /// No description provided for @xpHabitCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit completed'**
+  String get xpHabitCompletion;
+
   /// No description provided for @emptyStateTitle.
   ///
   /// In en, this message translates to:

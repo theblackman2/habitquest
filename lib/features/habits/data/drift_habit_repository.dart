@@ -1,12 +1,16 @@
 import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart' as db;
+import '../../gamification/data/drift_gamification_service.dart';
+import '../../gamification/domain/gamification_service.dart';
 import '../domain/habit_models.dart' as domain;
 
 final class DriftHabitRepository implements domain.HabitRepository {
-  const DriftHabitRepository(this.database);
+  DriftHabitRepository(this.database, {GamificationService? gamification})
+    : _gamification = gamification ?? DriftGamificationService(database);
 
   final db.AppDatabase database;
+  final GamificationService _gamification;
 
   @override
   Stream<List<domain.HabitAggregate>> watchActive() {
@@ -121,6 +125,10 @@ final class DriftHabitRepository implements domain.HabitRepository {
   @override
   Future<void> saveEntry(domain.HabitEntry entry) {
     return database.transaction(() async {
+      final habit = await (database.select(
+        database.habits,
+      )..where((row) => row.id.equals(entry.habitId))).getSingleOrNull();
+      if (habit == null) throw StateError('Habit not found');
       final existing =
           await (database.select(database.habitEntries)..where(
                 (row) =>
@@ -147,6 +155,9 @@ final class DriftHabitRepository implements domain.HabitRepository {
               updatedAt: Value(entry.updatedAt),
             ),
           );
+      if (entry.status == domain.HabitEntryStatus.completed) {
+        await _awardCompletion(habit, entry.logicalDate, entry.updatedAt);
+      }
       await _queueEntryRefresh(
         entry.habitId,
         entry.logicalDate,
@@ -417,6 +428,7 @@ final class DriftHabitRepository implements domain.HabitRepository {
               ))
               .getSingleOrNull();
       if (existing?.status == domain.HabitEntryStatus.completed.name) {
+        await _awardCompletion(habit, logicalDate, completedAt);
         return _mapEntry(existing!);
       }
       if (existing == null) {
@@ -446,6 +458,7 @@ final class DriftHabitRepository implements domain.HabitRepository {
           ),
         );
       }
+      await _awardCompletion(habit, logicalDate, completedAt);
       await database
           .into(database.widgetSyncJobs)
           .insert(
@@ -507,6 +520,9 @@ final class DriftHabitRepository implements domain.HabitRepository {
       if (existing != null &&
           existing.numericValue == value.toString() &&
           existing.status == status.name) {
+        if (status == domain.HabitEntryStatus.completed) {
+          await _awardCompletion(habit, logicalDate, recordedAt);
+        }
         return _mapEntry(existing);
       }
       if (existing == null) {
@@ -542,6 +558,9 @@ final class DriftHabitRepository implements domain.HabitRepository {
             updatedAt: Value(recordedAt),
           ),
         );
+      }
+      if (status == domain.HabitEntryStatus.completed) {
+        await _awardCompletion(habit, logicalDate, recordedAt);
       }
       await database
           .into(database.widgetSyncJobs)
@@ -675,6 +694,19 @@ final class DriftHabitRepository implements domain.HabitRepository {
       completedAt: row.completedAt?.toUtc(),
       createdAt: row.createdAt.toUtc(),
       updatedAt: row.updatedAt.toUtc(),
+    );
+  }
+
+  Future<void> _awardCompletion(
+    db.Habit habit,
+    domain.LocalDate logicalDate,
+    DateTime earnedAt,
+  ) {
+    return _gamification.awardHabitCompletion(
+      habitId: habit.id,
+      difficulty: _enumByName(domain.HabitDifficulty.values, habit.difficulty),
+      logicalDate: logicalDate,
+      earnedAt: earnedAt,
     );
   }
 }

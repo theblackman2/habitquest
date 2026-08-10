@@ -62,6 +62,11 @@ Daily completion sums completed habits as one and partial numeric/timed habits
 by their clamped progress ratio, excludes skipped entries from the denominator,
 and counts pending or missed scheduled habits as zero.
 
+Habit completion awards use `GamificationService` and stable source keys. Easy,
+medium, and hard completions award 10, 20, and 30 XP respectively; the unique
+source key makes retries idempotent. Entry, XP, and widget-refresh writes share
+the same Drift transaction so a failure rolls back the entire completion.
+
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
 unapproved metadata, and become a no-op in release builds. Versioned reference

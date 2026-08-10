@@ -39,6 +39,7 @@
   "eveningSection": "Evening",
   "anytimeSection": "Anytime",
   "experienceProgress": "Experience progress",
+  "xpHabitCompletion": "Habit completed",
   "emptyStateTitle": "Your journey starts here",
   "emptyStateDescription": "Create your first habit and start earning XP.",
   "errorStateTitle": "Something went wrong",

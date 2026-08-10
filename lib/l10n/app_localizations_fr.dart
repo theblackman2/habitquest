@@ -124,6 +124,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get experienceProgress => 'Progression de l’expérience';
 
   @override
+  String get xpHabitCompletion => 'Habitude terminée';
+
+  @override
   String get emptyStateTitle => 'Votre aventure commence ici';
 
   @override
