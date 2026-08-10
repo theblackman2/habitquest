@@ -37,7 +37,7 @@ void main() {
     expect(find.text('Small steps, epic progress'), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 350));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 350));
 
     expect(router.state.uri.path, '/onboarding');
     expect(find.text('Build habits that stick'), findsOneWidget);
@@ -68,7 +68,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 350));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 350));
 
     expect(router.state.uri.path, '/today');
     expect(find.text('Today'), findsWidgets);

@@ -33,20 +33,27 @@ void main() {
 
     logger.log(
       LogLevel.error,
-      'backup_failed',
+      AppLogEvent.backupFailed,
       error: StateError('secret backup content'),
       metadata: {
-        'feature': 'backup',
+        'schemaVersion': 1,
+        'operation': 'backup',
+        'recordId': 'private-habit-id',
         'habitNote': 'private note',
         'password': 'do not log',
       },
     );
 
-    expect(messages.single, contains('feature: backup'));
+    expect(messages.single, contains('[backup_failed]'));
+    expect(messages.single, contains('schemaVersion: 1'));
+    expect(messages.single, contains('operation: [redacted]'));
+    expect(messages.single, contains('recordId: [redacted]'));
     expect(messages.single, contains('habitNote: [redacted]'));
     expect(messages.single, contains('password: [redacted]'));
     expect(messages.single, contains('errorType=StateError'));
     expect(messages.single, isNot(contains('private note')));
+    expect(messages.single, isNot(contains('private-habit-id')));
+    expect(messages.single, isNot(contains('backup content')));
     expect(messages.single, isNot(contains('do not log')));
     expect(messages.single, isNot(contains('secret backup content')));
   });

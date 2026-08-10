@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/app.dart';
+import 'package:habitquest/app/application.dart';
 import 'package:habitquest/app/localization/locale_controller.dart';
 import 'package:habitquest/app/router.dart';
 import 'package:habitquest/app/theme/theme_controller.dart';
 import 'package:habitquest/core/database/reference_data_seeder.dart';
 import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
+import 'package:habitquest/features/widgets/application/widget_sync_providers.dart';
 
 void main() {
   testWidgets('applies and persists onboarding personalization choices', (
@@ -20,6 +22,8 @@ void main() {
       ProviderScope(
         overrides: [
           referenceDataInitializationProvider.overrideWith((ref) async {}),
+          pendingWidgetSyncCountProvider.overrideWith((ref) => Stream.value(0)),
+          appInitializerProvider.overrideWithValue(_NoopInitializer()),
           appRouterProvider.overrideWith((ref) {
             final router = createAppRouter(
               initialLocation: '/onboarding/preferences',
@@ -34,25 +38,26 @@ void main() {
         child: const HabitQuestApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    await _pumpAsyncState(tester);
 
     expect(find.text('Make HabitQuest yours'), findsOneWidget);
 
     await tester.tap(find.text('French'));
-    await tester.pumpAndSettle();
+    await _pumpAsyncState(tester);
     expect(localeRepository.saved, const Locale('fr'));
     expect(find.text('Personnalisez HabitQuest'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Sombre'));
     await tester.tap(find.text('Sombre'));
-    await tester.pumpAndSettle();
+    await _pumpAsyncState(tester);
     expect(themeRepository.saved?.mode, ThemeMode.dark);
     final darkContext = tester.element(find.text('Personnalisez HabitQuest'));
     expect(Theme.of(darkContext).brightness, Brightness.dark);
 
-    await tester.ensureVisible(find.text('Dimanche'));
+    await tester.drag(find.byType(ListView), const Offset(0, -200));
+    await tester.pump();
     await tester.tap(find.text('Dimanche'));
-    await tester.pumpAndSettle();
+    await _pumpAsyncState(tester);
     expect(habitRepository.saved?.weekStart, WeekStart.sunday);
   });
 
@@ -81,6 +86,17 @@ void main() {
       );
     },
   );
+}
+
+final class _NoopInitializer implements AppInitializer {
+  @override
+  Future<void> initialize() async {}
+}
+
+Future<void> _pumpAsyncState(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 350));
+  await tester.pump();
 }
 
 final class _MemoryLocaleRepository implements LocaleRepository {

@@ -3,10 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 enum LogLevel { debug, warning, error }
 
+enum AppLogEvent {
+  referenceDataSeeded('reference_data_seeded'),
+  backupFailed('backup_failed');
+
+  const AppLogEvent(this.code);
+
+  final String code;
+}
+
 abstract interface class AppLogger {
   void log(
     LogLevel level,
-    String event, {
+    AppLogEvent event, {
     Object? error,
     Map<String, Object?> metadata = const {},
   });
@@ -17,10 +26,11 @@ final class PrivacySafeDebugLogger implements AppLogger {
     : _sink = sink ?? debugPrint;
 
   static const _allowedMetadataKeys = {
-    'feature',
-    'operation',
-    'recordId',
     'schemaVersion',
+    'durationMs',
+    'recordCount',
+    'attempts',
+    'success',
   };
 
   final void Function(String) _sink;
@@ -28,18 +38,20 @@ final class PrivacySafeDebugLogger implements AppLogger {
   @override
   void log(
     LogLevel level,
-    String event, {
+    AppLogEvent event, {
     Object? error,
     Map<String, Object?> metadata = const {},
   }) {
     final safeMetadata = <String, Object?>{
       for (final entry in metadata.entries)
-        entry.key: _allowedMetadataKeys.contains(entry.key)
+        entry.key:
+            _allowedMetadataKeys.contains(entry.key) &&
+                (entry.value is num || entry.value is bool)
             ? entry.value
             : '[redacted]',
     };
     final errorType = error == null ? '' : ' errorType=${error.runtimeType}';
-    _sink('[HabitQuest][${level.name}][$event] $safeMetadata$errorType');
+    _sink('[HabitQuest][${level.name}][${event.code}] $safeMetadata$errorType');
   }
 }
 
@@ -49,7 +61,7 @@ final class NoopAppLogger implements AppLogger {
   @override
   void log(
     LogLevel level,
-    String event, {
+    AppLogEvent event, {
     Object? error,
     Map<String, Object?> metadata = const {},
   }) {}

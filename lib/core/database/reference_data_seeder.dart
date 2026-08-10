@@ -159,7 +159,7 @@ final class ReferenceDataSeeder {
 
     logger.log(
       LogLevel.debug,
-      'reference_data_seeded',
+      AppLogEvent.referenceDataSeeded,
       metadata: {'schemaVersion': currentVersion},
     );
   }

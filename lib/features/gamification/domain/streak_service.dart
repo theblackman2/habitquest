@@ -38,6 +38,9 @@ final class StreakService {
       ))
         entry.logicalDate: entry,
     };
+    final habitPauses = pausePeriods
+        .where((pause) => pause.habitId == aggregate.habit.id)
+        .toList(growable: false);
     var cursor = today;
     var streak = 0;
     while (!cursor.isBefore(aggregate.habit.startDate)) {
@@ -45,9 +48,7 @@ final class StreakService {
         habit: aggregate.habit,
         schedule: aggregate.schedule,
         date: cursor,
-        pausePeriods: pausePeriods.where(
-          (pause) => pause.habitId == aggregate.habit.id,
-        ),
+        pausePeriods: habitPauses,
         weekStartWeekday: _weekStart(weekStart),
       );
       if (!evaluation.isDue) {
@@ -85,6 +86,10 @@ final class StreakService {
       for (final entry in entries)
         '${entry.habitId}|${entry.logicalDate}': entry,
     };
+    final pausesByHabit = <String, List<HabitPausePeriod>>{};
+    for (final pause in pausePeriods) {
+      (pausesByHabit[pause.habitId] ??= []).add(pause);
+    }
     var cursor = today;
     var streak = 0;
     while (!cursor.isBefore(earliest)) {
@@ -102,9 +107,9 @@ final class StreakService {
                     habit: aggregate.habit,
                     schedule: aggregate.schedule,
                     date: cursor,
-                    pausePeriods: pausePeriods.where(
-                      (pause) => pause.habitId == aggregate.habit.id,
-                    ),
+                    pausePeriods:
+                        pausesByHabit[aggregate.habit.id] ??
+                        const <HabitPausePeriod>[],
                     weekStartWeekday: _weekStart(weekStart),
                   )
                   .isDue;
@@ -134,24 +139,28 @@ final class StreakService {
     required WeekStart weekStart,
   }) {
     final schedule = aggregate.schedule;
+    final habitEntries = entries
+        .where((entry) => entry.habitId == aggregate.habit.id)
+        .toList(growable: false);
+    final habitPauses = pausePeriods
+        .where((pause) => pause.habitId == aggregate.habit.id)
+        .toList(growable: false);
     var period = _periodContaining(today, schedule.period!, weekStart);
     var streak = 0;
     var isCurrent = true;
     while (!period.$2.isBefore(aggregate.habit.startDate)) {
-      final entirelyPaused = _everyDate(period.$1, period.$2).every(
-        (date) => pausePeriods
-            .where((pause) => pause.habitId == aggregate.habit.id)
-            .any((pause) => pause.contains(date)),
-      );
+      final entirelyPaused = _everyDate(
+        period.$1,
+        period.$2,
+      ).every((date) => habitPauses.any((pause) => pause.contains(date)));
       if (entirelyPaused) {
         period = _previousPeriod(period.$1, schedule.period!, weekStart);
         isCurrent = false;
         continue;
       }
-      final completed = entries
+      final completed = habitEntries
           .where(
             (entry) =>
-                entry.habitId == aggregate.habit.id &&
                 entry.status == HabitEntryStatus.completed &&
                 !entry.logicalDate.isBefore(period.$1) &&
                 !entry.logicalDate.isAfter(period.$2),

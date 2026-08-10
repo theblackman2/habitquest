@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/app.dart';
+import 'package:habitquest/app/application.dart';
 import 'package:habitquest/app/router.dart';
 import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/app/theme/theme_controller.dart';
 import 'package:habitquest/core/database/reference_data_seeder.dart';
+import 'package:habitquest/features/widgets/application/widget_sync_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -26,6 +28,8 @@ void main() {
       ProviderScope(
         overrides: [
           referenceDataInitializationProvider.overrideWith((ref) async {}),
+          pendingWidgetSyncCountProvider.overrideWith((ref) => Stream.value(0)),
+          appInitializerProvider.overrideWithValue(_NoopInitializer()),
           appRouterProvider.overrideWith((ref) {
             final router = createAppRouter();
             ref.onDispose(router.dispose);
@@ -38,7 +42,9 @@ void main() {
         child: const HabitQuestApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump();
 
     final context = tester.element(find.text('Today').first);
     expect(Theme.of(context).brightness, Brightness.dark);
@@ -69,6 +75,11 @@ void main() {
     expect(repository.savedSettings, updated);
     expect(container.read(themeControllerProvider).value, updated);
   });
+}
+
+final class _NoopInitializer implements AppInitializer {
+  @override
+  Future<void> initialize() async {}
 }
 
 final class _MemoryThemeRepository implements ThemeSettingsRepository {

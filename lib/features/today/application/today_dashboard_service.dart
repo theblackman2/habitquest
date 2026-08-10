@@ -109,18 +109,19 @@ final class TodayDashboardService {
     Iterable<HabitPausePeriod>? allPausePeriods,
   }) {
     final activeHabits = habits.toList();
-    final historyEntries = streakEntries ?? entries;
-    final historyPauses = allPausePeriods ?? pausePeriods;
+    final currentEntries = entries.toList(growable: false);
+    final currentPauses = pausePeriods.toList(growable: false);
+    final entriesByHabit = _groupByHabit(currentEntries);
+    final pausesByHabit = _groupPausesByHabit(currentPauses);
+    final historyEntries = _groupByHabit(streakEntries ?? currentEntries);
+    final historyPauses = _groupPausesByHabit(allPausePeriods ?? currentPauses);
     final sections = {
       for (final section in TodaySection.values) section: <TodayHabitItem>[],
     };
     for (final aggregate in activeHabits) {
-      final habitEntries = entries.where(
-        (entry) => entry.habitId == aggregate.habit.id,
-      );
-      final habitPauses = pausePeriods.where(
-        (pause) => pause.habitId == aggregate.habit.id,
-      );
+      final habitId = aggregate.habit.id;
+      final habitEntries = entriesByHabit[habitId] ?? const <HabitEntry>[];
+      final habitPauses = pausesByHabit[habitId] ?? const <HabitPausePeriod>[];
       final todayEntry = habitEntries
           .where((entry) => entry.logicalDate == date)
           .firstOrNull;
@@ -145,8 +146,8 @@ final class TodayDashboardService {
           streak: _streakService.habitStreak(
             aggregate: aggregate,
             today: date,
-            entries: historyEntries,
-            pausePeriods: historyPauses,
+            entries: historyEntries[habitId] ?? const <HabitEntry>[],
+            pausePeriods: historyPauses[habitId] ?? const <HabitPausePeriod>[],
             weekStart: weekStart,
           ),
         ),
@@ -158,11 +159,29 @@ final class TodayDashboardService {
       perfectDayStreak: _streakService.perfectDayStreak(
         habits: activeHabits,
         today: date,
-        entries: historyEntries,
-        pausePeriods: historyPauses,
+        entries: historyEntries.values.expand((values) => values),
+        pausePeriods: historyPauses.values.expand((values) => values),
         weekStart: weekStart,
       ),
     );
+  }
+
+  Map<String, List<HabitEntry>> _groupByHabit(Iterable<HabitEntry> entries) {
+    final grouped = <String, List<HabitEntry>>{};
+    for (final entry in entries) {
+      (grouped[entry.habitId] ??= []).add(entry);
+    }
+    return grouped;
+  }
+
+  Map<String, List<HabitPausePeriod>> _groupPausesByHabit(
+    Iterable<HabitPausePeriod> pauses,
+  ) {
+    final grouped = <String, List<HabitPausePeriod>>{};
+    for (final pause in pauses) {
+      (grouped[pause.habitId] ??= []).add(pause);
+    }
+    return grouped;
   }
 
   TodaySection _sectionFor(int? minuteOfDay) {
