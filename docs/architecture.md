@@ -197,6 +197,10 @@ database back to its pre-import contents.
 Committed `.habitquest` fixtures cover valid v1, checksum-corrupt v1, and
 unsupported future v2 archives. `tool/generate_backup_fixtures.dart` rebuilds
 them from the production schema contracts so compatibility tests stay explicit.
+Badge share cards render from an intentionally narrow DTO containing only a
+localized badge title/description, rarity, and level. A repaint-boundary
+renderer produces PNG bytes; habit names, notes, dates, IDs, and user data are
+not accepted by the card contract.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
