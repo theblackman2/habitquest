@@ -932,6 +932,78 @@ abstract class AppLocalizations {
   /// **'Open'**
   String get notificationActionOpen;
 
+  /// No description provided for @allowNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get allowNotifications;
+
+  /// No description provided for @notificationPermissionGrantedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications enabled'**
+  String get notificationPermissionGrantedTitle;
+
+  /// No description provided for @notificationPermissionGrantedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'HabitQuest can deliver the reminders you choose.'**
+  String get notificationPermissionGrantedDescription;
+
+  /// No description provided for @notificationPermissionDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get notificationPermissionDeniedTitle;
+
+  /// No description provided for @notificationPermissionDeniedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable notifications in device settings to receive your scheduled reminders.'**
+  String get notificationPermissionDeniedDescription;
+
+  /// No description provided for @openDeviceSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open device settings'**
+  String get openDeviceSettings;
+
+  /// No description provided for @notificationPermissionUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications unavailable'**
+  String get notificationPermissionUnavailableTitle;
+
+  /// No description provided for @notificationPermissionUnavailableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification controls are not available on this device, but habit tracking still works.'**
+  String get notificationPermissionUnavailableDescription;
+
+  /// No description provided for @dailyReminderNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your HabitQuest awaits'**
+  String get dailyReminderNotificationTitle;
+
+  /// No description provided for @dailyReminderNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check today’s habits and keep your quest moving.'**
+  String get dailyReminderNotificationBody;
+
+  /// No description provided for @reminderChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit reminders'**
+  String get reminderChannelName;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders scheduled by you in HabitQuest'**
+  String get reminderChannelDescription;
+
   /// No description provided for @notNow.
   ///
   /// In en, this message translates to:

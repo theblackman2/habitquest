@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/notifications/application/notification_action_coordinator.dart';
+import '../features/notifications/application/daily_reminder_sync_service.dart';
 import '../features/notifications/application/notification_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'application.dart';
@@ -37,6 +38,9 @@ class HabitQuestApp extends ConsumerWidget {
         }());
       });
     });
+    if (initialization.hasValue) {
+      ref.watch(dailyReminderSyncProvider);
+    }
     final lightTheme = buildAppTheme(
       brightness: Brightness.light,
       accent: themeSettings.accent,

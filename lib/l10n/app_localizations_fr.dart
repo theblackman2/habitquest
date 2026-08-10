@@ -505,6 +505,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notificationActionOpen => 'Ouvrir';
 
   @override
+  String get allowNotifications => 'Autoriser les notifications';
+
+  @override
+  String get notificationPermissionGrantedTitle => 'Notifications activées';
+
+  @override
+  String get notificationPermissionGrantedDescription =>
+      'HabitQuest peut envoyer les rappels que vous choisissez.';
+
+  @override
+  String get notificationPermissionDeniedTitle => 'Notifications désactivées';
+
+  @override
+  String get notificationPermissionDeniedDescription =>
+      'Activez les notifications dans les réglages de l’appareil pour recevoir vos rappels programmés.';
+
+  @override
+  String get openDeviceSettings => 'Ouvrir les réglages de l’appareil';
+
+  @override
+  String get notificationPermissionUnavailableTitle =>
+      'Notifications indisponibles';
+
+  @override
+  String get notificationPermissionUnavailableDescription =>
+      'Les contrôles de notification ne sont pas disponibles sur cet appareil, mais le suivi des habitudes fonctionne toujours.';
+
+  @override
+  String get dailyReminderNotificationTitle =>
+      'Votre quête HabitQuest vous attend';
+
+  @override
+  String get dailyReminderNotificationBody =>
+      'Consultez les habitudes du jour et poursuivez votre quête.';
+
+  @override
+  String get reminderChannelName => 'Rappels d’habitudes';
+
+  @override
+  String get reminderChannelDescription =>
+      'Rappels que vous programmez dans HabitQuest';
+
+  @override
   String get notNow => 'Pas maintenant';
 
   @override

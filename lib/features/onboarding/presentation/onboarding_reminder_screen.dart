@@ -5,6 +5,7 @@ import '../../../app/theme/design_tokens.dart';
 import '../../../core/presentation/components/hq_button.dart';
 import '../../../core/presentation/components/hq_card.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../notifications/presentation/notification_permission_panel.dart';
 import '../../settings/application/habit_preferences_controller.dart';
 
 class OnboardingReminderScreen extends ConsumerWidget {
@@ -78,32 +79,7 @@ class OnboardingReminderScreen extends ConsumerWidget {
               ),
             ),
             SizedBox(height: context.spacing.lg),
-            HqCard(
-              backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.privacy_tip_outlined,
-                    color: Theme.of(context).colorScheme.onSecondaryContainer,
-                  ),
-                  SizedBox(width: context.spacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          strings.notificationPermissionTitle,
-                          style: Theme.of(context).textTheme.titleSmall,
-                        ),
-                        SizedBox(height: context.spacing.xs),
-                        Text(strings.notificationPermissionEducation),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            const NotificationPermissionPanel(),
             SizedBox(height: context.spacing.xl),
             HqButton(
               label: strings.continueAction,

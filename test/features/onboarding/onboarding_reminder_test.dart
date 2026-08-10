@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/features/onboarding/presentation/onboarding_reminder_screen.dart';
+import 'package:habitquest/features/notifications/application/notification_permission_controller.dart';
+import 'package:habitquest/features/notifications/domain/notification_permission_service.dart';
 import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
 
@@ -17,6 +19,9 @@ void main() {
         ProviderScope(
           overrides: [
             habitPreferencesRepositoryProvider.overrideWithValue(repository),
+            notificationPermissionServiceProvider.overrideWithValue(
+              _PermissionService(),
+            ),
           ],
           child: _testApp(
             OnboardingReminderScreen(onContinue: () => continued = true),
@@ -64,6 +69,19 @@ void main() {
     expect(repository.saved?.weekStart, WeekStart.sunday);
     expect(repository.saved?.dailyReminderMinuteOfDay, 450);
   });
+}
+
+final class _PermissionService implements NotificationPermissionService {
+  @override
+  Future<NotificationPermissionStatus> status() async =>
+      NotificationPermissionStatus.notRequested;
+
+  @override
+  Future<NotificationPermissionStatus> request() async =>
+      NotificationPermissionStatus.granted;
+
+  @override
+  Future<bool> openSettings() async => true;
 }
 
 Widget _testApp(Widget child) {

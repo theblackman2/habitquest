@@ -145,6 +145,11 @@ Reminder payloads are versioned JSON envelopes, and localized native actions
 flow through a single coordinator. Complete uses the habit's local logical date,
 snooze creates a one-off replacement, and open routes through GoRouter. Unknown
 or stale action payloads fail closed without mutating habit data.
+Notification permission is requested only from an explicit user action. A
+persisted request marker distinguishes first-run education from denial, and the
+permission controller refreshes after returning from device settings. The daily
+summary synchronizer schedules only when both the preference and OS permission
+are enabled; otherwise it cancels the stable native notification identifier.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

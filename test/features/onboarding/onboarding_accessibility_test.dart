@@ -94,7 +94,11 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Paramètres'), findsOneWidget);
-      await tester.fling(find.byType(ListView), const Offset(0, -1600), 1200);
+      await tester.scrollUntilVisible(
+        find.text('7 derniers jours'),
+        400,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.pumpAndSettle();
       expect(find.text('7 derniers jours'), findsOneWidget);
       expect(tester.takeException(), isNull);

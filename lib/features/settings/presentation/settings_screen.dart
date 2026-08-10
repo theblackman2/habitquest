@@ -8,6 +8,7 @@ import '../../../app/theme/design_tokens.dart';
 import '../../../app/theme/theme_controller.dart';
 import '../../../core/presentation/components/hq_card.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../notifications/presentation/notification_permission_panel.dart';
 import '../application/habit_preferences_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -237,6 +238,8 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            SizedBox(height: context.spacing.lg),
+            const NotificationPermissionPanel(),
             SizedBox(height: context.spacing.lg),
             HqCard(
               backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
