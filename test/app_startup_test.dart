@@ -15,6 +15,7 @@ void main() {
       ProviderScope(
         overrides: [
           referenceDataInitializationProvider.overrideWith((ref) async {}),
+          appInitializerProvider.overrideWithValue(_RecordingInitializer()),
         ],
         child: const HabitQuestApp(),
       ),

@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/database/reference_data_seeder.dart';
 import '../features/settings/application/habit_preferences_controller.dart';
+import '../features/notifications/application/notification_providers.dart';
+import '../features/notifications/domain/notification_scheduler.dart';
 import 'localization/locale_controller.dart';
 import 'theme/theme_controller.dart';
 
@@ -11,14 +13,16 @@ abstract interface class AppInitializer {
 }
 
 final class DefaultAppInitializer implements AppInitializer {
-  const DefaultAppInitializer();
+  const DefaultAppInitializer(this.notifications);
+
+  final NotificationScheduler notifications;
 
   @override
-  Future<void> initialize() async {}
+  Future<void> initialize() => notifications.initialize();
 }
 
 final appInitializerProvider = Provider<AppInitializer>(
-  (ref) => const DefaultAppInitializer(),
+  (ref) => DefaultAppInitializer(ref.watch(notificationSchedulerProvider)),
 );
 
 final appInitializationProvider = FutureProvider<void>((ref) async {

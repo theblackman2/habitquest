@@ -135,6 +135,13 @@ habit/date index instead of filtering the global entry stream. Timeline pages
 load twenty rows at a time through keyed Riverpod futures, which reuse cached
 pages and keep rendering work bounded.
 
+Local notification scheduling resolves an IANA timezone before computing the
+next wall-clock occurrence, stores the resulting UTC instant only for delivery,
+and asks the native plugin to repeat by local time. Android uses inexact
+allow-while-idle alarms, avoiding exact-alarm permission for ordinary reminders;
+boot receivers restore schedules after reboot or app replacement. Permission
+prompts remain disabled during initialization and are handled by explicit UI.
+
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
 unapproved metadata, and become a no-op in release builds. Versioned reference

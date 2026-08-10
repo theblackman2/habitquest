@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/app.dart';
+import 'package:habitquest/app/application.dart';
 import 'package:habitquest/app/localization/locale_controller.dart';
 import 'package:habitquest/app/router.dart';
 import 'package:habitquest/core/database/reference_data_seeder.dart';
@@ -20,6 +21,7 @@ void main() {
       ProviderScope(
         overrides: [
           referenceDataInitializationProvider.overrideWith((ref) async {}),
+          appInitializerProvider.overrideWithValue(_NoopInitializer()),
           appRouterProvider.overrideWith((ref) {
             final router = createAppRouter();
             ref.onDispose(router.dispose);
@@ -56,6 +58,11 @@ void main() {
     expect(repository.savedLocale, const Locale('fr'));
     expect(container.read(localeControllerProvider).value, const Locale('fr'));
   });
+}
+
+final class _NoopInitializer implements AppInitializer {
+  @override
+  Future<void> initialize() async {}
 }
 
 final class _MemoryLocaleRepository implements LocaleRepository {
