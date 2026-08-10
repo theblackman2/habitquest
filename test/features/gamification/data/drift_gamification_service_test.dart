@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/core/database/app_database.dart';
 import 'package:habitquest/features/gamification/data/drift_gamification_service.dart';
+import 'package:habitquest/features/gamification/domain/level_progress.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
 
 void main() {
@@ -62,4 +65,31 @@ void main() {
       hasLength(3),
     );
   });
+
+  test('calculates cumulative level boundaries and titles', () {
+    final calculator = const LevelCalculator();
+
+    expect(calculator.calculate(0).level, 1);
+    expect(calculator.calculate(99).fraction, closeTo(0.99, 0.0001));
+    final levelTwo = calculator.calculate(100);
+    expect(levelTwo.level, 2);
+    expect(levelTwo.title, LevelTitle.explorer);
+    expect(levelTwo.experienceInLevel, 0);
+    expect(levelTwo.experienceForNextLevel, 283);
+
+    final levelThree = calculator.calculate(383);
+    expect(levelThree.level, 3);
+    expect(levelThree.title, LevelTitle.builder);
+    expect(calculator.calculate(_thresholdFor(5)).title, LevelTitle.champion);
+    expect(calculator.calculate(_thresholdFor(10)).title, LevelTitle.master);
+    expect(calculator.calculate(_thresholdFor(20)).title, LevelTitle.legend);
+  });
+}
+
+int _thresholdFor(int level) {
+  var total = 0;
+  for (var current = 1; current < level; current++) {
+    total += (100 * math.pow(current, 1.5)).round();
+  }
+  return total;
 }

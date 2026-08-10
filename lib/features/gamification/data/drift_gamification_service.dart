@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import '../../../core/database/app_database.dart' as db;
 import '../../habits/domain/habit_models.dart';
 import '../domain/gamification_service.dart';
+import '../domain/level_progress.dart';
 
 final class DriftGamificationService implements GamificationService {
   const DriftGamificationService(this.database);
@@ -54,5 +55,10 @@ final class DriftGamificationService implements GamificationService {
     final query = database.selectOnly(database.experienceTransactions)
       ..addColumns([amount]);
     return query.watchSingle().map((row) => row.read(amount) ?? 0);
+  }
+
+  @override
+  LevelProgress calculateLevel(int totalExperience) {
+    return const LevelCalculator().calculate(totalExperience);
   }
 }

@@ -308,6 +308,60 @@ abstract class AppLocalizations {
   /// **'Experience progress'**
   String get experienceProgress;
 
+  /// No description provided for @levelSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} — {title}'**
+  String levelSummary(int level, String title);
+
+  /// No description provided for @levelXpProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {required} XP'**
+  String levelXpProgress(String current, String required);
+
+  /// No description provided for @levelBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get levelBeginner;
+
+  /// No description provided for @levelExplorer.
+  ///
+  /// In en, this message translates to:
+  /// **'Explorer'**
+  String get levelExplorer;
+
+  /// No description provided for @levelBuilder.
+  ///
+  /// In en, this message translates to:
+  /// **'Builder'**
+  String get levelBuilder;
+
+  /// No description provided for @levelAchiever.
+  ///
+  /// In en, this message translates to:
+  /// **'Achiever'**
+  String get levelAchiever;
+
+  /// No description provided for @levelChampion.
+  ///
+  /// In en, this message translates to:
+  /// **'Champion'**
+  String get levelChampion;
+
+  /// No description provided for @levelMaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Master'**
+  String get levelMaster;
+
+  /// No description provided for @levelLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend'**
+  String get levelLegend;
+
   /// No description provided for @xpHabitCompletion.
   ///
   /// In en, this message translates to:

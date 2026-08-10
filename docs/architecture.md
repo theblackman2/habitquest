@@ -66,6 +66,10 @@ Habit completion awards use `GamificationService` and stable source keys. Easy,
 medium, and hard completions award 10, 20, and 30 XP respectively; the unique
 source key makes retries idempotent. Entry, XP, and widget-refresh writes share
 the same Drift transaction so a failure rolls back the entire completion.
+Levels use a 100 XP internal base and cumulative rounded thresholds from
+`baseXP × level^1.5`. The calculator and localized title milestones are domain
+logic; the Today card only animates the resulting in-level fraction and honors
+the shared reduced-motion duration.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

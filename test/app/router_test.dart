@@ -6,6 +6,8 @@ import 'package:habitquest/app/router.dart';
 import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/features/habits/application/habit_services.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
+import 'package:habitquest/features/gamification/application/gamification_providers.dart';
+import 'package:habitquest/features/gamification/domain/level_progress.dart';
 import 'package:habitquest/features/today/application/today_dashboard_service.dart';
 import 'package:habitquest/features/today/domain/today_dashboard.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
@@ -64,6 +66,17 @@ Widget _testApplication(GoRouter router) {
               for (final section in TodaySection.values)
                 section: <TodayHabitItem>[],
             },
+          ),
+        ),
+      ),
+      levelProgressProvider.overrideWithValue(
+        const AsyncData(
+          LevelProgress(
+            totalExperience: 0,
+            level: 1,
+            title: LevelTitle.beginner,
+            experienceInLevel: 0,
+            experienceForNextLevel: 100,
           ),
         ),
       ),

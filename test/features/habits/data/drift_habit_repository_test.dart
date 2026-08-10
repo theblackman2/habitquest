@@ -4,6 +4,7 @@ import 'package:habitquest/core/database/app_database.dart';
 import 'package:habitquest/features/habits/data/drift_habit_repository.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart' as domain;
 import 'package:habitquest/features/gamification/domain/gamification_service.dart';
+import 'package:habitquest/features/gamification/domain/level_progress.dart';
 
 void main() {
   late AppDatabase database;
@@ -292,6 +293,10 @@ void main() {
 }
 
 final class _FailingGamificationService implements GamificationService {
+  @override
+  LevelProgress calculateLevel(int totalExperience) =>
+      const LevelCalculator().calculate(totalExperience);
+
   @override
   Future<int> awardHabitCompletion({
     required String habitId,

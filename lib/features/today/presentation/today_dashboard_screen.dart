@@ -7,9 +7,11 @@ import '../../../l10n/app_localizations.dart';
 import '../../habits/application/habit_services.dart';
 import '../../habits/domain/habit_models.dart';
 import '../../habits/presentation/numeric_habit_form_screen.dart';
+import '../../gamification/application/gamification_providers.dart';
 import '../application/today_dashboard_service.dart';
 import '../domain/today_dashboard.dart';
 import 'widgets/daily_completion_card.dart';
+import 'widgets/level_summary_card.dart';
 import 'widgets/today_habit_card.dart';
 
 class TodayDashboardScreen extends ConsumerStatefulWidget {
@@ -108,6 +110,7 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
     final strings = AppLocalizations.of(context);
     final localNow = ref.watch(currentLocalDateTimeProvider);
     final dashboard = ref.watch(todayDashboardProvider);
+    final level = ref.watch(levelProgressProvider);
     return Scaffold(
       appBar: AppBar(title: Text(strings.today)),
       body: SafeArea(
@@ -133,6 +136,12 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
+              ),
+              SizedBox(height: context.spacing.xl),
+              level.when(
+                data: (progress) => LevelSummaryCard(progress: progress),
+                loading: () => const LinearProgressIndicator(),
+                error: (error, stackTrace) => const SizedBox.shrink(),
               ),
               SizedBox(height: context.spacing.xl),
               if (!value.isEmpty) ...[

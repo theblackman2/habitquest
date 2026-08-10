@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/features/habits/application/habit_services.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
+import 'package:habitquest/features/gamification/application/gamification_providers.dart';
+import 'package:habitquest/features/gamification/domain/level_progress.dart';
 import 'package:habitquest/features/today/application/today_dashboard_service.dart';
 import 'package:habitquest/features/today/domain/today_dashboard.dart';
 import 'package:habitquest/features/today/presentation/today_dashboard_screen.dart';
@@ -230,6 +232,17 @@ Future<void> _pumpDashboard(
           DateTime(2026, 8, 10, 9),
         ),
         todayDashboardProvider.overrideWithValue(AsyncData(dashboard)),
+        levelProgressProvider.overrideWithValue(
+          const AsyncData(
+            LevelProgress(
+              totalExperience: 0,
+              level: 1,
+              title: LevelTitle.beginner,
+              experienceInLevel: 0,
+              experienceForNextLevel: 100,
+            ),
+          ),
+        ),
         if (completion != null)
           completionServiceProvider.overrideWithValue(completion),
       ],

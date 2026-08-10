@@ -1,4 +1,5 @@
 import '../../habits/domain/habit_models.dart';
+import 'level_progress.dart';
 
 abstract interface class GamificationService {
   Future<int> awardHabitCompletion({
@@ -9,4 +10,6 @@ abstract interface class GamificationService {
   });
 
   Stream<int> watchTotalExperience();
+
+  LevelProgress calculateLevel(int totalExperience);
 }

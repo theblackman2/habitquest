@@ -124,6 +124,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get experienceProgress => 'Progression de l’expérience';
 
   @override
+  String levelSummary(int level, String title) {
+    return 'Niveau $level — $title';
+  }
+
+  @override
+  String levelXpProgress(String current, String required) {
+    return '$current / $required XP';
+  }
+
+  @override
+  String get levelBeginner => 'Débutant';
+
+  @override
+  String get levelExplorer => 'Explorateur';
+
+  @override
+  String get levelBuilder => 'Bâtisseur';
+
+  @override
+  String get levelAchiever => 'Performeur';
+
+  @override
+  String get levelChampion => 'Champion';
+
+  @override
+  String get levelMaster => 'Maître';
+
+  @override
+  String get levelLegend => 'Légende';
+
+  @override
   String get xpHabitCompletion => 'Habitude terminée';
 
   @override
