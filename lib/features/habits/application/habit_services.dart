@@ -15,6 +15,10 @@ final activeHabitsProvider = StreamProvider<List<HabitAggregate>>(
   (ref) => ref.watch(habitRepositoryProvider).watchActive(),
 );
 
+final allHabitsProvider = StreamProvider<List<HabitAggregate>>(
+  (ref) => ref.watch(habitRepositoryProvider).watchAll(),
+);
+
 final habitByIdProvider = FutureProvider.family<HabitAggregate?, String>(
   (ref, habitId) => ref.watch(habitRepositoryProvider).findById(habitId),
 );

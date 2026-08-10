@@ -553,4 +553,72 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get undoAction => 'Annuler';
+
+  @override
+  String get habitLibrary => 'Bibliothèque d\'habitudes';
+
+  @override
+  String get habitLibraryDescription =>
+      'Recherchez, filtrez et gérez toutes vos habitudes.';
+
+  @override
+  String get searchHabits => 'Rechercher des habitudes';
+
+  @override
+  String get allHabits => 'Tous les types';
+
+  @override
+  String get statusFilter => 'Statut';
+
+  @override
+  String get anyStatus => 'Tous les statuts';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusPaused => 'En pause';
+
+  @override
+  String get statusArchived => 'Archivée';
+
+  @override
+  String get statusDeleted => 'Supprimée';
+
+  @override
+  String get noHabitsFound => 'Aucune habitude trouvée';
+
+  @override
+  String get adjustHabitFilters =>
+      'Essayez une autre recherche ou un autre filtre.';
+
+  @override
+  String get trackingType => 'Type de suivi';
+
+  @override
+  String get habitStatus => 'Statut';
+
+  @override
+  String get scheduleLabel => 'Planification';
+
+  @override
+  String get scheduleDaily => 'Tous les jours';
+
+  @override
+  String get scheduleSelectedDays => 'Jours sélectionnés';
+
+  @override
+  String get scheduleWeekdays => 'Jours de semaine';
+
+  @override
+  String get scheduleWeekends => 'Week-ends';
+
+  @override
+  String get scheduleInterval => 'Tous les quelques jours';
+
+  @override
+  String get scheduleSpecificDates => 'Dates précises';
+
+  @override
+  String get schedulePeriodQuota => 'Objectif hebdomadaire ou mensuel';
 }

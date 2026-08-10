@@ -120,6 +120,8 @@ final class _TimedHabitRepository implements HabitRepository {
   @override
   Stream<List<HabitAggregate>> watchActive() => Stream.value([_aggregate()]);
   @override
+  Stream<List<HabitAggregate>> watchAll() => watchActive();
+  @override
   Future<void> save(HabitAggregate aggregate) async {}
   @override
   Future<HabitEntry> completeBinary({

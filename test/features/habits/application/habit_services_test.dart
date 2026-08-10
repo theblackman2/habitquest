@@ -343,4 +343,7 @@ final class _MemoryHabitRepository implements HabitRepository {
   Stream<List<HabitAggregate>> watchActive() {
     return Stream.value(saved == null ? [] : [saved!]);
   }
+
+  @override
+  Stream<List<HabitAggregate>> watchAll() => watchActive();
 }

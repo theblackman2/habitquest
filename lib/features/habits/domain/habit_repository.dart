@@ -13,6 +13,8 @@ final class HabitAggregate {
 abstract interface class HabitRepository {
   Stream<List<HabitAggregate>> watchActive();
 
+  Stream<List<HabitAggregate>> watchAll();
+
   Future<HabitAggregate?> findById(String habitId);
 
   Future<void> save(HabitAggregate aggregate);

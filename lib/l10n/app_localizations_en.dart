@@ -547,4 +547,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get undoAction => 'Undo';
+
+  @override
+  String get habitLibrary => 'Habit library';
+
+  @override
+  String get habitLibraryDescription =>
+      'Search, filter, and manage every habit.';
+
+  @override
+  String get searchHabits => 'Search habits';
+
+  @override
+  String get allHabits => 'All types';
+
+  @override
+  String get statusFilter => 'Status';
+
+  @override
+  String get anyStatus => 'Any status';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusPaused => 'Paused';
+
+  @override
+  String get statusArchived => 'Archived';
+
+  @override
+  String get statusDeleted => 'Deleted';
+
+  @override
+  String get noHabitsFound => 'No habits found';
+
+  @override
+  String get adjustHabitFilters => 'Try another search or filter.';
+
+  @override
+  String get trackingType => 'Tracking type';
+
+  @override
+  String get habitStatus => 'Status';
+
+  @override
+  String get scheduleLabel => 'Schedule';
+
+  @override
+  String get scheduleDaily => 'Every day';
+
+  @override
+  String get scheduleSelectedDays => 'Selected days';
+
+  @override
+  String get scheduleWeekdays => 'Weekdays';
+
+  @override
+  String get scheduleWeekends => 'Weekends';
+
+  @override
+  String get scheduleInterval => 'Every few days';
+
+  @override
+  String get scheduleSpecificDates => 'Specific dates';
+
+  @override
+  String get schedulePeriodQuota => 'Weekly or monthly goal';
 }

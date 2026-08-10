@@ -127,4 +127,7 @@ final class _EmptyHabitRepository implements HabitRepository {
 
   @override
   Stream<List<HabitAggregate>> watchActive() => Stream.value(const []);
+
+  @override
+  Stream<List<HabitAggregate>> watchAll() => Stream.value(const []);
 }

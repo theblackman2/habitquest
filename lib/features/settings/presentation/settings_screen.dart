@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/localization/locale_controller.dart';
 import '../../../app/theme/app_theme.dart';
@@ -28,6 +29,17 @@ class SettingsScreen extends ConsumerWidget {
         child: ListView(
           padding: EdgeInsets.all(context.spacing.lg),
           children: [
+            HqCard(
+              onTap: () => context.push('/habits'),
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.flag_outlined),
+                title: Text(strings.habitLibrary),
+                subtitle: Text(strings.habitLibraryDescription),
+                trailing: const Icon(Icons.chevron_right_rounded),
+              ),
+            ),
+            SizedBox(height: context.spacing.lg),
             _SettingsSection(
               title: strings.languageTitle,
               icon: Icons.translate_rounded,

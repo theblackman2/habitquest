@@ -183,6 +183,27 @@ void main() {
     expect(await repository.findEntry('habit-1', entry.logicalDate), isNull);
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(2));
   });
+
+  test(
+    'library stream includes archived habits and excludes deleted habits',
+    () async {
+      await repository.save(_aggregate());
+      await repository.setHabitStatus(
+        'habit-1',
+        domain.HabitStatus.archived,
+        DateTime.utc(2026, 8, 6),
+      );
+      final archived = await repository.watchAll().first;
+      expect(archived.single.habit.status, domain.HabitStatus.archived);
+
+      await repository.setHabitStatus(
+        'habit-1',
+        domain.HabitStatus.deleted,
+        DateTime.utc(2026, 8, 7),
+      );
+      expect(await repository.watchAll().first, isEmpty);
+    },
+  );
 }
 
 domain.HabitAggregate _aggregate() {

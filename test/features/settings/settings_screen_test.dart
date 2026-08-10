@@ -66,10 +66,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Settings'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('historical-editing-window')),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Last 7 days'), findsOneWidget);
 
-    await tester.fling(find.byType(ListView), const Offset(0, -900), 1200);
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Last 7 days'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Do not allow').last);

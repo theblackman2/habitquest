@@ -1117,6 +1117,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get undoAction;
+
+  /// No description provided for @habitLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit library'**
+  String get habitLibrary;
+
+  /// No description provided for @habitLibraryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, filter, and manage every habit.'**
+  String get habitLibraryDescription;
+
+  /// No description provided for @searchHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Search habits'**
+  String get searchHabits;
+
+  /// No description provided for @allHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get allHabits;
+
+  /// No description provided for @statusFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusFilter;
+
+  /// No description provided for @anyStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Any status'**
+  String get anyStatus;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @statusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get statusPaused;
+
+  /// No description provided for @statusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get statusArchived;
+
+  /// No description provided for @statusDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get statusDeleted;
+
+  /// No description provided for @noHabitsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits found'**
+  String get noHabitsFound;
+
+  /// No description provided for @adjustHabitFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another search or filter.'**
+  String get adjustHabitFilters;
+
+  /// No description provided for @trackingType.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking type'**
+  String get trackingType;
+
+  /// No description provided for @habitStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get habitStatus;
+
+  /// No description provided for @scheduleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get scheduleLabel;
+
+  /// No description provided for @scheduleDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get scheduleDaily;
+
+  /// No description provided for @scheduleSelectedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected days'**
+  String get scheduleSelectedDays;
+
+  /// No description provided for @scheduleWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays'**
+  String get scheduleWeekdays;
+
+  /// No description provided for @scheduleWeekends.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekends'**
+  String get scheduleWeekends;
+
+  /// No description provided for @scheduleInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Every few days'**
+  String get scheduleInterval;
+
+  /// No description provided for @scheduleSpecificDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Specific dates'**
+  String get scheduleSpecificDates;
+
+  /// No description provided for @schedulePeriodQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly or monthly goal'**
+  String get schedulePeriodQuota;
 }
 
 class _AppLocalizationsDelegate

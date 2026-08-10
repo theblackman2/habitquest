@@ -14,6 +14,7 @@ List<RouteBase> get $appRoutes => [
   $onboardingFirstHabitRoute,
   $appShellRoute,
   $habitRoute,
+  $habitsRoute,
   $completeHabitRoute,
   $questRoute,
   $errorRoute,
@@ -313,6 +314,13 @@ RouteBase get $habitRoute => GoRouteData.$route(
   path: '/habit/:habitId',
   hasOverriddenOnExit: false,
   factory: $HabitRoute._fromState,
+  routes: [
+    GoRouteData.$route(
+      path: 'edit',
+      hasOverriddenOnExit: false,
+      factory: $EditHabitRoute._fromState,
+    ),
+  ],
 );
 
 mixin $HabitRoute on GoRouteData {
@@ -324,6 +332,57 @@ mixin $HabitRoute on GoRouteData {
   @override
   String get location =>
       GoRouteData.$location('/habit/${Uri.encodeComponent(_self.habitId)}');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $EditHabitRoute on GoRouteData {
+  static EditHabitRoute _fromState(GoRouterState state) =>
+      EditHabitRoute(habitId: state.pathParameters['habitId']!);
+
+  EditHabitRoute get _self => this as EditHabitRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/habit/${Uri.encodeComponent(_self.habitId)}/edit',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $habitsRoute => GoRouteData.$route(
+  path: '/habits',
+  hasOverriddenOnExit: false,
+  factory: $HabitsRoute._fromState,
+);
+
+mixin $HabitsRoute on GoRouteData {
+  static HabitsRoute _fromState(GoRouterState state) => const HabitsRoute();
+
+  @override
+  String get location => GoRouteData.$location('/habits');
 
   @override
   void go(BuildContext context) => context.go(location);

@@ -29,6 +29,24 @@ final class DriftHabitRepository implements domain.HabitRepository {
   }
 
   @override
+  Stream<List<domain.HabitAggregate>> watchAll() {
+    final query = database.select(database.habits)
+      ..where((row) => row.status.isNotValue(domain.HabitStatus.deleted.name))
+      ..orderBy([(row) => OrderingTerm.asc(row.name)]);
+    return query.watch().asyncMap((rows) async {
+      final values = <domain.HabitAggregate>[];
+      for (final row in rows) {
+        final habit = _mapHabit(row);
+        final schedule = await _loadSchedule(habit);
+        if (schedule != null) {
+          values.add(domain.HabitAggregate(habit: habit, schedule: schedule));
+        }
+      }
+      return values;
+    });
+  }
+
+  @override
   Future<domain.HabitAggregate?> findById(String habitId) async {
     final row = await (database.select(
       database.habits,

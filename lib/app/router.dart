@@ -7,6 +7,8 @@ import '../features/foundation/presentation/component_gallery_screen.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
 import '../features/habits/presentation/binary_habit_form_screen.dart';
 import '../features/habits/presentation/create_habit_screen.dart';
+import '../features/habits/presentation/habit_details_screen.dart';
+import '../features/habits/presentation/habit_library_screen.dart';
 import '../features/onboarding/presentation/onboarding_intro_flow.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
 import '../features/onboarding/presentation/onboarding_first_habit_screen.dart';
@@ -223,9 +225,26 @@ class ProfileRoute extends GoRouteData with $ProfileRoute {
   }
 }
 
-@TypedGoRoute<HabitRoute>(path: '/habit/:habitId')
+@TypedGoRoute<HabitRoute>(
+  path: '/habit/:habitId',
+  routes: [TypedGoRoute<EditHabitRoute>(path: 'edit')],
+)
 class HabitRoute extends GoRouteData with $HabitRoute {
   const HabitRoute({required this.habitId});
+
+  final String habitId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return HabitDetailsScreen(
+      habitId: habitId,
+      onEdit: () => EditHabitRoute(habitId: habitId).push(context),
+    );
+  }
+}
+
+class EditHabitRoute extends GoRouteData with $EditHabitRoute {
+  const EditHabitRoute({required this.habitId});
 
   final String habitId;
 
@@ -234,6 +253,18 @@ class HabitRoute extends GoRouteData with $HabitRoute {
     return HabitEditorScreen(
       habitId: habitId,
       onSaved: () => const TodayRoute().go(context),
+    );
+  }
+}
+
+@TypedGoRoute<HabitsRoute>(path: '/habits')
+class HabitsRoute extends GoRouteData with $HabitsRoute {
+  const HabitsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return HabitLibraryScreen(
+      onOpenHabit: (habitId) => HabitRoute(habitId: habitId).push(context),
     );
   }
 }
