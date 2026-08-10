@@ -174,6 +174,44 @@ void main() {
 
     expect(find.text('1,5 sur 8 verres'), findsOneWidget);
   });
+
+  testWidgets('presents proportional daily completion accessibly', (
+    tester,
+  ) async {
+    final instant = DateTime.utc(2026, 8, 10, 9);
+    await _pumpDashboard(
+      tester,
+      dashboard: _dashboardWith(
+        _aggregate(
+          type: HabitType.numeric,
+          name: 'Water',
+          targetValue: 8,
+          unit: 'glasses',
+        ),
+        entry: HabitEntry(
+          id: 'entry-1',
+          habitId: 'habit-1',
+          logicalDate: LocalDate(2026, 8, 10),
+          status: HabitEntryStatus.partial,
+          numericValue: 4,
+          createdAt: instant,
+          updatedAt: instant,
+        ),
+      ),
+    );
+
+    expect(find.text('50%'), findsOneWidget);
+    expect(find.text('0 of 1 habits completed'), findsOneWidget);
+    expect(find.text("You're almost there!"), findsNothing);
+    expect(find.text('Good start — keep your quest moving.'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics && widget.properties.label == '50% complete',
+      ),
+      findsOneWidget,
+    );
+  });
 }
 
 Future<void> _pumpDashboard(

@@ -66,6 +66,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dailyProgress => 'Progression du jour';
 
   @override
+  String dailyHabitsCompleted(int completed, int total) {
+    return '$completed habitudes terminées sur $total';
+  }
+
+  @override
+  String dailyCompletionPercent(int percent) {
+    return '$percent % terminé';
+  }
+
+  @override
+  String get dailyProgressStart =>
+      'Chaque pas compte. Commencez quand vous êtes prêt.';
+
+  @override
+  String get dailyProgressKeepGoing => 'Bon début — poursuivez votre quête.';
+
+  @override
+  String get dailyProgressAlmostThere => 'Vous y êtes presque !';
+
+  @override
+  String get dailyProgressPerfect =>
+      'Journée parfaite — toutes les quêtes sont terminées !';
+
+  @override
   String habitNumericProgress(String value, String target, String unit) {
     return '$value sur $target $unit';
   }

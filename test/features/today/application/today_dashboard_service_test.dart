@@ -6,7 +6,7 @@ import 'package:habitquest/features/today/domain/today_dashboard.dart';
 
 void main() {
   test('groups due habits and excludes pauses and satisfied quotas', () {
-    final date = LocalDate(2026, 8, 10);
+    final date = LocalDate(2026, 8, 12);
     final morning = _aggregate(
       id: 'morning',
       schedule: (habitId) => HabitSchedule.daily(
@@ -34,7 +34,7 @@ void main() {
         period: SchedulePeriod.week,
       ),
     );
-    final instant = DateTime.utc(2026, 8, 10, 8);
+    final instant = DateTime.utc(2026, 8, 11, 8);
 
     final dashboard = TodayDashboardService().build(
       date: date,
@@ -43,7 +43,7 @@ void main() {
         HabitEntry(
           id: 'quota-entry',
           habitId: 'quota',
-          logicalDate: date,
+          logicalDate: date.addDays(-1),
           status: HabitEntryStatus.completed,
           completedAt: instant,
           createdAt: instant,
@@ -93,20 +93,130 @@ void main() {
       'quota',
     );
   });
+
+  test('retains a period quota completed today for daily progress', () {
+    final date = LocalDate(2026, 8, 10);
+    final quota = _aggregate(
+      id: 'quota',
+      schedule: (habitId) => HabitSchedule.periodQuota(
+        id: 'schedule-quota',
+        habitId: habitId,
+        timezoneId: 'Africa/Kinshasa',
+        timesPerPeriod: 1,
+        period: SchedulePeriod.week,
+      ),
+    );
+    final instant = DateTime.utc(2026, 8, 10, 9);
+    final dashboard = TodayDashboardService().build(
+      date: date,
+      habits: [quota],
+      entries: [
+        HabitEntry(
+          id: 'entry-1',
+          habitId: 'quota',
+          logicalDate: date,
+          status: HabitEntryStatus.completed,
+          completedAt: instant,
+          createdAt: instant,
+          updatedAt: instant,
+        ),
+      ],
+      pausePeriods: const [],
+      weekStart: WeekStart.monday,
+    );
+
+    expect(dashboard.completion.completedHabits, 1);
+    expect(dashboard.completion.percentage, 100);
+  });
+
+  test('counts partial progress proportionally and excludes skips', () {
+    final instant = DateTime.utc(2026, 8, 10, 9);
+    final date = LocalDate(2026, 8, 10);
+    final completed = _aggregate(
+      id: 'completed',
+      schedule: _dailySchedule('completed'),
+    );
+    final numeric = _aggregate(
+      id: 'numeric',
+      type: HabitType.numeric,
+      targetValue: 8,
+      unit: 'glasses',
+      schedule: _dailySchedule('numeric'),
+    );
+    final skipped = _aggregate(
+      id: 'skipped',
+      schedule: _dailySchedule('skipped'),
+    );
+    final pending = _aggregate(
+      id: 'pending',
+      schedule: _dailySchedule('pending'),
+    );
+    final dashboard = TodayDashboardService().build(
+      date: date,
+      habits: [completed, numeric, skipped, pending],
+      entries: [
+        _entry('completed', date, HabitEntryStatus.completed, instant),
+        _entry(
+          'numeric',
+          date,
+          HabitEntryStatus.partial,
+          instant,
+          numericValue: 4,
+        ),
+        _entry('skipped', date, HabitEntryStatus.skipped, instant),
+      ],
+      pausePeriods: const [],
+      weekStart: WeekStart.monday,
+    );
+
+    expect(dashboard.completion.totalScheduled, 3);
+    expect(dashboard.completion.completedHabits, 1);
+    expect(dashboard.completion.completedEquivalent, 1.5);
+    expect(dashboard.completion.percentage, 50);
+  });
 }
+
+HabitSchedule Function(String) _dailySchedule(String id) =>
+    (habitId) => HabitSchedule.daily(
+      id: 'schedule-$id',
+      habitId: habitId,
+      timezoneId: 'Africa/Kinshasa',
+    );
+
+HabitEntry _entry(
+  String habitId,
+  LocalDate date,
+  HabitEntryStatus status,
+  DateTime instant, {
+  double? numericValue,
+}) => HabitEntry(
+  id: 'entry-$habitId',
+  habitId: habitId,
+  logicalDate: date,
+  status: status,
+  numericValue: numericValue,
+  completedAt: status == HabitEntryStatus.completed ? instant : null,
+  createdAt: instant,
+  updatedAt: instant,
+);
 
 HabitAggregate _aggregate({
   required String id,
   required HabitSchedule Function(String habitId) schedule,
+  HabitType type = HabitType.binary,
+  double? targetValue,
+  String? unit,
 }) {
   final instant = DateTime.utc(2026, 8, 1);
   final habit = Habit(
     id: id,
     name: id,
-    type: HabitType.binary,
+    type: type,
     iconCode: 'flag',
     colorValue: 0xFF6C5CE7,
     difficulty: HabitDifficulty.easy,
+    targetValue: targetValue,
+    unit: unit,
     startDate: LocalDate(2026, 8, 1),
     status: HabitStatus.active,
     createdAt: instant,

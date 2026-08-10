@@ -212,6 +212,42 @@ abstract class AppLocalizations {
   /// **'Daily progress'**
   String get dailyProgress;
 
+  /// No description provided for @dailyHabitsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} habits completed'**
+  String dailyHabitsCompleted(int completed, int total);
+
+  /// No description provided for @dailyCompletionPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% complete'**
+  String dailyCompletionPercent(int percent);
+
+  /// No description provided for @dailyProgressStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Every step counts. Start when you\'re ready.'**
+  String get dailyProgressStart;
+
+  /// No description provided for @dailyProgressKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Good start — keep your quest moving.'**
+  String get dailyProgressKeepGoing;
+
+  /// No description provided for @dailyProgressAlmostThere.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re almost there!'**
+  String get dailyProgressAlmostThere;
+
+  /// No description provided for @dailyProgressPerfect.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect day — every quest is complete!'**
+  String get dailyProgressPerfect;
+
   /// No description provided for @habitNumericProgress.
   ///
   /// In en, this message translates to:

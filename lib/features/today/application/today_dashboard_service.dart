@@ -90,6 +90,9 @@ final class TodayDashboardService {
       final habitPauses = pausePeriods.where(
         (pause) => pause.habitId == aggregate.habit.id,
       );
+      final todayEntry = habitEntries
+          .where((entry) => entry.logicalDate == date)
+          .firstOrNull;
       final evaluation = _scheduleEngine.evaluate(
         habit: aggregate.habit,
         schedule: aggregate.schedule,
@@ -100,10 +103,10 @@ final class TodayDashboardService {
             ? DateTime.monday
             : DateTime.sunday,
       );
-      if (!evaluation.isDue) continue;
-      final todayEntry = habitEntries
-          .where((entry) => entry.logicalDate == date)
-          .firstOrNull;
+      final completedQuotaToday =
+          evaluation.exclusion == ScheduleExclusion.quotaMet &&
+          todayEntry?.status == HabitEntryStatus.completed;
+      if (!evaluation.isDue && !completedQuotaToday) continue;
       sections[_sectionFor(aggregate.schedule.preferredMinuteOfDay)]!.add(
         TodayHabitItem(aggregate: aggregate, entry: todayEntry),
       );

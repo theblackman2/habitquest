@@ -9,6 +9,7 @@ import '../../habits/domain/habit_models.dart';
 import '../../habits/presentation/numeric_habit_form_screen.dart';
 import '../application/today_dashboard_service.dart';
 import '../domain/today_dashboard.dart';
+import 'widgets/daily_completion_card.dart';
 import 'widgets/today_habit_card.dart';
 
 class TodayDashboardScreen extends ConsumerStatefulWidget {
@@ -134,6 +135,10 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
                 ),
               ),
               SizedBox(height: context.spacing.xl),
+              if (!value.isEmpty) ...[
+                DailyCompletionCard(summary: value.completion),
+                SizedBox(height: context.spacing.xl),
+              ],
               if (value.isEmpty)
                 HqStatePanel(
                   icon: Icons.flag_outlined,

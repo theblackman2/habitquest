@@ -58,6 +58,9 @@ without moving their logical dates.
 Binary habits complete directly, avoidance habits require confirmation,
 numeric habits open a validated progress sheet, and timed habits hand off to
 the persisted timer. The card remains independently tappable for habit details.
+Daily completion sums completed habits as one and partial numeric/timed habits
+by their clamped progress ratio, excludes skipped entries from the denominator,
+and counts pending or missed scheduled habits as zero.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
