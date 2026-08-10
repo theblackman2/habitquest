@@ -18,6 +18,14 @@ class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
         updateAll(context, appWidgetManager, appWidgetIds)
     }
 
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        val editor = context
+            .getSharedPreferences(WIDGET_CONFIGURATION, Context.MODE_PRIVATE)
+            .edit()
+        appWidgetIds.forEach { editor.remove(selectionKey(it)) }
+        editor.apply()
+    }
+
     companion object {
         fun updateAll(
             context: Context,
@@ -38,7 +46,12 @@ class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
             val snapshot = context
                 .getSharedPreferences(MainActivity.WIDGET_PREFERENCES, Context.MODE_PRIVATE)
                 .getString(MainActivity.WIDGET_SNAPSHOT, null)
-            val habit = parseFirstHabit(snapshot)
+            val habits = parseHabits(snapshot)
+            val selectedHabitId = context
+                .getSharedPreferences(WIDGET_CONFIGURATION, Context.MODE_PRIVATE)
+                .getString(selectionKey(widgetId), null)
+            val habit = habits.firstOrNull { it.habitId == selectedHabitId }
+                ?: habits.firstOrNull()
             if (habit == null) {
                 views.setTextViewText(
                     R.id.habit_widget_title,
@@ -86,28 +99,37 @@ class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
             appWidgetManager.updateAppWidget(widgetId, views)
         }
 
-        private fun parseFirstHabit(snapshot: String?): HabitSnapshot? {
-            if (snapshot == null) return null
+        internal fun parseHabits(snapshot: String?): List<HabitSnapshot> {
+            if (snapshot == null) return emptyList()
             return try {
                 val root = JSONObject(snapshot)
-                if (root.optInt("schemaVersion") != 1) return null
+                if (root.optInt("schemaVersion") != 1) return emptyList()
                 val habits = root.getJSONArray("habits")
-                if (habits.length() == 0) return null
-                val habit = habits.getJSONObject(0)
-                HabitSnapshot(
-                    title = habit.getString("title"),
-                    percentage = (habit.getDouble("progress") * 100).toInt().coerceIn(0, 100),
-                    streak = habit.getInt("streak"),
-                    openRoute = habit.getString("openRoute"),
-                )
+                List(habits.length()) { index ->
+                    val habit = habits.getJSONObject(index)
+                    HabitSnapshot(
+                        habitId = habit.getString("habitId"),
+                        title = habit.getString("title"),
+                        percentage = (habit.getDouble("progress") * 100)
+                            .toInt()
+                            .coerceIn(0, 100),
+                        streak = habit.getInt("streak"),
+                        openRoute = habit.getString("openRoute"),
+                    )
+                }
             } catch (_: Exception) {
-                null
+                emptyList()
             }
         }
+
+        internal fun selectionKey(widgetId: Int) = "habit_$widgetId"
+
+        internal const val WIDGET_CONFIGURATION = "habitquest_widget_configuration"
     }
 }
 
-private data class HabitSnapshot(
+internal data class HabitSnapshot(
+    val habitId: String,
     val title: String,
     val percentage: Int,
     val streak: Int,

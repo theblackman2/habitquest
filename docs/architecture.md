@@ -160,8 +160,11 @@ installed daily-progress and single-habit widget through `AppWidgetManager`,
 and renders English/French, light/dark `RemoteViews` layouts. iOS stores the
 same payload in an App Group, reloads both WidgetKit timelines, and renders
 localized small and medium daily-progress or single-habit views with safe empty
-states. Until widget configuration is introduced, single-habit widgets select
-the first due habit from the ordered snapshot.
+states. Single-habit widgets default to the first due habit from the ordered
+snapshot. Android stores a selection per
+widget ID through its native configuration activity and removes it with the
+widget. WidgetKit uses the ordered snapshot fallback on iOS 14+, while native
+preview data keeps both platform galleries useful before first sync.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

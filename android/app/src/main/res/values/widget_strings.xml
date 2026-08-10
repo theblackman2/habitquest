@@ -6,6 +6,8 @@
   <string name="widget_percent_complete">%1$d%% complete</string>
   <string name="widget_no_habit">Choose a habit</string>
   <string name="widget_habit_description">Progress for one HabitQuest habit</string>
+  <string name="widget_choose_habit_title">Choose a habit</string>
+  <string name="widget_add">Add widget</string>
   <plurals name="widget_habits_completed">
     <item quantity="one">%1$d of %2$d habit completed</item>
     <item quantity="other">%1$d of %2$d habits completed</item>
