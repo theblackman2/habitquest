@@ -8,8 +8,14 @@ import 'package:flutter/widgets.dart';
 /// Errors are surfaced to the local debug console during development. Release
 /// builds intentionally avoid emitting potentially private application data.
 Future<void> bootstrap(Widget application) async {
-  WidgetsFlutterBinding.ensureInitialized();
+  runGuardedBootstrap(
+    initializeBinding: WidgetsFlutterBinding.ensureInitialized,
+    configureErrorHandlers: _configureErrorHandlers,
+    mountApplication: () => runApp(application),
+  );
+}
 
+void _configureErrorHandlers() {
   FlutterError.onError = (details) {
     FlutterError.presentError(details);
     _reportError(details.exception, details.stack ?? StackTrace.current);
@@ -19,8 +25,19 @@ Future<void> bootstrap(Widget application) async {
     _reportError(error, stackTrace);
     return true;
   };
+}
 
-  runZonedGuarded(() => runApp(application), _reportError);
+@visibleForTesting
+void runGuardedBootstrap({
+  required VoidCallback initializeBinding,
+  required VoidCallback configureErrorHandlers,
+  required VoidCallback mountApplication,
+}) {
+  runZonedGuarded(() {
+    initializeBinding();
+    configureErrorHandlers();
+    mountApplication();
+  }, _reportError);
 }
 
 void _reportError(Object error, StackTrace stackTrace) {
