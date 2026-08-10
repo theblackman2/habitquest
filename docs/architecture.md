@@ -156,10 +156,12 @@ and per-habit display state. Database outbox jobs are coalesced into one latest
 snapshot write, processed single-flight, marked complete only after the platform
 channel succeeds, and retained with incremented attempts for up to five retries.
 Android persists that snapshot in app-private preferences, refreshes every
-installed daily-progress widget through `AppWidgetManager`, and renders an
-English/French, light/dark `RemoteViews` layout without exposing habit names.
-iOS stores the same payload in an App Group, reloads a WidgetKit timeline, and
-renders localized small and medium daily-progress views with a safe empty state.
+installed daily-progress and single-habit widget through `AppWidgetManager`,
+and renders English/French, light/dark `RemoteViews` layouts. iOS stores the
+same payload in an App Group, reloads both WidgetKit timelines, and renders
+localized small and medium daily-progress or single-habit views with safe empty
+states. Until widget configuration is introduced, single-habit widgets select
+the first due habit from the ordered snapshot.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

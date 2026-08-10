@@ -32,6 +32,9 @@ class MainActivity : FlutterActivity() {
             val component = ComponentName(this, HabitQuestDailyWidgetProvider::class.java)
             val widgetIds = manager.getAppWidgetIds(component)
             HabitQuestDailyWidgetProvider.updateAll(this, manager, widgetIds)
+            val habitComponent = ComponentName(this, HabitQuestHabitWidgetProvider::class.java)
+            val habitWidgetIds = manager.getAppWidgetIds(habitComponent)
+            HabitQuestHabitWidgetProvider.updateAll(this, manager, habitWidgetIds)
             result.success(null)
         }
     }

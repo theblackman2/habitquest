@@ -1,0 +1,115 @@
+package com.habitquest.app
+
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.Context
+import android.content.Intent
+import android.view.View
+import android.widget.RemoteViews
+import org.json.JSONObject
+
+class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
+    override fun onUpdate(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray,
+    ) {
+        updateAll(context, appWidgetManager, appWidgetIds)
+    }
+
+    companion object {
+        fun updateAll(
+            context: Context,
+            appWidgetManager: AppWidgetManager,
+            appWidgetIds: IntArray,
+        ) {
+            appWidgetIds.forEach { widgetId ->
+                update(context, appWidgetManager, widgetId)
+            }
+        }
+
+        private fun update(
+            context: Context,
+            appWidgetManager: AppWidgetManager,
+            widgetId: Int,
+        ) {
+            val views = RemoteViews(context.packageName, R.layout.single_habit_widget)
+            val snapshot = context
+                .getSharedPreferences(MainActivity.WIDGET_PREFERENCES, Context.MODE_PRIVATE)
+                .getString(MainActivity.WIDGET_SNAPSHOT, null)
+            val habit = parseFirstHabit(snapshot)
+            if (habit == null) {
+                views.setTextViewText(
+                    R.id.habit_widget_title,
+                    context.getString(R.string.widget_no_habit),
+                )
+                views.setTextViewText(
+                    R.id.habit_widget_progress,
+                    context.getString(R.string.widget_open_to_sync),
+                )
+                views.setProgressBar(R.id.habit_widget_progress_bar, 100, 0, false)
+                views.setViewVisibility(R.id.habit_widget_streak, View.GONE)
+            } else {
+                views.setTextViewText(R.id.habit_widget_title, habit.title)
+                views.setTextViewText(
+                    R.id.habit_widget_progress,
+                    context.getString(R.string.widget_percent_complete, habit.percentage),
+                )
+                views.setProgressBar(
+                    R.id.habit_widget_progress_bar,
+                    100,
+                    habit.percentage,
+                    false,
+                )
+                views.setTextViewText(
+                    R.id.habit_widget_streak,
+                    context.resources.getQuantityString(
+                        R.plurals.widget_day_streak,
+                        habit.streak,
+                        habit.streak,
+                    ),
+                )
+                views.setViewVisibility(R.id.habit_widget_streak, View.VISIBLE)
+            }
+            val openIntent = Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra("habitquest_route", habit?.openRoute ?: "/today")
+            }
+            val pendingIntent = PendingIntent.getActivity(
+                context,
+                1001000 + widgetId,
+                openIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            views.setOnClickPendingIntent(R.id.habit_widget_root, pendingIntent)
+            appWidgetManager.updateAppWidget(widgetId, views)
+        }
+
+        private fun parseFirstHabit(snapshot: String?): HabitSnapshot? {
+            if (snapshot == null) return null
+            return try {
+                val root = JSONObject(snapshot)
+                if (root.optInt("schemaVersion") != 1) return null
+                val habits = root.getJSONArray("habits")
+                if (habits.length() == 0) return null
+                val habit = habits.getJSONObject(0)
+                HabitSnapshot(
+                    title = habit.getString("title"),
+                    percentage = (habit.getDouble("progress") * 100).toInt().coerceIn(0, 100),
+                    streak = habit.getInt("streak"),
+                    openRoute = habit.getString("openRoute"),
+                )
+            } catch (_: Exception) {
+                null
+            }
+        }
+    }
+}
+
+private data class HabitSnapshot(
+    val title: String,
+    val percentage: Int,
+    val streak: Int,
+    val openRoute: String,
+)

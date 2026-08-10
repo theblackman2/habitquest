@@ -4,3 +4,7 @@
 "widget_habits_completed" = "%d habitudes sur %d terminées";
 "widget_display_name" = "Progression du jour";
 "widget_description" = "Consultez la progression HabitQuest du jour en un coup d’œil.";
+"habit_widget_no_habit" = "Choisir une habitude";
+"habit_widget_streak" = "Série de %d jours";
+"habit_widget_display_name" = "Une habitude";
+"habit_widget_description" = "Gardez une habitude HabitQuest en vue.";

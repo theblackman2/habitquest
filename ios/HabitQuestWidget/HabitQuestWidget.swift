@@ -108,7 +108,6 @@ private struct DailyWidgetView: View {
   }
 }
 
-@main
 struct HabitQuestDailyWidget: Widget {
   let kind = "HabitQuestDailyWidget"
 

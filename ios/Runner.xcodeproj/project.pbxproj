@@ -19,6 +19,8 @@
 		A10000000000000000000008 /* HabitQuestWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* HabitQuestWidget.swift */; };
 		A10000000000000000000009 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* Localizable.strings */; };
 		A10000000000000000000013 /* HabitQuestWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000007 /* HabitQuestWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A20000000000000000000002 /* HabitQuestHabitWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* HabitQuestHabitWidget.swift */; };
+		A20000000000000000000004 /* HabitQuestWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* HabitQuestWidgets.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -87,6 +89,8 @@
 		A10000000000000000000005 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A10000000000000000000007 /* HabitQuestWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HabitQuestWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000016 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
+		A20000000000000000000001 /* HabitQuestHabitWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitQuestHabitWidget.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* HabitQuestWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitQuestWidgets.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -170,6 +174,8 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000001 /* HabitQuestWidget.swift */,
+				A20000000000000000000001 /* HabitQuestHabitWidget.swift */,
+				A20000000000000000000003 /* HabitQuestWidgets.swift */,
 				A10000000000000000000006 /* Localizable.strings */,
 				A10000000000000000000002 /* Info.plist */,
 				A10000000000000000000003 /* HabitQuestWidget.entitlements */,
@@ -373,6 +379,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000008 /* HabitQuestWidget.swift in Sources */,
+				A20000000000000000000002 /* HabitQuestHabitWidget.swift in Sources */,
+				A20000000000000000000004 /* HabitQuestWidgets.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

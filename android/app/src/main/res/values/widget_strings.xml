@@ -4,8 +4,14 @@
   <string name="widget_description">Your HabitQuest daily progress</string>
   <string name="widget_open_to_sync">Open to sync</string>
   <string name="widget_percent_complete">%1$d%% complete</string>
+  <string name="widget_no_habit">Choose a habit</string>
+  <string name="widget_habit_description">Progress for one HabitQuest habit</string>
   <plurals name="widget_habits_completed">
     <item quantity="one">%1$d of %2$d habit completed</item>
     <item quantity="other">%1$d of %2$d habits completed</item>
+  </plurals>
+  <plurals name="widget_day_streak">
+    <item quantity="one">%1$d day streak</item>
+    <item quantity="other">%1$d day streak</item>
   </plurals>
 </resources>

@@ -4,3 +4,7 @@
 "widget_habits_completed" = "%d of %d habits completed";
 "widget_display_name" = "Daily progress";
 "widget_description" = "See today’s HabitQuest progress at a glance.";
+"habit_widget_no_habit" = "Choose a habit";
+"habit_widget_streak" = "%d day streak";
+"habit_widget_display_name" = "Single habit";
+"habit_widget_description" = "Keep one HabitQuest habit in view.";

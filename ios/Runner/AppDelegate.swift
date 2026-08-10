@@ -42,7 +42,7 @@ import WidgetKit
         return
       }
       defaults.set(snapshot, forKey: "snapshot_v1")
-      WidgetCenter.shared.reloadTimelines(ofKind: "HabitQuestDailyWidget")
+      WidgetCenter.shared.reloadAllTimelines()
       result(nil)
     }
   }
