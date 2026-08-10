@@ -50,4 +50,14 @@
     android:textColor="@color/widget_text_secondary"
     android:textSize="12sp"
     android:visibility="gone" />
+
+  <Button
+    android:id="@+id/habit_widget_complete"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:minHeight="40dp"
+    android:text="@string/widget_complete"
+    android:textSize="12sp"
+    android:visibility="gone" />
 </LinearLayout>

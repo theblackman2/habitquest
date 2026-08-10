@@ -15,6 +15,7 @@ private struct HabitSnapshot: Decodable {
   let progress: Double
   let streak: Int
   let openRoute: String
+  let completeRoute: String?
 }
 
 private struct HabitEntry: TimelineEntry {
@@ -31,7 +32,8 @@ private struct HabitProvider: TimelineProvider {
         title: "Morning walk",
         progress: 0.75,
         streak: 4,
-        openRoute: "/habit/preview"
+        openRoute: "/habit/preview",
+        completeRoute: "/complete/preview"
       )
     )
   }
@@ -88,6 +90,13 @@ private struct HabitWidgetView: View {
         )
         .font(.caption2)
         .foregroundColor(.secondary)
+        if #available(iOSApplicationExtension 17.0, *),
+          let route = habit.completeRoute,
+          let url = URL(string: "habitquest://app\(route)")
+        {
+          Link("widget_complete", destination: url)
+            .font(.caption.bold())
+        }
       } else {
         Text("habit_widget_no_habit")
           .font(.headline)

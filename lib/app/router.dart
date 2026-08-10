@@ -19,6 +19,7 @@ import '../features/onboarding/presentation/splash_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/statistics/presentation/statistics_overview_screen.dart';
 import '../features/today/presentation/today_dashboard_screen.dart';
+import '../features/widgets/presentation/deep_link_completion_screen.dart';
 import '../l10n/app_localizations.dart';
 
 part 'router.g.dart';
@@ -276,10 +277,9 @@ class CompleteHabitRoute extends GoRouteData with $CompleteHabitRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return FoundationDestinationScreen(
-      title: AppLocalizations.of(context).completeHabit,
-      subtitle: habitId,
-      icon: Icons.check_circle_rounded,
+    return DeepLinkCompletionScreen(
+      habitId: habitId,
+      onDone: () => const TodayRoute().go(context),
     );
   }
 }

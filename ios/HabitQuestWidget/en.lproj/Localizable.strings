@@ -8,3 +8,4 @@
 "habit_widget_streak" = "%d day streak";
 "habit_widget_display_name" = "Single habit";
 "habit_widget_description" = "Keep one HabitQuest habit in view.";
+"widget_complete" = "Complete";

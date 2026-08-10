@@ -169,6 +169,11 @@ External navigation uses the allow-listed `habitquest://app` scheme. Flutter's
 Router receives `/today`, `/habit/:id`, `/complete/:id`, and `/quest` paths from
 Android browsable intents, iOS URL dispatch, notifications, and widget taps;
 unknown paths continue through the localized safe error route.
+Binary-habit widget controls open the idempotent completion route. That route
+revalidates type, schedule, and current logical date before the existing atomic
+repository transaction records completion and gamification effects. iOS 17+
+supports the secondary widget link; older iOS widgets and unsupported Android
+launchers retain the whole-widget open-app action as the fallback.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

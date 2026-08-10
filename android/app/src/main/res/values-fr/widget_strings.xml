@@ -8,6 +8,7 @@
   <string name="widget_habit_description">Progression d’une habitude HabitQuest</string>
   <string name="widget_choose_habit_title">Choisir une habitude</string>
   <string name="widget_add">Ajouter le widget</string>
+  <string name="widget_complete">Terminer</string>
   <plurals name="widget_habits_completed">
     <item quantity="one">%1$d habitude sur %2$d terminée</item>
     <item quantity="other">%1$d habitudes sur %2$d terminées</item>

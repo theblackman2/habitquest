@@ -79,6 +79,7 @@ Widget _testApplication(GoRouter router) {
   return ProviderScope(
     overrides: [
       habitRepositoryProvider.overrideWithValue(_EmptyHabitRepository()),
+      completionServiceProvider.overrideWithValue(_CompletionService()),
       currentLocalDateTimeProvider.overrideWithValue(DateTime(2026, 8, 10, 9)),
       todayDashboardProvider.overrideWithValue(
         AsyncData(
@@ -114,6 +115,35 @@ Widget _testApplication(GoRouter router) {
       supportedLocales: AppLocalizations.supportedLocales,
     ),
   );
+}
+
+final class _CompletionService implements CompletionService {
+  @override
+  Future<HabitEntry> completeBinary({
+    required String habitId,
+    required LocalDate logicalDate,
+  }) async => HabitEntry(
+    id: 'entry-$habitId',
+    habitId: habitId,
+    logicalDate: logicalDate,
+    status: HabitEntryStatus.completed,
+    completedAt: DateTime.utc(2026, 8, 10, 9),
+    createdAt: DateTime.utc(2026, 8, 10, 9),
+    updatedAt: DateTime.utc(2026, 8, 10, 9),
+  );
+
+  @override
+  Future<HabitEntry> confirmAvoidanceSuccess({
+    required String habitId,
+    required LocalDate logicalDate,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<HabitEntry> recordNumeric({
+    required String habitId,
+    required LocalDate logicalDate,
+    required double value,
+  }) => throw UnimplementedError();
 }
 
 final class _EmptyHabitRepository implements HabitRepository {

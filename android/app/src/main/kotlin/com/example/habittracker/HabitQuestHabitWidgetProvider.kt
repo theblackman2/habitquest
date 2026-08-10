@@ -64,6 +64,7 @@ class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
                 )
                 views.setProgressBar(R.id.habit_widget_progress_bar, 100, 0, false)
                 views.setViewVisibility(R.id.habit_widget_streak, View.GONE)
+                views.setViewVisibility(R.id.habit_widget_complete, View.GONE)
             } else {
                 views.setTextViewText(R.id.habit_widget_title, habit.title)
                 views.setTextViewText(
@@ -85,6 +86,27 @@ class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
                     ),
                 )
                 views.setViewVisibility(R.id.habit_widget_streak, View.VISIBLE)
+                val completeRoute = habit.completeRoute
+                if (completeRoute == null) {
+                    views.setViewVisibility(R.id.habit_widget_complete, View.GONE)
+                } else {
+                    val completeIntent = Intent(context, MainActivity::class.java).apply {
+                        action = Intent.ACTION_VIEW
+                        data = Uri.parse("habitquest://app$completeRoute")
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    }
+                    val completePendingIntent = PendingIntent.getActivity(
+                        context,
+                        2001000 + widgetId,
+                        completeIntent,
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    )
+                    views.setOnClickPendingIntent(
+                        R.id.habit_widget_complete,
+                        completePendingIntent,
+                    )
+                    views.setViewVisibility(R.id.habit_widget_complete, View.VISIBLE)
+                }
             }
             val openIntent = Intent(context, MainActivity::class.java).apply {
                 action = Intent.ACTION_VIEW
@@ -117,6 +139,8 @@ class HabitQuestHabitWidgetProvider : AppWidgetProvider() {
                             .coerceIn(0, 100),
                         streak = habit.getInt("streak"),
                         openRoute = habit.getString("openRoute"),
+                        completeRoute = habit.optString("completeRoute")
+                            .takeIf { it.isNotEmpty() && it != "null" },
                     )
                 }
             } catch (_: Exception) {
@@ -136,4 +160,5 @@ internal data class HabitSnapshot(
     val percentage: Int,
     val streak: Int,
     val openRoute: String,
+    val completeRoute: String?,
 )
