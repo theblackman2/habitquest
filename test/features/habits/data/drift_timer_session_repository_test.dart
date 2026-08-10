@@ -1,5 +1,5 @@
 import 'package:drift/native.dart';
-import 'package:drift/drift.dart' hide isNull;
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/core/database/app_database.dart';
 import 'package:habitquest/features/habits/data/drift_timer_session_repository.dart';
@@ -26,6 +26,28 @@ void main() {
             unit: const Value('seconds'),
             startDate: '2026-08-05',
             status: HabitStatus.active.name,
+          ),
+        );
+    await database
+        .into(database.habitSchedules)
+        .insert(
+          HabitSchedulesCompanion.insert(
+            id: 'schedule-1',
+            habitId: 'habit-1',
+            scheduleType: HabitScheduleType.daily.name,
+            timezoneId: 'Africa/Kinshasa',
+          ),
+        );
+    await database
+        .into(database.achievements)
+        .insert(
+          AchievementsCompanion.insert(
+            id: 'achievement.first_step',
+            category: 'completion',
+            rarity: 'common',
+            titleKey: 'achievementFirstStepTitle',
+            descriptionKey: 'achievementFirstStepDescription',
+            targetValue: const Value(1),
           ),
         );
   });
@@ -68,6 +90,10 @@ void main() {
       database.experienceTransactions,
     )..where((row) => row.sourceType.equals('habitCompletion'))).get();
     expect(rewards.single.amount, 10);
+    expect(
+      (await database.select(database.userAchievements).getSingle()).unlockedAt,
+      isNotNull,
+    );
   });
 }
 

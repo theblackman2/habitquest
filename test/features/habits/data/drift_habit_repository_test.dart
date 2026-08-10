@@ -1,6 +1,8 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/core/database/app_database.dart';
+import 'package:habitquest/features/achievements/domain/achievement.dart';
 import 'package:habitquest/features/habits/data/drift_habit_repository.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart' as domain;
 import 'package:habitquest/features/quests/domain/daily_quest.dart';
@@ -54,6 +56,18 @@ void main() {
   );
 
   test('binary completion is idempotent for a logical date', () async {
+    await database
+        .into(database.achievements)
+        .insert(
+          AchievementsCompanion.insert(
+            id: 'achievement.first_step',
+            category: 'completion',
+            rarity: 'common',
+            titleKey: 'achievementFirstStepTitle',
+            descriptionKey: 'achievementFirstStepDescription',
+            targetValue: const Value(1),
+          ),
+        );
     await repository.save(_aggregate());
     final date = domain.LocalDate(2026, 8, 5);
 
@@ -86,6 +100,42 @@ void main() {
       database.experienceTransactions,
     )..where((row) => row.sourceType.equals('dailyQuest'))).get();
     expect(questRewards, hasLength(1));
+    final achievement = await database
+        .select(database.userAchievements)
+        .getSingle();
+    expect(achievement.currentProgress, 1);
+    expect(achievement.unlockedAt?.toUtc(), DateTime.utc(2026, 8, 5, 8));
+  });
+
+  test('completion tracks a schedule-aware streak achievement', () async {
+    await database
+        .into(database.achievements)
+        .insert(
+          AchievementsCompanion.insert(
+            id: 'achievement.three_day_streak',
+            category: 'consistency',
+            rarity: 'common',
+            titleKey: 'achievementThreeDayTitle',
+            descriptionKey: 'achievementThreeDayDescription',
+            targetValue: const Value(3),
+          ),
+        );
+    await repository.save(_aggregate());
+
+    for (var day = 5; day <= 7; day++) {
+      await repository.completeBinary(
+        habitId: 'habit-1',
+        entryId: 'entry-$day',
+        logicalDate: domain.LocalDate(2026, 8, day),
+        completedAt: DateTime.utc(2026, 8, day, 8),
+      );
+    }
+
+    final progress = await database
+        .select(database.userAchievements)
+        .getSingle();
+    expect(progress.currentProgress, 3);
+    expect(progress.unlockedAt?.toUtc(), DateTime.utc(2026, 8, 7, 8));
   });
 
   test('numeric progress moves from partial to completed', () async {
@@ -333,6 +383,32 @@ void main() {
     );
     expect(await database.select(database.widgetSyncJobs).get(), isEmpty);
   });
+
+  test('completion rolls back when achievement progress fails', () async {
+    final failing = DriftHabitRepository(
+      database,
+      achievements: _FailingAchievementService(),
+    );
+    await failing.save(_aggregate());
+
+    await expectLater(
+      failing.completeBinary(
+        habitId: 'habit-1',
+        entryId: 'entry-1',
+        logicalDate: domain.LocalDate(2026, 8, 5),
+        completedAt: DateTime.utc(2026, 8, 5, 9),
+      ),
+      throwsStateError,
+    );
+
+    expect(await database.select(database.habitEntries).get(), isEmpty);
+    expect(
+      await database.select(database.experienceTransactions).get(),
+      isEmpty,
+    );
+    expect(await database.select(database.questInstances).get(), isEmpty);
+    expect(await database.select(database.widgetSyncJobs).get(), isEmpty);
+  });
 }
 
 final class _FailingGamificationService implements GamificationService {
@@ -364,6 +440,17 @@ final class _FailingQuestService implements QuestService {
   @override
   Stream<DailyQuest> watchDailyQuest(domain.LocalDate logicalDate) =>
       const Stream.empty();
+}
+
+final class _FailingAchievementService implements AchievementService {
+  @override
+  Future<List<AchievementProgress>> recordProgress({
+    required AchievementMetrics metrics,
+    required DateTime recordedAt,
+  }) => throw StateError('Achievement write failed');
+
+  @override
+  Stream<List<AchievementProgress>> watchProgress() => const Stream.empty();
 }
 
 domain.HabitAggregate _aggregate() {

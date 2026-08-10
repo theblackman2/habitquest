@@ -3,12 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/app_database.dart' show appDatabaseProvider;
 import '../../../core/ids/id_generator.dart';
 import '../../../core/time/app_clock.dart';
+import '../../settings/application/habit_preferences_controller.dart';
 import '../data/drift_timer_session_repository.dart';
 import '../domain/habit_models.dart';
 import 'habit_services.dart';
 
 final timerSessionRepositoryProvider = Provider<TimerSessionRepository>(
-  (ref) => DriftTimerSessionRepository(ref.read(appDatabaseProvider)),
+  (ref) => DriftTimerSessionRepository(
+    ref.read(appDatabaseProvider),
+    weekStart:
+        (ref.watch(habitPreferencesControllerProvider).value ??
+                const HabitPreferences())
+            .weekStart,
+  ),
 );
 
 final activeTimerProvider = StreamProvider.family<HabitTimerSession?, String>(

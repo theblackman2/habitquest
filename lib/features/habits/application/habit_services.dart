@@ -8,7 +8,13 @@ import '../data/drift_habit_repository.dart';
 import '../domain/habit_models.dart';
 
 final habitRepositoryProvider = Provider<HabitRepository>(
-  (ref) => DriftHabitRepository(ref.read(appDatabaseProvider)),
+  (ref) => DriftHabitRepository(
+    ref.read(appDatabaseProvider),
+    weekStart:
+        (ref.watch(habitPreferencesControllerProvider).value ??
+                const HabitPreferences())
+            .weekStart,
+  ),
 );
 
 final activeHabitsProvider = StreamProvider<List<HabitAggregate>>(

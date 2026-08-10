@@ -1,10 +1,14 @@
 import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart' as db;
+import '../../achievements/application/achievement_metrics_calculator.dart';
+import '../../achievements/data/drift_achievement_service.dart';
+import '../../achievements/domain/achievement.dart';
 import '../../gamification/data/drift_gamification_service.dart';
 import '../../gamification/domain/gamification_service.dart';
 import '../../quests/data/drift_quest_service.dart';
 import '../../quests/domain/daily_quest.dart';
+import '../../settings/application/habit_preferences_controller.dart';
 import '../domain/habit_models.dart' as domain;
 
 final class DriftHabitRepository implements domain.HabitRepository {
@@ -12,12 +16,21 @@ final class DriftHabitRepository implements domain.HabitRepository {
     this.database, {
     GamificationService? gamification,
     QuestService? quests,
+    AchievementService? achievements,
+    AchievementMetricsCalculator? achievementMetrics,
+    this.weekStart = WeekStart.monday,
   }) : _gamification = gamification ?? DriftGamificationService(database),
-       _quests = quests ?? DriftQuestService(database);
+       _quests = quests ?? DriftQuestService(database),
+       _achievements = achievements ?? DriftAchievementService(database),
+       _achievementMetrics =
+           achievementMetrics ?? AchievementMetricsCalculator();
 
   final db.AppDatabase database;
   final GamificationService _gamification;
   final QuestService _quests;
+  final AchievementService _achievements;
+  final AchievementMetricsCalculator _achievementMetrics;
+  final WeekStart weekStart;
 
   @override
   Stream<List<domain.HabitAggregate>> watchActive() {
@@ -754,6 +767,17 @@ final class DriftHabitRepository implements domain.HabitRepository {
         difficulty: difficulty,
         logicalDate: logicalDate,
         completedAt: earnedAt,
+      );
+      final metrics = await _achievementMetrics.calculate(
+        habits: this,
+        gamification: _gamification,
+        habitId: habit.id,
+        logicalDate: logicalDate,
+        weekStart: weekStart,
+      );
+      await _achievements.recordProgress(
+        metrics: metrics,
+        recordedAt: earnedAt,
       );
     }
   }
