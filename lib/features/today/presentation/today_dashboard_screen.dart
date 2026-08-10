@@ -4,14 +4,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/design_tokens.dart';
 import '../../../core/presentation/components/hq_state_panel.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../achievements/application/achievement_providers.dart';
 import '../../habits/application/habit_services.dart';
 import '../../habits/domain/habit_models.dart';
 import '../../habits/presentation/numeric_habit_form_screen.dart';
 import '../../gamification/application/gamification_providers.dart';
+import '../../gamification/domain/celebration_coordinator.dart';
 import '../application/today_dashboard_service.dart';
 import '../domain/today_dashboard.dart';
 import 'widgets/daily_completion_card.dart';
 import 'widgets/daily_quest_card.dart';
+import 'widgets/celebration_dialog.dart';
 import 'widgets/level_summary_card.dart';
 import 'widgets/streak_summary_card.dart';
 import 'widgets/today_habit_card.dart';
@@ -35,6 +38,71 @@ class TodayDashboardScreen extends ConsumerStatefulWidget {
 
 class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
   final _busyHabitIds = <String>{};
+  final _celebrations = CelebrationCoordinator();
+  final _celebrationQueue = <CelebrationEvent>[];
+  bool _celebrationScheduled = false;
+  bool _showingCelebration = false;
+
+  void _enqueueCelebrations(Iterable<CelebrationEvent> events) {
+    _celebrationQueue.addAll(events);
+    if (_celebrationQueue.isEmpty ||
+        _celebrationScheduled ||
+        _showingCelebration) {
+      return;
+    }
+    _celebrationScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _celebrationScheduled = false;
+      _showNextCelebration();
+    });
+  }
+
+  Future<void> _showNextCelebration() async {
+    if (!mounted || _showingCelebration || _celebrationQueue.isEmpty) return;
+    _showingCelebration = true;
+    final event = _celebrationQueue.removeAt(0);
+    final strings = AppLocalizations.of(context);
+    final presentation = switch (event) {
+      BadgeUnlockedCelebration(:final achievement) => (
+        Icons.emoji_events_rounded,
+        strings.badgeUnlockedTitle,
+        _achievementTitle(strings, achievement.definition.id),
+      ),
+      LevelUpCelebration(:final level) => (
+        Icons.auto_awesome_rounded,
+        strings.levelUpTitle,
+        strings.levelUpDescription(level),
+      ),
+      PerfectDayCelebration() => (
+        Icons.stars_rounded,
+        strings.perfectDayTitle,
+        strings.perfectDayDescription,
+      ),
+    };
+    await showDialog<void>(
+      context: context,
+      builder: (_) => CelebrationDialog(
+        icon: presentation.$1,
+        title: presentation.$2,
+        message: presentation.$3,
+      ),
+    );
+    if (mounted) {
+      if (event case BadgeUnlockedCelebration(:final achievement)) {
+        try {
+          await ref
+              .read(achievementServiceProvider)
+              .markSeen(achievement.definition.id);
+        } catch (_) {
+          // The persisted unseen flag allows a later retry.
+        }
+      }
+    }
+    _showingCelebration = false;
+    if (mounted && _celebrationQueue.isNotEmpty) {
+      _enqueueCelebrations(const []);
+    }
+  }
 
   Future<void> _performPrimaryAction(TodayHabitItem item) async {
     final habit = item.aggregate.habit;
@@ -113,6 +181,17 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
     final localNow = ref.watch(currentLocalDateTimeProvider);
     final dashboard = ref.watch(todayDashboardProvider);
     final level = ref.watch(levelProgressProvider);
+    final achievementProgress = ref.watch(achievementProgressProvider);
+    level.whenData(
+      (progress) => _enqueueCelebrations(_celebrations.observeLevel(progress)),
+    );
+    dashboard.whenData(
+      (value) => _enqueueCelebrations(_celebrations.observeDashboard(value)),
+    );
+    achievementProgress.whenData(
+      (progress) =>
+          _enqueueCelebrations(_celebrations.observeAchievements(progress)),
+    );
     return Scaffold(
       appBar: AppBar(title: Text(strings.today)),
       body: SafeArea(
@@ -183,6 +262,16 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
     );
   }
 }
+
+String _achievementTitle(AppLocalizations strings, String id) => switch (id) {
+  'achievement.first_step' => strings.achievementFirstStepTitle,
+  'achievement.three_day_streak' => strings.achievementThreeDayTitle,
+  'achievement.seven_day_streak' => strings.achievementSevenDayTitle,
+  'achievement.perfect_day' => strings.achievementPerfectDayTitle,
+  'achievement.level_five' => strings.achievementLevelFiveTitle,
+  'achievement.backup' => strings.achievementBackupTitle,
+  _ => strings.badgeUnlockedTitle,
+};
 
 class _TodaySection extends StatelessWidget {
   const _TodaySection({

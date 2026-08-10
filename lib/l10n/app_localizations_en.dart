@@ -174,6 +174,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get badgeUnlockedTitle => 'Badge unlocked!';
+
+  @override
+  String get levelUpTitle => 'Level up!';
+
+  @override
+  String levelUpDescription(int level) {
+    return 'You reached level $level.';
+  }
+
+  @override
+  String get perfectDayTitle => 'Perfect day!';
+
+  @override
+  String get perfectDayDescription =>
+      'You completed every habit scheduled for today.';
+
+  @override
+  String get celebrationContinue => 'Continue';
+
+  @override
   String habitNumericProgress(String value, String target, String unit) {
     return '$value of $target $unit';
   }

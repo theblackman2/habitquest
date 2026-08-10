@@ -88,6 +88,13 @@ perfect-day streak metrics, total completions, and level progress inside the
 completion transaction. Progress is monotonic and the first unlock timestamp is
 preserved, so later corrections never revoke an earned achievement.
 
+Today observes committed level, achievement, and daily-completion state through
+a transition coordinator. Celebration events are queued to prevent overlapping
+dialogs; badge events persist their seen state after presentation, while level
+and perfect-day events only fire on an in-session transition. Celebration
+animation uses the shared motion tokens and becomes immediate in reduced-motion
+mode.
+
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
 unapproved metadata, and become a no-op in release builds. Versioned reference

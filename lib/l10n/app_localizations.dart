@@ -338,6 +338,42 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1 {1 perfect day} other {{count} perfect days}}'**
   String perfectDayStreakValue(int count);
 
+  /// No description provided for @badgeUnlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge unlocked!'**
+  String get badgeUnlockedTitle;
+
+  /// No description provided for @levelUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up!'**
+  String get levelUpTitle;
+
+  /// No description provided for @levelUpDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached level {level}.'**
+  String levelUpDescription(int level);
+
+  /// No description provided for @perfectDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect day!'**
+  String get perfectDayTitle;
+
+  /// No description provided for @perfectDayDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You completed every habit scheduled for today.'**
+  String get perfectDayDescription;
+
+  /// No description provided for @celebrationContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get celebrationContinue;
+
   /// No description provided for @habitNumericProgress.
   ///
   /// In en, this message translates to:

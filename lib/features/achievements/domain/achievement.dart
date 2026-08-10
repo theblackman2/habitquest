@@ -56,4 +56,6 @@ abstract interface class AchievementService {
     required AchievementMetrics metrics,
     required DateTime recordedAt,
   });
+
+  Future<void> markSeen(String achievementId);
 }

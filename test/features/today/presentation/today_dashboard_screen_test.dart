@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/app/theme/app_theme.dart';
+import 'package:habitquest/features/achievements/application/achievement_providers.dart';
+import 'package:habitquest/features/achievements/domain/achievement.dart';
 import 'package:habitquest/features/habits/application/habit_services.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
 import 'package:habitquest/features/gamification/application/gamification_providers.dart';
@@ -234,6 +238,29 @@ void main() {
     expect(find.text('Daily quest'), findsOneWidget);
     expect(find.text('+25 XP'), findsOneWidget);
   });
+
+  testWidgets('queues an unseen badge celebration and marks it seen', (
+    tester,
+  ) async {
+    final achievements = StreamController<List<AchievementProgress>>();
+    final service = _RecordingAchievementService();
+    addTearDown(achievements.close);
+    await _pumpDashboard(
+      tester,
+      dashboard: _dashboardWith(_aggregate()),
+      achievementStream: achievements.stream,
+      achievementService: service,
+    );
+
+    achievements.add([_achievementProgress()]);
+    await tester.pumpAndSettle();
+    expect(find.text('Badge unlocked!'), findsOneWidget);
+    expect(find.text('First Step'), findsOneWidget);
+
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(service.seenId, 'achievement.first_step');
+  });
 }
 
 Future<void> _pumpDashboard(
@@ -244,6 +271,8 @@ Future<void> _pumpDashboard(
   ValueChanged<String>? onStartTimedHabit,
   CompletionService? completion,
   Locale? locale,
+  Stream<List<AchievementProgress>>? achievementStream,
+  AchievementService? achievementService,
 }) async {
   tester.view.physicalSize = const Size(800, 1400);
   tester.view.devicePixelRatio = 1;
@@ -280,6 +309,11 @@ Future<void> _pumpDashboard(
             ),
           ),
         ),
+        achievementProgressProvider.overrideWith(
+          (ref) => achievementStream ?? Stream.value(const []),
+        ),
+        if (achievementService != null)
+          achievementServiceProvider.overrideWithValue(achievementService),
         if (completion != null)
           completionServiceProvider.overrideWithValue(completion),
       ],
@@ -302,6 +336,20 @@ Future<void> _pumpDashboard(
   );
   await tester.pumpAndSettle();
 }
+
+AchievementProgress _achievementProgress() => AchievementProgress(
+  definition: const AchievementDefinition(
+    id: 'achievement.first_step',
+    category: 'completion',
+    rarity: 'common',
+    titleKey: 'achievementFirstStepTitle',
+    descriptionKey: 'achievementFirstStepDescription',
+    targetValue: 1,
+    isHidden: false,
+  ),
+  currentValue: 1,
+  unlockedAt: DateTime.utc(2026, 8, 10),
+);
 
 TodayDashboard _dashboardWith(
   HabitAggregate aggregate, {
@@ -404,4 +452,20 @@ final class _RecordingCompletionService implements CompletionService {
       updatedAt: instant,
     );
   }
+}
+
+final class _RecordingAchievementService implements AchievementService {
+  String? seenId;
+
+  @override
+  Future<void> markSeen(String achievementId) async => seenId = achievementId;
+
+  @override
+  Future<List<AchievementProgress>> recordProgress({
+    required AchievementMetrics metrics,
+    required DateTime recordedAt,
+  }) async => const [];
+
+  @override
+  Stream<List<AchievementProgress>> watchProgress() => const Stream.empty();
 }

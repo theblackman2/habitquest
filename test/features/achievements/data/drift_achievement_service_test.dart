@@ -57,6 +57,13 @@ void main() {
           .currentValue,
       0,
     );
+    await service.markSeen('achievement.first_step');
+    expect(
+      (await service.watchProgress().first)
+          .singleWhere((item) => item.definition.id == 'achievement.first_step')
+          .isSeen,
+      isTrue,
+    );
   });
 
   test('never revokes progress or changes the first unlock instant', () async {

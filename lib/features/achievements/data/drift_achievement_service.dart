@@ -38,6 +38,13 @@ final class DriftAchievementService implements AchievementService {
   }
 
   @override
+  Future<void> markSeen(String achievementId) async {
+    await (database.update(database.userAchievements)
+          ..where((row) => row.achievementId.equals(achievementId)))
+        .write(const db.UserAchievementsCompanion(isSeen: Value(true)));
+  }
+
+  @override
   Future<List<AchievementProgress>> recordProgress({
     required AchievementMetrics metrics,
     required DateTime recordedAt,

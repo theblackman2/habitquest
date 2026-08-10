@@ -176,6 +176,27 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get badgeUnlockedTitle => 'Badge débloqué !';
+
+  @override
+  String get levelUpTitle => 'Niveau supérieur !';
+
+  @override
+  String levelUpDescription(int level) {
+    return 'Vous avez atteint le niveau $level.';
+  }
+
+  @override
+  String get perfectDayTitle => 'Journée parfaite !';
+
+  @override
+  String get perfectDayDescription =>
+      'Vous avez terminé toutes les habitudes prévues aujourd’hui.';
+
+  @override
+  String get celebrationContinue => 'Continuer';
+
+  @override
   String habitNumericProgress(String value, String target, String unit) {
     return '$value sur $target $unit';
   }

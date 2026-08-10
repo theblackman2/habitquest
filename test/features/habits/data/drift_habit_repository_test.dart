@@ -444,6 +444,9 @@ final class _FailingQuestService implements QuestService {
 
 final class _FailingAchievementService implements AchievementService {
   @override
+  Future<void> markSeen(String achievementId) async {}
+
+  @override
   Future<List<AchievementProgress>> recordProgress({
     required AchievementMetrics metrics,
     required DateTime recordedAt,
