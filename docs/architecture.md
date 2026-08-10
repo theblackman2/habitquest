@@ -201,6 +201,10 @@ Badge share cards render from an intentionally narrow DTO containing only a
 localized badge title/description, rarity, and level. A repaint-boundary
 renderer produces PNG bytes; habit names, notes, dates, IDs, and user data are
 not accepted by the card contract.
+Rendered cards can be saved through the OS document picker or shared as an
+in-memory `image/png` through the native share sheet. Picker cancellation writes
+nothing, filenames are explicitly supplied, and iPad callers may provide the
+required share-sheet anchor rectangle.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
