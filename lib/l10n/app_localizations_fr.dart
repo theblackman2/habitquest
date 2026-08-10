@@ -197,6 +197,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get celebrationContinue => 'Continuer';
 
   @override
+  String get hapticsTitle => 'Retour haptique';
+
+  @override
+  String get hapticsDescription =>
+      'Utiliser une vibration légère lorsqu’une habitude est terminée.';
+
+  @override
+  String get soundTitle => 'Sons de réussite';
+
+  @override
+  String get soundDescription =>
+      'Jouer un bref son système lorsqu’une habitude est terminée.';
+
+  @override
+  String get completionRecorded => 'Habitude terminée';
+
+  @override
+  String get completionUndone => 'Validation annulée';
+
+  @override
   String habitNumericProgress(String value, String target, String unit) {
     return '$value sur $target $unit';
   }

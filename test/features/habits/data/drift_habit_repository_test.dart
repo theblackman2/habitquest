@@ -258,6 +258,32 @@ void main() {
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(2));
   });
 
+  test('completion undo reverses XP and daily quest progress', () async {
+    await repository.save(_aggregate());
+    final date = domain.LocalDate(2026, 8, 5);
+    await repository.completeBinary(
+      habitId: 'habit-1',
+      entryId: 'entry-1',
+      logicalDate: date,
+      completedAt: DateTime.utc(2026, 8, 5, 8),
+    );
+
+    await repository.deleteEntry(
+      'habit-1',
+      date,
+      DateTime.utc(2026, 8, 5, 8, 1),
+    );
+
+    expect(await database.select(database.habitEntries).get(), isEmpty);
+    expect(
+      await database.select(database.experienceTransactions).get(),
+      isEmpty,
+    );
+    final quest = await database.select(database.questInstances).getSingle();
+    expect(quest.currentValue, 0);
+    expect(quest.status, DailyQuestStatus.active.name);
+  });
+
   test(
     'library stream includes archived habits and excludes deleted habits',
     () async {
@@ -425,6 +451,12 @@ final class _FailingGamificationService implements GamificationService {
   }) => throw StateError('XP write failed');
 
   @override
+  Future<void> revokeHabitCompletion({
+    required String habitId,
+    required domain.LocalDate logicalDate,
+  }) async {}
+
+  @override
   Stream<int> watchTotalExperience() => Stream.value(0);
 }
 
@@ -436,6 +468,11 @@ final class _FailingQuestService implements QuestService {
     required domain.LocalDate logicalDate,
     required DateTime completedAt,
   }) => throw StateError('Quest write failed');
+
+  @override
+  Future<void> revokeHabitCompletion({
+    required domain.LocalDate logicalDate,
+  }) async {}
 
   @override
   Stream<DailyQuest> watchDailyQuest(domain.LocalDate logicalDate) =>

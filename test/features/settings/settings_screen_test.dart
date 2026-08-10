@@ -28,18 +28,24 @@ void main() {
     await repository.save(
       const HabitPreferences(
         historicalEditingWindow: HistoricalEditingWindow.allHistory,
+        hapticsEnabled: false,
+        soundEnabled: false,
       ),
     );
 
-    expect(
-      (await repository.load()).historicalEditingWindow,
-      HistoricalEditingWindow.allHistory,
-    );
+    final loaded = await repository.load();
+    expect(loaded.historicalEditingWindow, HistoricalEditingWindow.allHistory);
+    expect(loaded.hapticsEnabled, isFalse);
+    expect(loaded.soundEnabled, isFalse);
   });
 
   testWidgets('changes and persists the historical editing window', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     final habitRepository = _MemoryHabitPreferencesRepository();
 
     await tester.pumpWidget(
@@ -66,6 +72,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Settings'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('haptics-setting')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.byKey(const Key('haptics-setting')));
+    await tester.pumpAndSettle();
+    expect(habitRepository.saved?.hapticsEnabled, isFalse);
     await tester.scrollUntilVisible(
       find.byKey(const Key('historical-editing-window')),
       400,

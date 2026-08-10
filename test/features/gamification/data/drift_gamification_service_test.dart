@@ -64,6 +64,9 @@ void main() {
       await database.select(database.experienceTransactions).get(),
       hasLength(3),
     );
+
+    await service.revokeHabitCompletion(habitId: 'easy', logicalDate: date);
+    expect(await service.watchTotalExperience().first, 50);
   });
 
   test('calculates cumulative level boundaries and titles', () {

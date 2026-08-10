@@ -57,6 +57,17 @@ void main() {
       database.experienceTransactions,
     )..where((row) => row.sourceType.equals('dailyQuest'))).get();
     expect(rewards.single.amount, seeded.rewardExperience);
+
+    await service.revokeHabitCompletion(logicalDate: date);
+    final reverted = await service.watchDailyQuest(date).first;
+    expect(reverted.status, DailyQuestStatus.active);
+    expect(reverted.currentValue, 0);
+    expect(
+      await (database.select(
+        database.experienceTransactions,
+      )..where((row) => row.sourceType.equals('dailyQuest'))).get(),
+      isEmpty,
+    );
   });
 
   test('hard quest ignores easier completions', () async {
@@ -82,6 +93,50 @@ void main() {
     );
     expect((await service.watchDailyQuest(date).first).currentValue, 0);
   });
+
+  test(
+    'undo recomputes progress without removing unrelated contributions',
+    () async {
+      for (var index = 0; index < 4; index++) {
+        await _insertHabit(database, id: 'habit-$index');
+      }
+      final date = LocalDate(2026, 8, 10);
+      final quest = await service.watchDailyQuest(date).first;
+      for (var index = 0; index <= quest.targetValue; index++) {
+        await service.recordHabitCompletion(
+          habitId: 'habit-$index',
+          difficulty: HabitDifficulty.easy,
+          logicalDate: date,
+          completedAt: DateTime.utc(2026, 8, 10, 9, index),
+        );
+        await database
+            .into(database.habitEntries)
+            .insert(
+              HabitEntriesCompanion.insert(
+                id: 'entry-$index',
+                habitId: 'habit-$index',
+                scheduledDate: date.toIso8601String(),
+                status: HabitEntryStatus.completed.name,
+              ),
+            );
+      }
+      await (database.delete(
+        database.habitEntries,
+      )..where((row) => row.id.equals('entry-${quest.targetValue}'))).go();
+
+      await service.revokeHabitCompletion(logicalDate: date);
+
+      final unchanged = await service.watchDailyQuest(date).first;
+      expect(unchanged.status, DailyQuestStatus.completed);
+      expect(unchanged.currentValue, quest.targetValue);
+      expect(
+        await (database.select(
+          database.experienceTransactions,
+        )..where((row) => row.sourceType.equals('dailyQuest'))).get(),
+        hasLength(1),
+      );
+    },
+  );
 }
 
 Future<void> _insertHabit(

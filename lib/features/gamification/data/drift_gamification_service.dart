@@ -50,6 +50,17 @@ final class DriftGamificationService implements GamificationService {
   }
 
   @override
+  Future<void> revokeHabitCompletion({
+    required String habitId,
+    required LocalDate logicalDate,
+  }) async {
+    final sourceKey = 'habitCompletion:$habitId:$logicalDate';
+    await (database.delete(
+      database.experienceTransactions,
+    )..where((row) => row.sourceKey.equals(sourceKey))).go();
+  }
+
+  @override
   Stream<int> watchTotalExperience() {
     final amount = database.experienceTransactions.amount.sum();
     final query = database.selectOnly(database.experienceTransactions)

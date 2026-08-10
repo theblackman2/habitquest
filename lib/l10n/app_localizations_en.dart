@@ -195,6 +195,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get celebrationContinue => 'Continue';
 
   @override
+  String get hapticsTitle => 'Haptic feedback';
+
+  @override
+  String get hapticsDescription =>
+      'Use a gentle vibration when a habit is completed.';
+
+  @override
+  String get soundTitle => 'Completion sounds';
+
+  @override
+  String get soundDescription =>
+      'Play a short system sound when a habit is completed.';
+
+  @override
+  String get completionRecorded => 'Habit completed';
+
+  @override
+  String get completionUndone => 'Completion undone';
+
+  @override
   String habitNumericProgress(String value, String target, String unit) {
     return '$value of $target $unit';
   }

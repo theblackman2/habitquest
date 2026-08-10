@@ -72,6 +72,61 @@ final class DriftQuestService implements QuestService {
     });
   }
 
+  @override
+  Future<void> revokeHabitCompletion({required LocalDate logicalDate}) {
+    return database.transaction(() async {
+      final quest =
+          await (database.select(database.questInstances)..where(
+                (row) => row.logicalDate.equals(logicalDate.toIso8601String()),
+              ))
+              .getSingleOrNull();
+      if (quest == null) return;
+      final template = DailyQuestTemplate.values.byName(quest.templateId);
+      final completions =
+          database.select(database.habitEntries).join([
+            innerJoin(
+              database.habits,
+              database.habits.id.equalsExp(database.habitEntries.habitId),
+            ),
+          ])..where(
+            database.habitEntries.scheduledDate.equals(
+                  logicalDate.toIso8601String(),
+                ) &
+                database.habitEntries.status.equals(
+                  HabitEntryStatus.completed.name,
+                ),
+          );
+      if (template == DailyQuestTemplate.completeHard) {
+        completions.where(
+          database.habits.difficulty.equals(HabitDifficulty.hard.name),
+        );
+      }
+      final next = math.min(
+        (await completions.get()).length,
+        quest.targetValue,
+      );
+      final completed = next >= quest.targetValue;
+      await (database.update(
+        database.questInstances,
+      )..where((row) => row.id.equals(quest.id))).write(
+        db.QuestInstancesCompanion(
+          currentValue: Value(next),
+          status: Value(
+            completed
+                ? DailyQuestStatus.completed.name
+                : DailyQuestStatus.active.name,
+          ),
+          completedAt: Value(completed ? quest.completedAt : null),
+        ),
+      );
+      if (!completed) {
+        await (database.delete(
+          database.experienceTransactions,
+        )..where((row) => row.sourceKey.equals('dailyQuest:${quest.id}'))).go();
+      }
+    });
+  }
+
   Future<DailyQuest> _ensureQuest(LocalDate date) async {
     final dateValue = date.toIso8601String();
     final existing = await (database.select(

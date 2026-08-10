@@ -374,6 +374,42 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get celebrationContinue;
 
+  /// No description provided for @hapticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic feedback'**
+  String get hapticsTitle;
+
+  /// No description provided for @hapticsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a gentle vibration when a habit is completed.'**
+  String get hapticsDescription;
+
+  /// No description provided for @soundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion sounds'**
+  String get soundTitle;
+
+  /// No description provided for @soundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a short system sound when a habit is completed.'**
+  String get soundDescription;
+
+  /// No description provided for @completionRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit completed'**
+  String get completionRecorded;
+
+  /// No description provided for @completionUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion undone'**
+  String get completionUndone;
+
   /// No description provided for @habitNumericProgress.
   ///
   /// In en, this message translates to:

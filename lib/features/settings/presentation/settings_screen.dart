@@ -140,6 +140,26 @@ class SettingsScreen extends ConsumerWidget {
                         .read(themeControllerProvider.notifier)
                         .setSettings(theme.copyWith(reducedMotion: enabled)),
                   ),
+                  SwitchListTile.adaptive(
+                    key: const Key('haptics-setting'),
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(strings.hapticsTitle),
+                    subtitle: Text(strings.hapticsDescription),
+                    value: preferences.hapticsEnabled,
+                    onChanged: (enabled) => ref
+                        .read(habitPreferencesControllerProvider.notifier)
+                        .setCompletionFeedback(hapticsEnabled: enabled),
+                  ),
+                  SwitchListTile.adaptive(
+                    key: const Key('sound-setting'),
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(strings.soundTitle),
+                    subtitle: Text(strings.soundDescription),
+                    value: preferences.soundEnabled,
+                    onChanged: (enabled) => ref
+                        .read(habitPreferencesControllerProvider.notifier)
+                        .setCompletionFeedback(soundEnabled: enabled),
+                  ),
                 ],
               ),
             ),

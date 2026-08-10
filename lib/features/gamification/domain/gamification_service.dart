@@ -9,6 +9,11 @@ abstract interface class GamificationService {
     required DateTime earnedAt,
   });
 
+  Future<void> revokeHabitCompletion({
+    required String habitId,
+    required LocalDate logicalDate,
+  });
+
   Stream<int> watchTotalExperience();
 
   LevelProgress calculateLevel(int totalExperience);

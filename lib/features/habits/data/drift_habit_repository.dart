@@ -222,12 +222,30 @@ final class DriftHabitRepository implements domain.HabitRepository {
     DateTime changedAt,
   ) {
     return database.transaction(() async {
+      final existing =
+          await (database.select(database.habitEntries)..where(
+                (row) =>
+                    row.habitId.equals(habitId) &
+                    row.scheduledDate.equals(logicalDate.toIso8601String()),
+              ))
+              .getSingleOrNull();
+      final habit = await (database.select(
+        database.habits,
+      )..where((row) => row.id.equals(habitId))).getSingleOrNull();
       await (database.delete(database.habitEntries)..where(
             (row) =>
                 row.habitId.equals(habitId) &
                 row.scheduledDate.equals(logicalDate.toIso8601String()),
           ))
           .go();
+      if (existing?.status == domain.HabitEntryStatus.completed.name &&
+          habit != null) {
+        await _gamification.revokeHabitCompletion(
+          habitId: habitId,
+          logicalDate: logicalDate,
+        );
+        await _quests.revokeHabitCompletion(logicalDate: logicalDate);
+      }
       await _queueEntryRefresh(habitId, logicalDate, changedAt);
     });
   }

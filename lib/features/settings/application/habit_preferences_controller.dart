@@ -11,6 +11,8 @@ final class HabitPreferences {
     this.dailyReminderEnabled = false,
     this.dailyReminderMinuteOfDay = 20 * 60,
     this.historicalEditingWindow = HistoricalEditingWindow.lastSevenDays,
+    this.hapticsEnabled = true,
+    this.soundEnabled = true,
   }) : assert(
          dailyReminderMinuteOfDay >= 0 && dailyReminderMinuteOfDay < 24 * 60,
        );
@@ -19,12 +21,16 @@ final class HabitPreferences {
   final bool dailyReminderEnabled;
   final int dailyReminderMinuteOfDay;
   final HistoricalEditingWindow historicalEditingWindow;
+  final bool hapticsEnabled;
+  final bool soundEnabled;
 
   HabitPreferences copyWith({
     WeekStart? weekStart,
     bool? dailyReminderEnabled,
     int? dailyReminderMinuteOfDay,
     HistoricalEditingWindow? historicalEditingWindow,
+    bool? hapticsEnabled,
+    bool? soundEnabled,
   }) {
     return HabitPreferences(
       weekStart: weekStart ?? this.weekStart,
@@ -33,6 +39,8 @@ final class HabitPreferences {
           dailyReminderMinuteOfDay ?? this.dailyReminderMinuteOfDay,
       historicalEditingWindow:
           historicalEditingWindow ?? this.historicalEditingWindow,
+      hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
+      soundEnabled: soundEnabled ?? this.soundEnabled,
     );
   }
 
@@ -42,7 +50,9 @@ final class HabitPreferences {
         other.weekStart == weekStart &&
         other.dailyReminderEnabled == dailyReminderEnabled &&
         other.dailyReminderMinuteOfDay == dailyReminderMinuteOfDay &&
-        other.historicalEditingWindow == historicalEditingWindow;
+        other.historicalEditingWindow == historicalEditingWindow &&
+        other.hapticsEnabled == hapticsEnabled &&
+        other.soundEnabled == soundEnabled;
   }
 
   @override
@@ -51,6 +61,8 @@ final class HabitPreferences {
     dailyReminderEnabled,
     dailyReminderMinuteOfDay,
     historicalEditingWindow,
+    hapticsEnabled,
+    soundEnabled,
   );
 }
 
@@ -66,6 +78,8 @@ final class SharedPreferencesHabitPreferencesRepository
   static const _dailyReminderEnabledKey = 'daily_reminder_enabled';
   static const _dailyReminderMinuteKey = 'daily_reminder_minute';
   static const _historicalEditingWindowKey = 'historical_editing_window';
+  static const _hapticsEnabledKey = 'haptics_enabled';
+  static const _soundEnabledKey = 'sound_enabled';
 
   @override
   Future<HabitPreferences> load() async {
@@ -85,6 +99,8 @@ final class SharedPreferencesHabitPreferencesRepository
             value.name == preferences.getString(_historicalEditingWindowKey),
         orElse: () => HistoricalEditingWindow.lastSevenDays,
       ),
+      hapticsEnabled: preferences.getBool(_hapticsEnabledKey) ?? true,
+      soundEnabled: preferences.getBool(_soundEnabledKey) ?? true,
     );
   }
 
@@ -105,6 +121,8 @@ final class SharedPreferencesHabitPreferencesRepository
         _historicalEditingWindowKey,
         preferences.historicalEditingWindow.name,
       ),
+      storage.setBool(_hapticsEnabledKey, preferences.hapticsEnabled),
+      storage.setBool(_soundEnabledKey, preferences.soundEnabled),
     ]);
   }
 }
@@ -148,6 +166,19 @@ final class HabitPreferencesController extends AsyncNotifier<HabitPreferences> {
     final current = state.value ?? const HabitPreferences();
     await _persist(
       current.copyWith(historicalEditingWindow: historicalEditingWindow),
+    );
+  }
+
+  Future<void> setCompletionFeedback({
+    bool? hapticsEnabled,
+    bool? soundEnabled,
+  }) async {
+    final current = state.value ?? const HabitPreferences();
+    await _persist(
+      current.copyWith(
+        hapticsEnabled: hapticsEnabled,
+        soundEnabled: soundEnabled,
+      ),
     );
   }
 

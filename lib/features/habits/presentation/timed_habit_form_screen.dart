@@ -7,6 +7,8 @@ import '../../../app/theme/design_tokens.dart';
 import '../../../core/presentation/components/hq_button.dart';
 import '../../../core/presentation/components/hq_card.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../settings/application/habit_preferences_controller.dart';
+import '../../today/application/completion_feedback_service.dart';
 import '../application/habit_services.dart';
 import '../application/timer_service.dart';
 import '../domain/habit_models.dart';
@@ -176,6 +178,70 @@ class _TimerPanelState extends ConsumerState<TimedHabitTimerPanel> {
     await _refresh();
   }
 
+  Future<void> _finish() async {
+    setState(() => _busy = true);
+    try {
+      final date = ref.read(currentLocalDateProvider);
+      final entry = await ref
+          .read(timerServiceProvider)
+          .finish(habitId: widget.habit.id, logicalDate: date);
+      if (entry.status == HabitEntryStatus.completed) {
+        final preferences =
+            ref.read(habitPreferencesControllerProvider).value ??
+            const HabitPreferences();
+        try {
+          await ref
+              .read(completionFeedbackServiceProvider)
+              .play(
+                haptics: preferences.hapticsEnabled,
+                sound: preferences.soundEnabled,
+              );
+        } catch (_) {
+          // Timer completion remains successful without device feedback.
+        }
+        if (mounted) {
+          final strings = AppLocalizations.of(context);
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(strings.completionRecorded),
+                action: SnackBarAction(
+                  label: strings.undoAction,
+                  onPressed: () => _undo(date),
+                ),
+              ),
+            );
+        }
+      }
+    } finally {
+      await _refresh();
+    }
+  }
+
+  Future<void> _undo(LocalDate date) async {
+    try {
+      await ref
+          .read(entryEditingServiceProvider)
+          .undo(habitId: widget.habit.id, date: date);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).completionUndone),
+          ),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).errorStateDescription),
+          ),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context);
@@ -224,14 +290,7 @@ class _TimerPanelState extends ConsumerState<TimedHabitTimerPanel> {
           HqButton(
             label: s.finishTimer,
             variant: HqButtonVariant.secondary,
-            onPressed: _busy
-                ? null
-                : () => _action(
-                    (service) async => service.finish(
-                      habitId: widget.habit.id,
-                      logicalDate: ref.read(currentLocalDateProvider),
-                    ),
-                  ),
+            onPressed: _busy ? null : _finish,
           ),
         ],
       ],

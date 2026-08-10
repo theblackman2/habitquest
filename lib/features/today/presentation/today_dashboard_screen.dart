@@ -10,6 +10,8 @@ import '../../habits/domain/habit_models.dart';
 import '../../habits/presentation/numeric_habit_form_screen.dart';
 import '../../gamification/application/gamification_providers.dart';
 import '../../gamification/domain/celebration_coordinator.dart';
+import '../../settings/application/habit_preferences_controller.dart';
+import '../application/completion_feedback_service.dart';
 import '../application/today_dashboard_service.dart';
 import '../domain/today_dashboard.dart';
 import 'widgets/daily_completion_card.dart';
@@ -115,31 +117,42 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
     try {
       final date = ref.read(todayDashboardProvider).requireValue.date;
       final completion = ref.read(completionServiceProvider);
+      HabitEntry? result;
       switch (habit.type) {
         case HabitType.binary:
-          await completion.completeBinary(habitId: habit.id, logicalDate: date);
+          result = await completion.completeBinary(
+            habitId: habit.id,
+            logicalDate: date,
+          );
         case HabitType.numeric:
           if (!mounted) return;
+          HabitEntry? numericResult;
           await showModalBottomSheet<void>(
             context: context,
             isScrollControlled: true,
             builder: (_) => NumericEntrySheet(
               habit: habit,
-              onSubmit: (value) => completion.recordNumeric(
-                habitId: habit.id,
-                logicalDate: date,
-                value: value,
-              ),
+              onSubmit: (value) async {
+                numericResult = await completion.recordNumeric(
+                  habitId: habit.id,
+                  logicalDate: date,
+                  value: value,
+                );
+              },
             ),
           );
+          result = numericResult;
         case HabitType.avoidance:
           if (!await _confirmAvoidance()) return;
-          await completion.confirmAvoidanceSuccess(
+          result = await completion.confirmAvoidanceSuccess(
             habitId: habit.id,
             logicalDate: date,
           );
         case HabitType.timed:
           break;
+      }
+      if (result?.status == HabitEntryStatus.completed && mounted) {
+        await _showCompletionFeedback(habit.id, date);
       }
     } catch (_) {
       if (mounted) {
@@ -150,6 +163,56 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
       }
     } finally {
       if (mounted) setState(() => _busyHabitIds.remove(habit.id));
+    }
+  }
+
+  Future<void> _showCompletionFeedback(String habitId, LocalDate date) async {
+    final preferences =
+        ref.read(habitPreferencesControllerProvider).value ??
+        const HabitPreferences();
+    try {
+      await ref
+          .read(completionFeedbackServiceProvider)
+          .play(
+            haptics: preferences.hapticsEnabled,
+            sound: preferences.soundEnabled,
+          );
+    } catch (_) {
+      // Completion remains successful if device feedback is unavailable.
+    }
+    if (!mounted) return;
+    final strings = AppLocalizations.of(context);
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(strings.completionRecorded),
+          action: SnackBarAction(
+            label: strings.undoAction,
+            onPressed: () => _undoCompletion(habitId, date),
+          ),
+        ),
+      );
+  }
+
+  Future<void> _undoCompletion(String habitId, LocalDate date) async {
+    try {
+      await ref
+          .read(entryEditingServiceProvider)
+          .undo(habitId: habitId, date: date);
+      if (mounted) {
+        final strings = AppLocalizations.of(context);
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(strings.completionUndone)));
+      }
+    } catch (_) {
+      if (mounted) {
+        final strings = AppLocalizations.of(context);
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(strings.errorStateDescription)));
+      }
     }
   }
 

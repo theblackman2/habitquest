@@ -95,6 +95,13 @@ and perfect-day events only fire on an in-session transition. Celebration
 animation uses the shared motion tokens and becomes immediate in reduced-motion
 mode.
 
+Completion feedback is a platform boundary driven by persisted haptic and sound
+preferences; unavailable device feedback never invalidates a successful data
+write. Today exposes a localized undo action after a completed entry. Undo runs
+transactionally and removes the entry, its idempotent habit XP, any qualifying
+daily-quest increment/reward, and queues a widget refresh. Earned achievements
+remain monotonic and are not revoked.
+
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
 unapproved metadata, and become a no-op in release builds. Versioned reference

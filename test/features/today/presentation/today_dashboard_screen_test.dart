@@ -14,6 +14,7 @@ import 'package:habitquest/features/gamification/domain/streak_service.dart';
 import 'package:habitquest/features/quests/application/quest_providers.dart';
 import 'package:habitquest/features/quests/domain/daily_quest.dart';
 import 'package:habitquest/features/today/application/today_dashboard_service.dart';
+import 'package:habitquest/features/today/application/completion_feedback_service.dart';
 import 'package:habitquest/features/today/domain/today_dashboard.dart';
 import 'package:habitquest/features/today/presentation/today_dashboard_screen.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
@@ -79,6 +80,33 @@ void main() {
 
     expect(completion.binaryHabitId, 'habit-1');
     expect(completion.logicalDate, LocalDate(2026, 8, 10));
+  });
+
+  testWidgets('plays configured feedback and offers transactional undo', (
+    tester,
+  ) async {
+    final completion = _RecordingCompletionService();
+    final feedback = _RecordingFeedbackService();
+    final editing = _RecordingEntryEditingService();
+    await _pumpDashboard(
+      tester,
+      dashboard: _dashboardWith(_aggregate()),
+      completion: completion,
+      feedback: feedback,
+      entryEditing: editing,
+    );
+
+    await tester.tap(find.byKey(const Key('habit-action-habit-1')));
+    await tester.pumpAndSettle();
+    expect(feedback.haptics, isTrue);
+    expect(feedback.sound, isTrue);
+    expect(find.text('Habit completed'), findsOneWidget);
+
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(editing.undoneHabitId, 'habit-1');
+    expect(editing.undoneDate, LocalDate(2026, 8, 10));
+    expect(find.text('Completion undone'), findsOneWidget);
   });
 
   testWidgets('records numeric progress through a two-step action', (
@@ -273,6 +301,8 @@ Future<void> _pumpDashboard(
   Locale? locale,
   Stream<List<AchievementProgress>>? achievementStream,
   AchievementService? achievementService,
+  CompletionFeedbackService? feedback,
+  EntryEditingService? entryEditing,
 }) async {
   tester.view.physicalSize = const Size(800, 1400);
   tester.view.devicePixelRatio = 1;
@@ -314,6 +344,11 @@ Future<void> _pumpDashboard(
         ),
         if (achievementService != null)
           achievementServiceProvider.overrideWithValue(achievementService),
+        completionFeedbackServiceProvider.overrideWithValue(
+          feedback ?? _RecordingFeedbackService(),
+        ),
+        if (entryEditing != null)
+          entryEditingServiceProvider.overrideWithValue(entryEditing),
         if (completion != null)
           completionServiceProvider.overrideWithValue(completion),
       ],
@@ -468,4 +503,47 @@ final class _RecordingAchievementService implements AchievementService {
 
   @override
   Stream<List<AchievementProgress>> watchProgress() => const Stream.empty();
+}
+
+final class _RecordingFeedbackService implements CompletionFeedbackService {
+  bool? haptics;
+  bool? sound;
+
+  @override
+  Future<void> play({required bool haptics, required bool sound}) async {
+    this.haptics = haptics;
+    this.sound = sound;
+  }
+}
+
+final class _RecordingEntryEditingService implements EntryEditingService {
+  String? undoneHabitId;
+  LocalDate? undoneDate;
+
+  @override
+  Future<void> undo({required String habitId, required LocalDate date}) async {
+    undoneHabitId = habitId;
+    undoneDate = date;
+  }
+
+  @override
+  Future<HabitEntry> correctBinary({
+    required String habitId,
+    required LocalDate date,
+    required HabitEntryStatus status,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<HabitEntry> setNote({
+    required String habitId,
+    required LocalDate date,
+    required String? note,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<HabitEntry> skip({
+    required String habitId,
+    required LocalDate date,
+    String? note,
+  }) => throw UnimplementedError();
 }

@@ -37,4 +37,6 @@ abstract interface class QuestService {
     required LocalDate logicalDate,
     required DateTime completedAt,
   });
+
+  Future<void> revokeHabitCompletion({required LocalDate logicalDate});
 }
