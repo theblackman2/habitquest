@@ -313,5 +313,7 @@
   "totalCompletionsStatistic": "Total des réussites",
   "weekCompletionsStatistic": "Réussites cette semaine",
   "totalXpStatistic": "XP totaux",
-  "trackedDaysStatistic": "Jours avec activité"
+  "trackedDaysStatistic": "Jours avec activité",
+  "habitCompletionRate": "Taux de réussite",
+  "currentStreakStatistic": "Série actuelle"
 }

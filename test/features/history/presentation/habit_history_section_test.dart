@@ -4,6 +4,7 @@ import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
 import 'package:habitquest/features/history/domain/habit_history.dart';
 import 'package:habitquest/features/history/presentation/habit_history_section.dart';
+import 'package:habitquest/features/gamification/domain/streak_service.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
 
 void main() {
@@ -28,6 +29,11 @@ void main() {
     );
 
     expect(find.text('Habit history'), findsOneWidget);
+    expect(find.bySemanticsLabel('Completion rate: 75%'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Current streak: 3 day streak'),
+      findsOneWidget,
+    );
     expect(find.text('Recent entries'), findsOneWidget);
     expect(find.textContaining('4 glasses'), findsOneWidget);
     expect(
@@ -73,6 +79,11 @@ HabitHistory _history() {
     aggregate: aggregate,
     firstWeekday: DateTime.monday,
     entries: [entry],
+    statistics: const HabitStatistics(
+      totalCompletions: 12,
+      completionPercentage: 75,
+      currentStreak: HabitStreak(count: 3, unit: HabitStreakUnit.days),
+    ),
     days: [
       for (var offset = 83; offset >= 0; offset--)
         HabitHeatmapDay(

@@ -972,4 +972,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get trackedDaysStatistic => 'Jours avec activité';
+
+  @override
+  String get habitCompletionRate => 'Taux de réussite';
+
+  @override
+  String get currentStreakStatistic => 'Série actuelle';
 }

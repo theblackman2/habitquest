@@ -961,4 +961,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trackedDaysStatistic => 'Days with activity';
+
+  @override
+  String get habitCompletionRate => 'Completion rate';
+
+  @override
+  String get currentStreakStatistic => 'Current streak';
 }

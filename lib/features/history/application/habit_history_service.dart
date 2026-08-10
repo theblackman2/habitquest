@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../habits/application/habit_services.dart';
 import '../../habits/domain/habit_models.dart';
 import '../../settings/application/habit_preferences_controller.dart';
+import '../../gamification/domain/streak_service.dart';
 import '../domain/habit_history.dart';
 import 'month_calendar_service.dart';
 
@@ -59,10 +60,12 @@ final habitHistoryProvider = Provider.family<AsyncValue<HabitHistory?>, String>(
 );
 
 final class HabitHistoryService {
-  HabitHistoryService({ScheduleEngine? schedules})
-    : _schedules = schedules ?? const DefaultScheduleEngine();
+  HabitHistoryService({ScheduleEngine? schedules, StreakService? streaks})
+    : _schedules = schedules ?? const DefaultScheduleEngine(),
+      _streaks = streaks ?? StreakService();
 
   final ScheduleEngine _schedules;
+  final StreakService _streaks;
 
   HabitHistory build({
     required HabitAggregate aggregate,
@@ -79,22 +82,65 @@ final class HabitHistoryService {
         : DateTime.sunday;
     final endOfWeek = today.addDays((firstWeekday + 6 - today.weekday + 7) % 7);
     final startDate = endOfWeek.addDays(-83);
+    final days = [
+      for (var offset = 0; offset < 84; offset++)
+        _day(
+          aggregate: aggregate,
+          date: startDate.addDays(offset),
+          today: today,
+          entries: habitEntries,
+          pauses: pauses,
+          firstWeekday: firstWeekday,
+        ),
+    ];
     return HabitHistory(
       aggregate: aggregate,
       firstWeekday: firstWeekday,
       entries: habitEntries,
-      days: [
-        for (var offset = 0; offset < 84; offset++)
-          _day(
-            aggregate: aggregate,
-            date: startDate.addDays(offset),
-            today: today,
-            entries: habitEntries,
-            pauses: pauses,
-            firstWeekday: firstWeekday,
-          ),
-      ],
+      days: days,
+      statistics: HabitStatistics(
+        totalCompletions: habitEntries
+            .where((entry) => entry.status == HabitEntryStatus.completed)
+            .length,
+        completionPercentage: _completionPercentage(aggregate.habit, days),
+        currentStreak: _streaks.habitStreak(
+          aggregate: aggregate,
+          today: today,
+          entries: habitEntries,
+          pausePeriods: pauses,
+          weekStart: weekStart,
+        ),
+      ),
     );
+  }
+
+  int _completionPercentage(Habit habit, List<HabitHeatmapDay> days) {
+    var earned = 0.0;
+    var scheduled = 0;
+    for (final day in days) {
+      switch (day.state) {
+        case HabitHeatmapState.completed:
+          scheduled++;
+          earned++;
+        case HabitHeatmapState.partial:
+          scheduled++;
+          final entry = day.entry!;
+          earned += switch (habit.type) {
+            HabitType.numeric =>
+              ((entry.numericValue ?? 0) / habit.targetValue!).clamp(0, 1),
+            HabitType.timed =>
+              ((entry.durationSeconds ?? 0) / habit.targetValue!).clamp(0, 1),
+            HabitType.binary || HabitType.avoidance => 0,
+          };
+        case HabitHeatmapState.missed:
+          scheduled++;
+        case HabitHeatmapState.unscheduled ||
+            HabitHeatmapState.skipped ||
+            HabitHeatmapState.paused:
+          break;
+      }
+    }
+    return scheduled == 0 ? 0 : ((earned / scheduled) * 100).round();
   }
 
   HabitHeatmapDay _day({

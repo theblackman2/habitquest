@@ -1795,6 +1795,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days with activity'**
   String get trackedDaysStatistic;
+
+  /// No description provided for @habitCompletionRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion rate'**
+  String get habitCompletionRate;
+
+  /// No description provided for @currentStreakStatistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get currentStreakStatistic;
 }
 
 class _AppLocalizationsDelegate

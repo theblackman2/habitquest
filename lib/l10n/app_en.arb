@@ -313,5 +313,7 @@
   "totalCompletionsStatistic": "Total completions",
   "weekCompletionsStatistic": "Completed this week",
   "totalXpStatistic": "Total XP",
-  "trackedDaysStatistic": "Days with activity"
+  "trackedDaysStatistic": "Days with activity",
+  "habitCompletionRate": "Completion rate",
+  "currentStreakStatistic": "Current streak"
 }

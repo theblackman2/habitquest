@@ -122,6 +122,10 @@ Overview statistics use one reactive SQLite projection with scalar aggregates
 for active habits, completions, XP, weekly completions, and distinct activity
 days. Drift invalidates the projection when any source table changes, avoiding
 full entry hydration and presentation-layer counting.
+Habit-level statistics are calculated alongside the heatmap: total persisted
+completions, proportional twelve-week completion rate, and the schedule-aware
+current streak. Skips and pauses are neutral, and numeric/timed partial entries
+contribute their clamped target ratio to the completion rate.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

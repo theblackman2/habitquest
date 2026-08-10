@@ -36,6 +36,9 @@ void main() {
     expect(_day(history, 8).state, HabitHeatmapState.missed);
     expect(_day(history, 11).state, HabitHeatmapState.unscheduled);
     expect(history.entries.first.logicalDate, LocalDate(2026, 8, 6));
+    expect(history.statistics.totalCompletions, 1);
+    expect(history.statistics.completionPercentage, 30);
+    expect(history.statistics.currentStreak.count, 0);
   });
 }
 
@@ -54,7 +57,7 @@ HabitAggregate _aggregate() {
       difficulty: HabitDifficulty.easy,
       targetValue: 8,
       unit: 'glasses',
-      startDate: LocalDate(2026, 5, 1),
+      startDate: LocalDate(2026, 8, 4),
       status: HabitStatus.active,
       createdAt: instant,
       updatedAt: instant,

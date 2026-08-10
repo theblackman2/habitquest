@@ -7,6 +7,7 @@ import '../../../core/presentation/components/hq_card.dart';
 import '../../../core/presentation/components/hq_state_panel.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../habits/domain/habit_models.dart';
+import '../../gamification/domain/streak_service.dart';
 import '../application/habit_history_service.dart';
 import '../domain/habit_history.dart';
 
@@ -45,6 +46,8 @@ class HabitHistoryView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _HabitStatisticsSummary(statistics: history.statistics),
+        SizedBox(height: context.spacing.xl),
         Text(
           strings.habitHistoryTitle,
           style: Theme.of(context).textTheme.titleLarge,
@@ -78,6 +81,69 @@ class HabitHistoryView extends StatelessWidget {
                 ),
               ),
       ],
+    );
+  }
+}
+
+class _HabitStatisticsSummary extends StatelessWidget {
+  const _HabitStatisticsSummary({required this.statistics});
+
+  final HabitStatistics statistics;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final streak = switch (statistics.currentStreak.unit) {
+      HabitStreakUnit.days => strings.habitDayStreak(
+        statistics.currentStreak.count,
+      ),
+      HabitStreakUnit.weeks => strings.habitWeekStreak(
+        statistics.currentStreak.count,
+      ),
+      HabitStreakUnit.months => strings.habitMonthStreak(
+        statistics.currentStreak.count,
+      ),
+    };
+    return Wrap(
+      spacing: context.spacing.sm,
+      runSpacing: context.spacing.sm,
+      children: [
+        _HabitStatisticChip(
+          label: strings.totalCompletionsStatistic,
+          value: '${statistics.totalCompletions}',
+        ),
+        _HabitStatisticChip(
+          label: strings.habitCompletionRate,
+          value: '${statistics.completionPercentage}%',
+        ),
+        _HabitStatisticChip(
+          label: strings.currentStreakStatistic,
+          value: streak,
+        ),
+      ],
+    );
+  }
+}
+
+class _HabitStatisticChip extends StatelessWidget {
+  const _HabitStatisticChip({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: '$label: $value',
+      excludeSemantics: true,
+      child: Chip(
+        avatar: Icon(
+          Icons.insights_rounded,
+          size: 18,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        label: Text('$label · $value'),
+      ),
     );
   }
 }
