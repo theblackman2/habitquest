@@ -1,0 +1,11 @@
+"widget_daily_progress" = "Dayforge · Aujourd’hui";
+"widget_open_to_sync" = "Ouvrir pour synchroniser";
+"widget_percent_complete" = "%d%% terminé";
+"widget_habits_completed" = "%d habitudes sur %d terminées";
+"widget_display_name" = "Progression du jour";
+"widget_description" = "Consultez la progression Dayforge du jour en un coup d’œil.";
+"habit_widget_no_habit" = "Choisir une habitude";
+"habit_widget_streak" = "Série de %d jours";
+"habit_widget_display_name" = "Une habitude";
+"habit_widget_description" = "Gardez une habitude Dayforge en vue.";
+"widget_complete" = "Terminer";
