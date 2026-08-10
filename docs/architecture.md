@@ -194,6 +194,9 @@ Replace-mode restore validates the complete archive before opening one SQLite
 transaction, deletes child-to-parent, inserts parent-to-child, and commits only
 after every row succeeds. Any constraint or decoding failure rolls the entire
 database back to its pre-import contents.
+Committed `.habitquest` fixtures cover valid v1, checksum-corrupt v1, and
+unsupported future v2 archives. `tool/generate_backup_fixtures.dart` rebuilds
+them from the production schema contracts so compatibility tests stay explicit.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
