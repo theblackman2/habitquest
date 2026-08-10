@@ -7,6 +7,7 @@ import '../../settings/application/habit_preferences_controller.dart';
 import '../domain/month_calendar.dart';
 
 typedef MonthKey = ({int year, int month});
+typedef HistoryRangeKey = ({LocalDate start, LocalDate end});
 
 final monthEntriesProvider = StreamProvider.family<List<HabitEntry>, MonthKey>((
   ref,
@@ -22,6 +23,51 @@ final monthEntriesProvider = StreamProvider.family<List<HabitEntry>, MonthKey>((
 final historyPausePeriodsProvider = StreamProvider<List<HabitPausePeriod>>(
   (ref) => ref.watch(habitRepositoryProvider).watchAllPausePeriods(),
 );
+
+final historyRangeEntriesProvider =
+    StreamProvider.family<List<HabitEntry>, HistoryRangeKey>((ref, key) {
+      final firstOfMonth = LocalDate(key.start.year, key.start.month, 1);
+      final weekFloor = key.start.addDays(-6);
+      final queryStart = firstOfMonth.isBefore(weekFloor)
+          ? firstOfMonth
+          : weekFloor;
+      return ref
+          .watch(habitRepositoryProvider)
+          .watchEntriesBetween(queryStart, key.end);
+    });
+
+final weekCalendarProvider =
+    Provider.family<AsyncValue<WeekCalendar>, LocalDate>((ref, startDate) {
+      final endDate = startDate.addDays(6);
+      final data = _watchHistoryData(ref, (start: startDate, end: endDate));
+      return data.whenData(
+        (value) => MonthCalendarService().buildWeek(
+          startDate: startDate,
+          today: value.today,
+          habits: value.habits,
+          entries: value.entries,
+          pausePeriods: value.pauses,
+          weekStart: value.preferences.weekStart,
+        ),
+      );
+    });
+
+final historyDayProvider = Provider.family<AsyncValue<HistoryDay>, LocalDate>((
+  ref,
+  date,
+) {
+  final data = _watchHistoryData(ref, (start: date, end: date));
+  return data.whenData(
+    (value) => MonthCalendarService().buildDay(
+      date: date,
+      today: value.today,
+      habits: value.habits,
+      entries: value.entries,
+      pausePeriods: value.pauses,
+      weekStart: value.preferences.weekStart,
+    ),
+  );
+});
 
 final monthCalendarProvider =
     Provider.family<AsyncValue<MonthCalendar>, MonthKey>((ref, key) {
@@ -99,6 +145,75 @@ final class MonthCalendarService {
           ),
       ],
     );
+  }
+
+  WeekCalendar buildWeek({
+    required LocalDate startDate,
+    required LocalDate today,
+    required Iterable<HabitAggregate> habits,
+    required Iterable<HabitEntry> entries,
+    required Iterable<HabitPausePeriod> pausePeriods,
+    required WeekStart weekStart,
+  }) {
+    final aggregates = habits.toList(growable: false);
+    final allEntries = entries.toList(growable: false);
+    final allPauses = pausePeriods.toList(growable: false);
+    return WeekCalendar(
+      startDate: startDate,
+      days: [
+        for (var offset = 0; offset < 7; offset++)
+          _summarize(
+            date: startDate.addDays(offset),
+            today: today,
+            habits: aggregates,
+            entries: allEntries,
+            pauses: allPauses,
+            weekStart: weekStart,
+          ),
+      ],
+    );
+  }
+
+  HistoryDay buildDay({
+    required LocalDate date,
+    required LocalDate today,
+    required Iterable<HabitAggregate> habits,
+    required Iterable<HabitEntry> entries,
+    required Iterable<HabitPausePeriod> pausePeriods,
+    required WeekStart weekStart,
+  }) {
+    if (date.isAfter(today)) return HistoryDay(date: date, items: const []);
+    final allEntries = entries.toList(growable: false);
+    final allPauses = pausePeriods.toList(growable: false);
+    final items = <HistoryDayItem>[];
+    for (final aggregate in habits) {
+      final historical = _historicalAggregate(aggregate, date);
+      if (historical == null) continue;
+      final habitEntries = allEntries
+          .where((entry) => entry.habitId == aggregate.habit.id)
+          .toList(growable: false);
+      final entry = habitEntries
+          .where((entry) => entry.logicalDate == date)
+          .firstOrNull;
+      final evaluation = _schedules.evaluate(
+        habit: historical.habit,
+        schedule: historical.schedule,
+        date: date,
+        entries: habitEntries.where(
+          (entry) => entry.logicalDate.isBefore(date),
+        ),
+        pausePeriods: allPauses.where(
+          (pause) => pause.habitId == aggregate.habit.id,
+        ),
+        weekStartWeekday: weekStart == WeekStart.monday
+            ? DateTime.monday
+            : DateTime.sunday,
+      );
+      if (evaluation.isDue || entry != null) {
+        items.add(HistoryDayItem(aggregate: historical, entry: entry));
+      }
+    }
+    return HistoryDay(date: date, items: items);
   }
 
   CalendarDaySummary _summarize({
@@ -190,6 +305,48 @@ final class MonthCalendarService {
           ((entry.durationSeconds ?? 0) / habit.targetValue!).clamp(0, 1),
         HabitType.binary || HabitType.avoidance => 0,
       };
+}
+
+typedef _HistoryData = ({
+  LocalDate today,
+  List<HabitAggregate> habits,
+  List<HabitEntry> entries,
+  List<HabitPausePeriod> pauses,
+  HabitPreferences preferences,
+});
+
+AsyncValue<_HistoryData> _watchHistoryData(Ref ref, HistoryRangeKey range) {
+  final habits = ref.watch(allHabitsProvider);
+  final entries = ref.watch(historyRangeEntriesProvider(range));
+  final pauses = ref.watch(historyPausePeriodsProvider);
+  final preferences = ref.watch(habitPreferencesControllerProvider);
+  final error =
+      habits.error ?? entries.error ?? pauses.error ?? preferences.error;
+  if (error != null) {
+    return AsyncError(
+      error,
+      habits.stackTrace ??
+          entries.stackTrace ??
+          pauses.stackTrace ??
+          preferences.stackTrace ??
+          StackTrace.current,
+    );
+  }
+  if (!habits.hasValue ||
+      !entries.hasValue ||
+      !pauses.hasValue ||
+      !preferences.hasValue) {
+    return const AsyncLoading();
+  }
+  return AsyncData((
+    today: LocalDate.fromDateTime(
+      ref.watch(appClockProvider).nowUtc().toLocal(),
+    ),
+    habits: habits.requireValue,
+    entries: entries.requireValue,
+    pauses: pauses.requireValue,
+    preferences: preferences.requireValue,
+  ));
 }
 
 LocalDate _lastDay(int year, int month) {

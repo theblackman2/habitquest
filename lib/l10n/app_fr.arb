@@ -278,5 +278,20 @@
   "calendarDayNoActivity": "{date} : aucune habitude planifiée",
   "@calendarDayNoActivity": {"placeholders": {"date": {"type": "String"}}},
   "calendarDayProgress": "{date} : {percentage} % terminés sur {scheduled} habitudes planifiées",
-  "@calendarDayProgress": {"placeholders": {"date": {"type": "String"}, "percentage": {"type": "int"}, "scheduled": {"type": "int"}}}
+  "@calendarDayProgress": {"placeholders": {"date": {"type": "String"}, "percentage": {"type": "int"}, "scheduled": {"type": "int"}}},
+  "monthlyView": "Mois",
+  "weeklyView": "Semaine",
+  "previousWeek": "Semaine précédente",
+  "nextWeek": "Semaine suivante",
+  "weekDateRange": "{start} – {end}",
+  "@weekDateRange": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "selectedDayTitle": "Habitudes du {date}",
+  "@selectedDayTitle": {"placeholders": {"date": {"type": "String"}}},
+  "noScheduledHabitsDay": "Aucune habitude n’était planifiée ce jour-là.",
+  "historyEditingUnavailable": "Ce jour est en dehors de votre période de modification de l’historique.",
+  "historyCompleted": "Terminée",
+  "historyPartial": "Partiellement terminée",
+  "historySkipped": "Ignorée",
+  "historyMissed": "Manquée",
+  "historyPending": "Non terminée"
 }

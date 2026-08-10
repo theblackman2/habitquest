@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/core/ids/id_generator.dart';
 import 'package:habitquest/core/time/app_clock.dart';
@@ -7,6 +8,21 @@ import 'package:habitquest/features/settings/application/habit_preferences_contr
 
 void main() {
   final instant = DateTime.utc(2026, 8, 5, 8);
+
+  test('current logical date follows the injected clock', () {
+    final fixedInstant = DateTime.utc(2020, 2, 20, 12);
+    final container = ProviderContainer(
+      overrides: [
+        appClockProvider.overrideWithValue(FixedAppClock(fixedInstant)),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    expect(
+      container.read(currentLocalDateProvider),
+      LocalDate.fromDateTime(fixedInstant.toLocal()),
+    );
+  });
 
   test('creates a binary habit and selected-day schedule together', () async {
     final repository = _MemoryHabitRepository();

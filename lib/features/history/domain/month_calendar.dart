@@ -43,3 +43,27 @@ final class MonthCalendar {
 
   CalendarDaySummary day(int day) => days[day - 1];
 }
+
+final class WeekCalendar {
+  const WeekCalendar({required this.startDate, required this.days})
+    : assert(days.length == 7);
+
+  final LocalDate startDate;
+  final List<CalendarDaySummary> days;
+
+  LocalDate get endDate => startDate.addDays(6);
+}
+
+final class HistoryDayItem {
+  const HistoryDayItem({required this.aggregate, this.entry});
+
+  final HabitAggregate aggregate;
+  final HabitEntry? entry;
+}
+
+final class HistoryDay {
+  const HistoryDay({required this.date, required this.items});
+
+  final LocalDate date;
+  final List<HistoryDayItem> items;
+}

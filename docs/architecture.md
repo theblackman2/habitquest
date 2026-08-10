@@ -109,6 +109,11 @@ completion that satisfies its quota and disappears from later days in that
 period. Completed habits count fully, numeric and timed partial entries count
 proportionally, skips are excluded, and future dates remain unscored. Localized
 semantic labels expose the same status conveyed by the visual indicators.
+The weekly projection uses the same replay service across month boundaries.
+Selecting a day loads its scheduled occurrences reactively; editing controls
+are exposed only when the date falls inside the persisted all-history,
+seven-day, or today-only policy, while the application service repeats that
+authorization check before every write.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

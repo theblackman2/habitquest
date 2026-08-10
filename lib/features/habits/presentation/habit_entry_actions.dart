@@ -11,32 +11,43 @@ class HabitEntryActionsButton extends ConsumerWidget {
   const HabitEntryActionsButton({
     required this.habitId,
     required this.date,
+    this.compact = false,
     super.key,
   });
 
   final String habitId;
   final LocalDate date;
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = AppLocalizations.of(context);
+    Future<void> openEditor() async {
+      final key = (habitId: habitId, date: date);
+      final entry = await ref.read(habitEntryProvider(key).future);
+      if (!context.mounted) return;
+      await showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (_) =>
+            _EntryActionsSheet(habitId: habitId, date: date, entry: entry),
+      );
+      ref.invalidate(habitEntryProvider(key));
+    }
+
+    if (compact) {
+      return IconButton(
+        tooltip: s.manageEntry,
+        onPressed: openEditor,
+        icon: const Icon(Icons.edit_note_rounded),
+      );
+    }
     return HqButton(
       label: s.manageEntry,
       variant: HqButtonVariant.text,
       icon: Icons.edit_note_rounded,
       expand: true,
-      onPressed: () async {
-        final key = (habitId: habitId, date: date);
-        final entry = await ref.read(habitEntryProvider(key).future);
-        if (!context.mounted) return;
-        await showModalBottomSheet<void>(
-          context: context,
-          isScrollControlled: true,
-          builder: (_) =>
-              _EntryActionsSheet(habitId: habitId, date: date, entry: entry),
-        );
-        ref.invalidate(habitEntryProvider(key));
-      },
+      onPressed: openEditor,
     );
   }
 }

@@ -278,5 +278,20 @@
   "calendarDayNoActivity": "{date}: no habits scheduled",
   "@calendarDayNoActivity": {"placeholders": {"date": {"type": "String"}}},
   "calendarDayProgress": "{date}: {percentage}% complete across {scheduled} scheduled habits",
-  "@calendarDayProgress": {"placeholders": {"date": {"type": "String"}, "percentage": {"type": "int"}, "scheduled": {"type": "int"}}}
+  "@calendarDayProgress": {"placeholders": {"date": {"type": "String"}, "percentage": {"type": "int"}, "scheduled": {"type": "int"}}},
+  "monthlyView": "Month",
+  "weeklyView": "Week",
+  "previousWeek": "Previous week",
+  "nextWeek": "Next week",
+  "weekDateRange": "{start} – {end}",
+  "@weekDateRange": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "selectedDayTitle": "Habits for {date}",
+  "@selectedDayTitle": {"placeholders": {"date": {"type": "String"}}},
+  "noScheduledHabitsDay": "No habits were scheduled for this day.",
+  "historyEditingUnavailable": "This day is outside your historical-editing window.",
+  "historyCompleted": "Completed",
+  "historyPartial": "Partially completed",
+  "historySkipped": "Skipped",
+  "historyMissed": "Missed",
+  "historyPending": "Not completed"
 }

@@ -859,4 +859,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String calendarDayProgress(String date, int percentage, int scheduled) {
     return '$date: $percentage% complete across $scheduled scheduled habits';
   }
+
+  @override
+  String get monthlyView => 'Month';
+
+  @override
+  String get weeklyView => 'Week';
+
+  @override
+  String get previousWeek => 'Previous week';
+
+  @override
+  String get nextWeek => 'Next week';
+
+  @override
+  String weekDateRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String selectedDayTitle(String date) {
+    return 'Habits for $date';
+  }
+
+  @override
+  String get noScheduledHabitsDay => 'No habits were scheduled for this day.';
+
+  @override
+  String get historyEditingUnavailable =>
+      'This day is outside your historical-editing window.';
+
+  @override
+  String get historyCompleted => 'Completed';
+
+  @override
+  String get historyPartial => 'Partially completed';
+
+  @override
+  String get historySkipped => 'Skipped';
+
+  @override
+  String get historyMissed => 'Missed';
+
+  @override
+  String get historyPending => 'Not completed';
 }

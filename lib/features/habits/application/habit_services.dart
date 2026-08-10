@@ -30,7 +30,8 @@ final habitByIdProvider = FutureProvider.family<HabitAggregate?, String>(
 );
 
 final currentLocalDateProvider = Provider<LocalDate>(
-  (ref) => LocalDate.fromDateTime(DateTime.now()),
+  (ref) =>
+      LocalDate.fromDateTime(ref.watch(appClockProvider).nowUtc().toLocal()),
 );
 
 final habitEntryProvider =

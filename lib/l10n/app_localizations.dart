@@ -1615,6 +1615,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}: {percentage}% complete across {scheduled} scheduled habits'**
   String calendarDayProgress(String date, int percentage, int scheduled);
+
+  /// No description provided for @monthlyView.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get monthlyView;
+
+  /// No description provided for @weeklyView.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get weeklyView;
+
+  /// No description provided for @previousWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get previousWeek;
+
+  /// No description provided for @nextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get nextWeek;
+
+  /// No description provided for @weekDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String weekDateRange(String start, String end);
+
+  /// No description provided for @selectedDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits for {date}'**
+  String selectedDayTitle(String date);
+
+  /// No description provided for @noScheduledHabitsDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits were scheduled for this day.'**
+  String get noScheduledHabitsDay;
+
+  /// No description provided for @historyEditingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This day is outside your historical-editing window.'**
+  String get historyEditingUnavailable;
+
+  /// No description provided for @historyCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get historyCompleted;
+
+  /// No description provided for @historyPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially completed'**
+  String get historyPartial;
+
+  /// No description provided for @historySkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get historySkipped;
+
+  /// No description provided for @historyMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get historyMissed;
+
+  /// No description provided for @historyPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not completed'**
+  String get historyPending;
 }
 
 class _AppLocalizationsDelegate

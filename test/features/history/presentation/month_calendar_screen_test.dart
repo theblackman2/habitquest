@@ -4,6 +4,7 @@ import 'package:habitquest/app/theme/app_theme.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
 import 'package:habitquest/features/history/domain/month_calendar.dart';
 import 'package:habitquest/features/history/presentation/month_calendar_screen.dart';
+import 'package:habitquest/features/settings/application/habit_preferences_controller.dart';
 import 'package:habitquest/l10n/app_localizations.dart';
 
 void main() {
@@ -49,6 +50,59 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('weekly grid spans seven days and reports selection', (
+    tester,
+  ) async {
+    LocalDate? selected;
+    final month = _calendar();
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: buildAppTheme(
+          brightness: Brightness.dark,
+          accent: HabitQuestAccent.teal,
+          reducedMotion: true,
+        ),
+        home: Scaffold(
+          body: WeekCalendarGrid(
+            calendar: WeekCalendar(
+              startDate: LocalDate(2026, 8, 3),
+              days: month.days.sublist(2, 9),
+            ),
+            selectedDate: LocalDate(2026, 8, 3),
+            onSelected: (date) => selected = date,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const Key('week-calendar-grid')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('calendar-day-2026-08-05')));
+    expect(selected, LocalDate(2026, 8, 5));
+  });
+
+  test(
+    'historical editing window allows exactly the most recent seven days',
+    () {
+      final today = LocalDate(2026, 8, 10);
+      const preferences = HabitPreferences();
+
+      expect(
+        isHistoryDateEditable(LocalDate(2026, 8, 4), today, preferences),
+        isTrue,
+      );
+      expect(
+        isHistoryDateEditable(LocalDate(2026, 8, 3), today, preferences),
+        isFalse,
+      );
+      expect(
+        isHistoryDateEditable(LocalDate(2026, 8, 11), today, preferences),
+        isFalse,
+      );
+    },
+  );
 }
 
 Future<void> _pumpGrid(

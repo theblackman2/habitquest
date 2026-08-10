@@ -98,6 +98,37 @@ void main() {
     expect(calendar.day(4).state, CalendarDayState.missed);
     expect(calendar.day(5).state, CalendarDayState.none);
   });
+
+  test('builds a seven-day projection across a month boundary', () {
+    final calendar = MonthCalendarService().buildWeek(
+      startDate: LocalDate(2026, 7, 27),
+      today: LocalDate(2026, 8, 2),
+      habits: [_aggregate(id: 'binary')],
+      entries: [_entry('binary', 1, HabitEntryStatus.completed)],
+      pausePeriods: const [],
+      weekStart: WeekStart.monday,
+    );
+
+    expect(calendar.days, hasLength(7));
+    expect(calendar.startDate, LocalDate(2026, 7, 27));
+    expect(calendar.endDate, LocalDate(2026, 8, 2));
+    expect(calendar.days[5].date, LocalDate(2026, 8, 1));
+    expect(calendar.days[5].state, CalendarDayState.complete);
+  });
+
+  test('selected day retains skipped entries for correction', () {
+    final day = MonthCalendarService().buildDay(
+      date: LocalDate(2026, 8, 3),
+      today: LocalDate(2026, 8, 10),
+      habits: [_aggregate(id: 'binary')],
+      entries: [_entry('binary', 3, HabitEntryStatus.skipped)],
+      pausePeriods: const [],
+      weekStart: WeekStart.monday,
+    );
+
+    expect(day.items, hasLength(1));
+    expect(day.items.single.entry?.status, HabitEntryStatus.skipped);
+  });
 }
 
 HabitAggregate _aggregate({
