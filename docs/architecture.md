@@ -179,6 +179,10 @@ Backups use a versioned `.habitquest` container. Its canonical `data.json`
 sorts table and row-object keys before hashing, while `manifest.json` records
 the format/app versions, UTC export instant, SHA-256 data checksum, per-table
 counts, and attachment checksums. Unknown or malformed typed fields fail closed.
+Exports read every owned table inside one SQLite read transaction, assemble
+`manifest.json`, `data.json`, and `attachments/` into a ZIP in memory, then hand
+the artifact to the operating system's save-location picker. Cancellation
+creates no partial file and the app never assumes broad storage permission.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
