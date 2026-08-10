@@ -36,6 +36,45 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quest => 'Quête';
 
   @override
+  String get dailyQuestTitle => 'Quête du jour';
+
+  @override
+  String get questCompleteThreeTitle => 'Prendre de l’élan';
+
+  @override
+  String questCompleteThreeDescription(int target) {
+    return 'Terminez $target habitudes aujourd’hui.';
+  }
+
+  @override
+  String get questCompleteTwoTitle => 'Deux pas en avant';
+
+  @override
+  String questCompleteTwoDescription(int target) {
+    return 'Terminez $target habitudes aujourd’hui.';
+  }
+
+  @override
+  String get questCompleteHardTitle => 'Relever un défi';
+
+  @override
+  String get questCompleteHardDescription =>
+      'Terminez une habitude difficile aujourd’hui.';
+
+  @override
+  String questProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String questXpReward(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String get questCompleted => 'Quête terminée';
+
+  @override
   String get appStartupError => 'HabitQuest n’a pas pu démarrer.';
 
   @override
@@ -203,6 +242,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get xpHabitCompletion => 'Habitude terminée';
+
+  @override
+  String get xpDailyQuest => 'Quête du jour terminée';
 
   @override
   String get emptyStateTitle => 'Votre aventure commence ici';

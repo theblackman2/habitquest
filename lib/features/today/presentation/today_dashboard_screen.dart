@@ -11,6 +11,7 @@ import '../../gamification/application/gamification_providers.dart';
 import '../application/today_dashboard_service.dart';
 import '../domain/today_dashboard.dart';
 import 'widgets/daily_completion_card.dart';
+import 'widgets/daily_quest_card.dart';
 import 'widgets/level_summary_card.dart';
 import 'widgets/streak_summary_card.dart';
 import 'widgets/today_habit_card.dart';
@@ -147,6 +148,10 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
               SizedBox(height: context.spacing.xl),
               if (!value.isEmpty) ...[
                 DailyCompletionCard(summary: value.completion),
+                SizedBox(height: context.spacing.xl),
+              ],
+              if (!value.isEmpty) ...[
+                DailyQuestPanel(date: value.date),
                 SizedBox(height: context.spacing.xl),
               ],
               if (value.perfectDayStreak > 0) ...[

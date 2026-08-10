@@ -7,6 +7,8 @@ import 'package:habitquest/features/habits/domain/habit_models.dart';
 import 'package:habitquest/features/gamification/application/gamification_providers.dart';
 import 'package:habitquest/features/gamification/domain/level_progress.dart';
 import 'package:habitquest/features/gamification/domain/streak_service.dart';
+import 'package:habitquest/features/quests/application/quest_providers.dart';
+import 'package:habitquest/features/quests/domain/daily_quest.dart';
 import 'package:habitquest/features/today/application/today_dashboard_service.dart';
 import 'package:habitquest/features/today/domain/today_dashboard.dart';
 import 'package:habitquest/features/today/presentation/today_dashboard_screen.dart';
@@ -229,6 +231,8 @@ void main() {
     expect(find.text('3 day streak'), findsOneWidget);
     expect(find.text('Perfect-day streak'), findsOneWidget);
     expect(find.text('2 perfect days'), findsOneWidget);
+    expect(find.text('Daily quest'), findsOneWidget);
+    expect(find.text('+25 XP'), findsOneWidget);
   });
 }
 
@@ -241,6 +245,10 @@ Future<void> _pumpDashboard(
   CompletionService? completion,
   Locale? locale,
 }) async {
+  tester.view.physicalSize = const Size(800, 1400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -256,6 +264,19 @@ Future<void> _pumpDashboard(
               title: LevelTitle.beginner,
               experienceInLevel: 0,
               experienceForNextLevel: 100,
+            ),
+          ),
+        ),
+        dailyQuestProvider(LocalDate(2026, 8, 10)).overrideWith(
+          (ref) => Stream.value(
+            DailyQuest(
+              id: 'quest-1',
+              template: DailyQuestTemplate.completeTwo,
+              logicalDate: LocalDate(2026, 8, 10),
+              targetValue: 2,
+              currentValue: 0,
+              rewardExperience: 25,
+              status: DailyQuestStatus.active,
             ),
           ),
         ),

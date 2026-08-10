@@ -77,6 +77,11 @@ current day receives grace. Weekly/monthly quotas advance once per successful
 period. Perfect-day streaks require every non-skipped scheduled occurrence;
 flexible quotas participate on the date their successful completion is stored.
 
+Daily quests are selected deterministically from locally bundled templates by
+logical date and capped to the available active habits. A qualifying new habit
+completion advances the persisted quest in the same transaction; completing a
+quest writes its idempotent XP reward before the outer completion commits.
+
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
 unapproved metadata, and become a no-op in release builds. Versioned reference

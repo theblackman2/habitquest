@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:habitquest/core/database/app_database.dart';
 import 'package:habitquest/features/habits/data/drift_habit_repository.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart' as domain;
+import 'package:habitquest/features/quests/domain/daily_quest.dart';
 import 'package:habitquest/features/gamification/domain/gamification_service.dart';
 import 'package:habitquest/features/gamification/domain/level_progress.dart';
 
@@ -74,10 +75,17 @@ void main() {
     expect(second.completedAt, DateTime.utc(2026, 8, 5, 8));
     expect(await database.select(database.habitEntries).get(), hasLength(1));
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(1));
-    final rewards = await database
-        .select(database.experienceTransactions)
-        .get();
+    final rewards = await (database.select(
+      database.experienceTransactions,
+    )..where((row) => row.sourceType.equals('habitCompletion'))).get();
     expect(rewards.single.amount, 10);
+    final quests = await database.select(database.questInstances).get();
+    expect(quests.single.currentValue, 1);
+    expect(quests.single.status, DailyQuestStatus.completed.name);
+    final questRewards = await (database.select(
+      database.experienceTransactions,
+    )..where((row) => row.sourceType.equals('dailyQuest'))).get();
+    expect(questRewards, hasLength(1));
   });
 
   test('numeric progress moves from partial to completed', () async {
@@ -124,7 +132,9 @@ void main() {
     expect(await database.select(database.habitEntries).get(), hasLength(1));
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(2));
     expect(
-      await database.select(database.experienceTransactions).get(),
+      await (database.select(
+        database.experienceTransactions,
+      )..where((row) => row.sourceType.equals('habitCompletion'))).get(),
       hasLength(1),
     );
   });
@@ -166,9 +176,9 @@ void main() {
     expect(second.id, first.id);
     expect(await database.select(database.habitEntries).get(), hasLength(1));
     expect(await database.select(database.widgetSyncJobs).get(), hasLength(1));
-    final rewards = await database
-        .select(database.experienceTransactions)
-        .get();
+    final rewards = await (database.select(
+      database.experienceTransactions,
+    )..where((row) => row.sourceType.equals('habitCompletion'))).get();
     expect(rewards.single.amount, 20);
   });
 
@@ -298,6 +308,31 @@ void main() {
     );
     expect(await database.select(database.widgetSyncJobs).get(), isEmpty);
   });
+
+  test('completion rolls back when daily quest progress fails', () async {
+    final failing = DriftHabitRepository(
+      database,
+      quests: _FailingQuestService(),
+    );
+    await failing.save(_aggregate());
+
+    await expectLater(
+      failing.completeBinary(
+        habitId: 'habit-1',
+        entryId: 'entry-1',
+        logicalDate: domain.LocalDate(2026, 8, 5),
+        completedAt: DateTime.utc(2026, 8, 5, 9),
+      ),
+      throwsStateError,
+    );
+
+    expect(await database.select(database.habitEntries).get(), isEmpty);
+    expect(
+      await database.select(database.experienceTransactions).get(),
+      isEmpty,
+    );
+    expect(await database.select(database.widgetSyncJobs).get(), isEmpty);
+  });
 }
 
 final class _FailingGamificationService implements GamificationService {
@@ -315,6 +350,20 @@ final class _FailingGamificationService implements GamificationService {
 
   @override
   Stream<int> watchTotalExperience() => Stream.value(0);
+}
+
+final class _FailingQuestService implements QuestService {
+  @override
+  Future<void> recordHabitCompletion({
+    required String habitId,
+    required domain.HabitDifficulty difficulty,
+    required domain.LocalDate logicalDate,
+    required DateTime completedAt,
+  }) => throw StateError('Quest write failed');
+
+  @override
+  Stream<DailyQuest> watchDailyQuest(domain.LocalDate logicalDate) =>
+      const Stream.empty();
 }
 
 domain.HabitAggregate _aggregate() {

@@ -3,14 +3,21 @@ import 'package:drift/drift.dart';
 import '../../../core/database/app_database.dart' as db;
 import '../../gamification/data/drift_gamification_service.dart';
 import '../../gamification/domain/gamification_service.dart';
+import '../../quests/data/drift_quest_service.dart';
+import '../../quests/domain/daily_quest.dart';
 import '../domain/habit_models.dart' as domain;
 
 final class DriftHabitRepository implements domain.HabitRepository {
-  DriftHabitRepository(this.database, {GamificationService? gamification})
-    : _gamification = gamification ?? DriftGamificationService(database);
+  DriftHabitRepository(
+    this.database, {
+    GamificationService? gamification,
+    QuestService? quests,
+  }) : _gamification = gamification ?? DriftGamificationService(database),
+       _quests = quests ?? DriftQuestService(database);
 
   final db.AppDatabase database;
   final GamificationService _gamification;
+  final QuestService _quests;
 
   @override
   Stream<List<domain.HabitAggregate>> watchActive() {
@@ -730,13 +737,25 @@ final class DriftHabitRepository implements domain.HabitRepository {
     db.Habit habit,
     domain.LocalDate logicalDate,
     DateTime earnedAt,
-  ) {
-    return _gamification.awardHabitCompletion(
+  ) async {
+    final difficulty = _enumByName(
+      domain.HabitDifficulty.values,
+      habit.difficulty,
+    );
+    final awarded = await _gamification.awardHabitCompletion(
       habitId: habit.id,
-      difficulty: _enumByName(domain.HabitDifficulty.values, habit.difficulty),
+      difficulty: difficulty,
       logicalDate: logicalDate,
       earnedAt: earnedAt,
     );
+    if (awarded > 0) {
+      await _quests.recordHabitCompletion(
+        habitId: habit.id,
+        difficulty: difficulty,
+        logicalDate: logicalDate,
+        completedAt: earnedAt,
+      );
+    }
   }
 }
 

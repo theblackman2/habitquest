@@ -152,6 +152,66 @@ abstract class AppLocalizations {
   /// **'Quest'**
   String get quest;
 
+  /// No description provided for @dailyQuestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily quest'**
+  String get dailyQuestTitle;
+
+  /// No description provided for @questCompleteThreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build momentum'**
+  String get questCompleteThreeTitle;
+
+  /// No description provided for @questCompleteThreeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {target} habits today.'**
+  String questCompleteThreeDescription(int target);
+
+  /// No description provided for @questCompleteTwoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Two steps forward'**
+  String get questCompleteTwoTitle;
+
+  /// No description provided for @questCompleteTwoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {target} habits today.'**
+  String questCompleteTwoDescription(int target);
+
+  /// No description provided for @questCompleteHardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Face a challenge'**
+  String get questCompleteHardTitle;
+
+  /// No description provided for @questCompleteHardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete one hard habit today.'**
+  String get questCompleteHardDescription;
+
+  /// No description provided for @questProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {target}'**
+  String questProgress(int current, int target);
+
+  /// No description provided for @questXpReward.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String questXpReward(int xp);
+
+  /// No description provided for @questCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest complete'**
+  String get questCompleted;
+
   /// No description provided for @appStartupError.
   ///
   /// In en, this message translates to:
@@ -397,6 +457,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Habit completed'**
   String get xpHabitCompletion;
+
+  /// No description provided for @xpDailyQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily quest completed'**
+  String get xpDailyQuest;
 
   /// No description provided for @emptyStateTitle.
   ///
