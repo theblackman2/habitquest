@@ -5,6 +5,7 @@ import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/presentation/components/hq_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../habits/domain/habit_models.dart';
+import '../../../gamification/domain/streak_service.dart';
 import '../../domain/today_dashboard.dart';
 
 class TodayHabitCard extends StatelessWidget {
@@ -52,6 +53,25 @@ class TodayHabitCard extends StatelessWidget {
                   habit.name,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
+                if (item.streak.count > 0) ...[
+                  SizedBox(height: context.spacing.xs),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.local_fire_department_rounded,
+                        size: 16,
+                        color: context.habitQuestColors.streak,
+                      ),
+                      SizedBox(width: context.spacing.xs),
+                      Expanded(
+                        child: Text(
+                          _streakLabel(strings, item.streak),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
                 if (progress != null) ...[
                   SizedBox(height: context.spacing.xs),
                   Text(
@@ -89,6 +109,13 @@ class TodayHabitCard extends StatelessWidget {
     );
   }
 }
+
+String _streakLabel(AppLocalizations strings, HabitStreak streak) =>
+    switch (streak.unit) {
+      HabitStreakUnit.days => strings.habitDayStreak(streak.count),
+      HabitStreakUnit.weeks => strings.habitWeekStreak(streak.count),
+      HabitStreakUnit.months => strings.habitMonthStreak(streak.count),
+    };
 
 ({double value, String label})? _progress(
   AppLocalizations strings,

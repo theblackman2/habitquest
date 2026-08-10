@@ -6,6 +6,7 @@ import 'package:habitquest/features/habits/application/habit_services.dart';
 import 'package:habitquest/features/habits/domain/habit_models.dart';
 import 'package:habitquest/features/gamification/application/gamification_providers.dart';
 import 'package:habitquest/features/gamification/domain/level_progress.dart';
+import 'package:habitquest/features/gamification/domain/streak_service.dart';
 import 'package:habitquest/features/today/application/today_dashboard_service.dart';
 import 'package:habitquest/features/today/domain/today_dashboard.dart';
 import 'package:habitquest/features/today/presentation/today_dashboard_screen.dart';
@@ -214,6 +215,21 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('shows habit and perfect-day streaks', (tester) async {
+    await _pumpDashboard(
+      tester,
+      dashboard: _dashboardWith(
+        _aggregate(),
+        streak: const HabitStreak(count: 3, unit: HabitStreakUnit.days),
+        perfectDayStreak: 2,
+      ),
+    );
+
+    expect(find.text('3 day streak'), findsOneWidget);
+    expect(find.text('Perfect-day streak'), findsOneWidget);
+    expect(find.text('2 perfect days'), findsOneWidget);
+  });
 }
 
 Future<void> _pumpDashboard(
@@ -266,12 +282,18 @@ Future<void> _pumpDashboard(
   await tester.pumpAndSettle();
 }
 
-TodayDashboard _dashboardWith(HabitAggregate aggregate, {HabitEntry? entry}) {
+TodayDashboard _dashboardWith(
+  HabitAggregate aggregate, {
+  HabitEntry? entry,
+  HabitStreak streak = const HabitStreak(count: 0, unit: HabitStreakUnit.days),
+  int perfectDayStreak = 0,
+}) {
   return TodayDashboard(
     date: LocalDate(2026, 8, 10),
+    perfectDayStreak: perfectDayStreak,
     sections: {
       TodaySection.morning: [
-        TodayHabitItem(aggregate: aggregate, entry: entry),
+        TodayHabitItem(aggregate: aggregate, entry: entry, streak: streak),
       ],
       TodaySection.afternoon: const [],
       TodaySection.evening: const [],

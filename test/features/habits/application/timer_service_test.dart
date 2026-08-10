@@ -130,6 +130,11 @@ final class _TimedHabitRepository implements HabitRepository {
   Stream<List<HabitPausePeriod>> watchPausePeriodsFor(LocalDate date) =>
       Stream.value(const []);
   @override
+  Stream<List<HabitEntry>> watchAllEntries() => Stream.value(const []);
+  @override
+  Stream<List<HabitPausePeriod>> watchAllPausePeriods() =>
+      Stream.value(const []);
+  @override
   Future<void> save(HabitAggregate aggregate) async {}
   @override
   Future<HabitEntry> completeBinary({

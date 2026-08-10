@@ -12,6 +12,7 @@ import '../application/today_dashboard_service.dart';
 import '../domain/today_dashboard.dart';
 import 'widgets/daily_completion_card.dart';
 import 'widgets/level_summary_card.dart';
+import 'widgets/streak_summary_card.dart';
 import 'widgets/today_habit_card.dart';
 
 class TodayDashboardScreen extends ConsumerStatefulWidget {
@@ -146,6 +147,10 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
               SizedBox(height: context.spacing.xl),
               if (!value.isEmpty) ...[
                 DailyCompletionCard(summary: value.completion),
+                SizedBox(height: context.spacing.xl),
+              ],
+              if (value.perfectDayStreak > 0) ...[
+                StreakSummaryCard(perfectDayStreak: value.perfectDayStreak),
                 SizedBox(height: context.spacing.xl),
               ],
               if (value.isEmpty)

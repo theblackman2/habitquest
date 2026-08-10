@@ -258,6 +258,14 @@ void main() {
       expect(entries.single.id, 'entry-in-range');
       expect(pauses.single.id, 'pause-1');
       expect(
+        (await repository.watchAllEntries().first).single.id,
+        'entry-in-range',
+      );
+      expect(
+        (await repository.watchAllPausePeriods().first).single.id,
+        'pause-1',
+      );
+      expect(
         await repository
             .watchPausePeriodsFor(domain.LocalDate(2026, 8, 3))
             .first,

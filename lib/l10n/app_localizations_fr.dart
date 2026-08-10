@@ -90,6 +90,53 @@ class AppLocalizationsFr extends AppLocalizations {
       'Journée parfaite — toutes les quêtes sont terminées !';
 
   @override
+  String habitDayStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Série de $count jours',
+      one: 'Série de 1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitWeekStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Série de $count semaines',
+      one: 'Série de 1 semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitMonthStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Série de $count mois',
+      one: 'Série de 1 mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get perfectDayStreak => 'Série de journées parfaites';
+
+  @override
+  String perfectDayStreakValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count journées parfaites',
+      one: '1 journée parfaite',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String habitNumericProgress(String value, String target, String unit) {
     return '$value sur $target $unit';
   }

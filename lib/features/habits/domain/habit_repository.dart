@@ -22,6 +22,10 @@ abstract interface class HabitRepository {
 
   Stream<List<HabitPausePeriod>> watchPausePeriodsFor(LocalDate date);
 
+  Stream<List<HabitEntry>> watchAllEntries();
+
+  Stream<List<HabitPausePeriod>> watchAllPausePeriods();
+
   Future<HabitAggregate?> findById(String habitId);
 
   Future<void> save(HabitAggregate aggregate);

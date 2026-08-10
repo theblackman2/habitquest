@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/time/app_clock.dart';
 import '../../habits/application/habit_services.dart';
 import '../../habits/domain/habit_models.dart';
+import '../../gamification/domain/streak_service.dart';
 import '../../settings/application/habit_preferences_controller.dart';
 import '../domain/today_dashboard.dart';
 
@@ -29,22 +30,39 @@ final todayPausePeriodsProvider =
           ref.watch(habitRepositoryProvider).watchPausePeriodsFor(date),
     );
 
+final streakEntriesProvider = StreamProvider<List<HabitEntry>>(
+  (ref) => ref.watch(habitRepositoryProvider).watchAllEntries(),
+);
+
+final streakPausePeriodsProvider = StreamProvider<List<HabitPausePeriod>>(
+  (ref) => ref.watch(habitRepositoryProvider).watchAllPausePeriods(),
+);
+
 final todayDashboardProvider = Provider<AsyncValue<TodayDashboard>>((ref) {
   final localNow = ref.watch(currentLocalDateTimeProvider);
   final date = LocalDate.fromDateTime(localNow);
   final habits = ref.watch(activeHabitsProvider);
   final entries = ref.watch(todayEntriesProvider(date));
   final pauses = ref.watch(todayPausePeriodsProvider(date));
+  final streakEntries = ref.watch(streakEntriesProvider);
+  final streakPauses = ref.watch(streakPausePeriodsProvider);
   final preferences = ref.watch(habitPreferencesControllerProvider);
 
   final error =
-      habits.error ?? entries.error ?? pauses.error ?? preferences.error;
+      habits.error ??
+      entries.error ??
+      pauses.error ??
+      streakEntries.error ??
+      streakPauses.error ??
+      preferences.error;
   if (error != null) {
     return AsyncError(
       error,
       habits.stackTrace ??
           entries.stackTrace ??
           pauses.stackTrace ??
+          streakEntries.stackTrace ??
+          streakPauses.stackTrace ??
           preferences.stackTrace ??
           StackTrace.current,
     );
@@ -52,6 +70,8 @@ final todayDashboardProvider = Provider<AsyncValue<TodayDashboard>>((ref) {
   if (!habits.hasValue ||
       !entries.hasValue ||
       !pauses.hasValue ||
+      !streakEntries.hasValue ||
+      !streakPauses.hasValue ||
       !preferences.hasValue) {
     return const AsyncLoading();
   }
@@ -62,16 +82,22 @@ final todayDashboardProvider = Provider<AsyncValue<TodayDashboard>>((ref) {
       habits: habits.requireValue,
       entries: entries.requireValue,
       pausePeriods: pauses.requireValue,
+      streakEntries: streakEntries.requireValue,
+      allPausePeriods: streakPauses.requireValue,
       weekStart: preferences.requireValue.weekStart,
     ),
   );
 });
 
 final class TodayDashboardService {
-  TodayDashboardService({ScheduleEngine? scheduleEngine})
-    : _scheduleEngine = scheduleEngine ?? const DefaultScheduleEngine();
+  TodayDashboardService({
+    ScheduleEngine? scheduleEngine,
+    StreakService? streakService,
+  }) : _scheduleEngine = scheduleEngine ?? const DefaultScheduleEngine(),
+       _streakService = streakService ?? StreakService();
 
   final ScheduleEngine _scheduleEngine;
+  final StreakService _streakService;
 
   TodayDashboard build({
     required LocalDate date,
@@ -79,11 +105,16 @@ final class TodayDashboardService {
     required Iterable<HabitEntry> entries,
     required Iterable<HabitPausePeriod> pausePeriods,
     required WeekStart weekStart,
+    Iterable<HabitEntry>? streakEntries,
+    Iterable<HabitPausePeriod>? allPausePeriods,
   }) {
+    final activeHabits = habits.toList();
+    final historyEntries = streakEntries ?? entries;
+    final historyPauses = allPausePeriods ?? pausePeriods;
     final sections = {
       for (final section in TodaySection.values) section: <TodayHabitItem>[],
     };
-    for (final aggregate in habits) {
+    for (final aggregate in activeHabits) {
       final habitEntries = entries.where(
         (entry) => entry.habitId == aggregate.habit.id,
       );
@@ -108,10 +139,30 @@ final class TodayDashboardService {
           todayEntry?.status == HabitEntryStatus.completed;
       if (!evaluation.isDue && !completedQuotaToday) continue;
       sections[_sectionFor(aggregate.schedule.preferredMinuteOfDay)]!.add(
-        TodayHabitItem(aggregate: aggregate, entry: todayEntry),
+        TodayHabitItem(
+          aggregate: aggregate,
+          entry: todayEntry,
+          streak: _streakService.habitStreak(
+            aggregate: aggregate,
+            today: date,
+            entries: historyEntries,
+            pausePeriods: historyPauses,
+            weekStart: weekStart,
+          ),
+        ),
       );
     }
-    return TodayDashboard(date: date, sections: sections);
+    return TodayDashboard(
+      date: date,
+      sections: sections,
+      perfectDayStreak: _streakService.perfectDayStreak(
+        habits: activeHabits,
+        today: date,
+        entries: historyEntries,
+        pausePeriods: historyPauses,
+        weekStart: weekStart,
+      ),
+    );
   }
 
   TodaySection _sectionFor(int? minuteOfDay) {

@@ -248,6 +248,36 @@ abstract class AppLocalizations {
   /// **'Perfect day — every quest is complete!'**
   String get dailyProgressPerfect;
 
+  /// No description provided for @habitDayStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 day streak} other {{count} day streak}}'**
+  String habitDayStreak(int count);
+
+  /// No description provided for @habitWeekStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 week streak} other {{count} week streak}}'**
+  String habitWeekStreak(int count);
+
+  /// No description provided for @habitMonthStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 month streak} other {{count} month streak}}'**
+  String habitMonthStreak(int count);
+
+  /// No description provided for @perfectDayStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect-day streak'**
+  String get perfectDayStreak;
+
+  /// No description provided for @perfectDayStreakValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 perfect day} other {{count} perfect days}}'**
+  String perfectDayStreakValue(int count);
+
   /// No description provided for @habitNumericProgress.
   ///
   /// In en, this message translates to:

@@ -71,6 +71,12 @@ Levels use a 100 XP internal base and cumulative rounded thresholds from
 logic; the Today card only animates the resulting in-level fraction and honors
 the shared reduced-motion duration.
 
+`StreakService` evaluates historical logical dates against each habit schedule.
+Unscheduled and paused dates are ignored, skips are neutral, and an unfinished
+current day receives grace. Weekly/monthly quotas advance once per successful
+period. Perfect-day streaks require every non-skipped scheduled occurrence;
+flexible quotas participate on the date their successful completion is stored.
+
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
 unapproved metadata, and become a no-op in release builds. Versioned reference

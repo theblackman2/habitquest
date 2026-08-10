@@ -89,6 +89,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dailyProgressPerfect => 'Perfect day — every quest is complete!';
 
   @override
+  String habitDayStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count day streak',
+      one: '1 day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitWeekStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count week streak',
+      one: '1 week streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitMonthStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count month streak',
+      one: '1 month streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get perfectDayStreak => 'Perfect-day streak';
+
+  @override
+  String perfectDayStreakValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perfect days',
+      one: '1 perfect day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String habitNumericProgress(String value, String target, String unit) {
     return '$value of $target $unit';
   }

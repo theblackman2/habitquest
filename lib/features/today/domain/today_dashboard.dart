@@ -1,19 +1,30 @@
 import '../../habits/domain/habit_models.dart';
+import '../../gamification/domain/streak_service.dart';
 
 enum TodaySection { morning, afternoon, evening, anytime }
 
 final class TodayHabitItem {
-  const TodayHabitItem({required this.aggregate, this.entry});
+  const TodayHabitItem({
+    required this.aggregate,
+    this.entry,
+    this.streak = const HabitStreak(count: 0, unit: HabitStreakUnit.days),
+  });
 
   final HabitAggregate aggregate;
   final HabitEntry? entry;
+  final HabitStreak streak;
 }
 
 final class TodayDashboard {
-  const TodayDashboard({required this.date, required this.sections});
+  const TodayDashboard({
+    required this.date,
+    required this.sections,
+    this.perfectDayStreak = 0,
+  });
 
   final LocalDate date;
   final Map<TodaySection, List<TodayHabitItem>> sections;
+  final int perfectDayStreak;
 
   bool get isEmpty => sections.values.every((habits) => habits.isEmpty);
 

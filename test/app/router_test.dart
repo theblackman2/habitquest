@@ -173,4 +173,11 @@ final class _EmptyHabitRepository implements HabitRepository {
   @override
   Stream<List<HabitPausePeriod>> watchPausePeriodsFor(LocalDate date) =>
       Stream.value(const []);
+
+  @override
+  Stream<List<HabitEntry>> watchAllEntries() => Stream.value(const []);
+
+  @override
+  Stream<List<HabitPausePeriod>> watchAllPausePeriods() =>
+      Stream.value(const []);
 }

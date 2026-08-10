@@ -96,6 +96,35 @@ final class DriftHabitRepository implements domain.HabitRepository {
   }
 
   @override
+  Stream<List<domain.HabitEntry>> watchAllEntries() {
+    final query = database.select(database.habitEntries)
+      ..orderBy([(row) => OrderingTerm.desc(row.scheduledDate)]);
+    return query.watch().map((rows) => rows.map(_mapEntry).toList());
+  }
+
+  @override
+  Stream<List<domain.HabitPausePeriod>> watchAllPausePeriods() {
+    return database
+        .select(database.habitPausePeriods)
+        .watch()
+        .map(
+          (rows) => rows
+              .map(
+                (row) => domain.HabitPausePeriod(
+                  id: row.id,
+                  habitId: row.habitId,
+                  startDate: domain.LocalDate.parse(row.startDate),
+                  endDate: row.endDate == null
+                      ? null
+                      : domain.LocalDate.parse(row.endDate!),
+                  createdAt: row.createdAt.toUtc(),
+                ),
+              )
+              .toList(),
+        );
+  }
+
+  @override
   Future<domain.HabitAggregate?> findById(String habitId) async {
     final row = await (database.select(
       database.habits,
