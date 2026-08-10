@@ -151,6 +151,11 @@ permission controller refreshes after returning from device settings. The daily
 summary synchronizer schedules only when both the preference and OS permission
 are enabled; otherwise it cancels the stable native notification identifier.
 
+Home-screen widgets consume a versioned JSON snapshot containing daily progress
+and per-habit display state. Database outbox jobs are coalesced into one latest
+snapshot write, processed single-flight, marked complete only after the platform
+channel succeeds, and retained with incremented attempts for up to five retries.
+
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
 unapproved metadata, and become a no-op in release builds. Versioned reference
