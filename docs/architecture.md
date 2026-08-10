@@ -158,6 +158,8 @@ channel succeeds, and retained with incremented attempts for up to five retries.
 Android persists that snapshot in app-private preferences, refreshes every
 installed daily-progress widget through `AppWidgetManager`, and renders an
 English/French, light/dark `RemoteViews` layout without exposing habit names.
+iOS stores the same payload in an App Group, reloads a WidgetKit timeline, and
+renders localized small and medium daily-progress views with a safe empty state.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

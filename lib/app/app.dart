@@ -42,7 +42,9 @@ class HabitQuestApp extends ConsumerWidget {
     });
     if (initialization.hasValue) {
       ref.watch(dailyReminderSyncProvider);
-      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      if (!kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.android ||
+              defaultTargetPlatform == TargetPlatform.iOS)) {
         ref.watch(widgetOutboxProcessorProvider);
       }
     }

@@ -1,0 +1,6 @@
+"widget_daily_progress" = "HabitQuest · Today";
+"widget_open_to_sync" = "Open to sync";
+"widget_percent_complete" = "%d%% complete";
+"widget_habits_completed" = "%d of %d habits completed";
+"widget_display_name" = "Daily progress";
+"widget_description" = "See today’s HabitQuest progress at a glance.";
