@@ -175,6 +175,11 @@ repository transaction records completion and gamification effects. iOS 17+
 supports the secondary widget link; older iOS widgets and unsupported Android
 launchers retain the whole-widget open-app action as the fallback.
 
+Backups use a versioned `.habitquest` container. Its canonical `data.json`
+sorts table and row-object keys before hashing, while `manifest.json` records
+the format/app versions, UTC export instant, SHA-256 data checksum, per-table
+counts, and attachment checksums. Unknown or malformed typed fields fail closed.
+
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact
 unapproved metadata, and become a no-op in release builds. Versioned reference
