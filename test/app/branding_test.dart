@@ -22,6 +22,7 @@ void main() {
       'ios/Runner.xcodeproj/project.pbxproj',
     ).readAsStringSync();
     final iosInfo = File('ios/Runner/Info.plist').readAsStringSync();
+    final widgetInfo = File('ios/DayforgeWidget/Info.plist').readAsStringSync();
     final runnerEntitlements = File(
       'ios/Runner/Runner.entitlements',
     ).readAsStringSync();
@@ -39,6 +40,8 @@ void main() {
     );
     expect(iosInfo, contains('<string>Dayforge</string>'));
     expect(iosInfo, contains('<string>dayforge</string>'));
+    expect(widgetInfo, contains('<key>CFBundleExecutable</key>'));
+    expect(widgetInfo, contains(r'<string>$(EXECUTABLE_NAME)</string>'));
     expect(runnerEntitlements, contains('group.app.dayforge.app'));
     expect(widgetEntitlements, contains('group.app.dayforge.app'));
   });
