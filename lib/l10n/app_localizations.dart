@@ -1807,6 +1807,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Current streak'**
   String get currentStreakStatistic;
+
+  /// No description provided for @completionChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion trend'**
+  String get completionChartTitle;
+
+  /// No description provided for @timeRangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time range'**
+  String get timeRangeLabel;
+
+  /// No description provided for @lastThirtyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get lastThirtyDays;
+
+  /// No description provided for @noCompletionData.
+  ///
+  /// In en, this message translates to:
+  /// **'No completion data for this range.'**
+  String get noCompletionData;
+
+  /// No description provided for @completionChartSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} completions in the {range}'**
+  String completionChartSummary(int count, String range);
 }
 
 class _AppLocalizationsDelegate

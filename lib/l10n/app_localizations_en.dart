@@ -967,4 +967,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currentStreakStatistic => 'Current streak';
+
+  @override
+  String get completionChartTitle => 'Completion trend';
+
+  @override
+  String get timeRangeLabel => 'Time range';
+
+  @override
+  String get lastThirtyDays => 'Last 30 days';
+
+  @override
+  String get noCompletionData => 'No completion data for this range.';
+
+  @override
+  String completionChartSummary(int count, String range) {
+    return '$count completions in the $range';
+  }
 }

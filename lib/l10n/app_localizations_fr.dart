@@ -978,4 +978,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get currentStreakStatistic => 'Série actuelle';
+
+  @override
+  String get completionChartTitle => 'Tendance des réussites';
+
+  @override
+  String get timeRangeLabel => 'Période';
+
+  @override
+  String get lastThirtyDays => '30 derniers jours';
+
+  @override
+  String get noCompletionData =>
+      'Aucune donnée de réussite pour cette période.';
+
+  @override
+  String completionChartSummary(int count, String range) {
+    return '$count réussites sur les $range';
+  }
 }

@@ -126,6 +126,10 @@ Habit-level statistics are calculated alongside the heatmap: total persisted
 completions, proportional twelve-week completion rate, and the schedule-aware
 current streak. Skips and pauses are neutral, and numeric/timed partial entries
 contribute their clamped target ratio to the completion rate.
+Completion charts query only completed-entry counts for the selected date range.
+The application layer fills empty dates and groups the twelve-week range into
+weekly buckets; seven- and thirty-day views retain daily resolution. The chart
+is code-native, theme-aware, and exposes a localized semantic summary.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

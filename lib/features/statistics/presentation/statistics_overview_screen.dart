@@ -7,6 +7,7 @@ import '../../../core/presentation/components/hq_card.dart';
 import '../../../core/presentation/components/hq_state_panel.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/statistics_providers.dart';
+import 'completion_chart.dart';
 
 class StatisticsOverviewScreen extends ConsumerWidget {
   const StatisticsOverviewScreen({super.key});
@@ -87,6 +88,8 @@ class StatisticsOverviewScreen extends ConsumerWidget {
                     );
                   },
                 ),
+                SizedBox(height: context.spacing.xl),
+                const CompletionChartPanel(),
               ],
             );
           },

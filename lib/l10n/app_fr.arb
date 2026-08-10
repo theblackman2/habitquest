@@ -315,5 +315,12 @@
   "totalXpStatistic": "XP totaux",
   "trackedDaysStatistic": "Jours avec activité",
   "habitCompletionRate": "Taux de réussite",
-  "currentStreakStatistic": "Série actuelle"
+  "currentStreakStatistic": "Série actuelle",
+  "completionChartTitle": "Tendance des réussites",
+  "timeRangeLabel": "Période",
+  "lastSevenDays": "7 derniers jours",
+  "lastThirtyDays": "30 derniers jours",
+  "noCompletionData": "Aucune donnée de réussite pour cette période.",
+  "completionChartSummary": "{count} réussites sur les {range}",
+  "@completionChartSummary": {"placeholders": {"count": {"type": "int"}, "range": {"type": "String"}}}
 }

@@ -40,4 +40,37 @@ SELECT
           ),
         );
   }
+
+  @override
+  Stream<List<RecordedCompletionDay>> watchCompletionDays({
+    required String startDate,
+    required String endDate,
+  }) {
+    return database
+        .customSelect(
+          '''
+SELECT scheduled_date, COUNT(*) AS completions
+FROM habit_entries
+WHERE status = 'completed' AND scheduled_date BETWEEN ? AND ?
+GROUP BY scheduled_date
+ORDER BY scheduled_date
+''',
+          variables: [
+            Variable.withString(startDate),
+            Variable.withString(endDate),
+          ],
+          readsFrom: {database.habitEntries},
+        )
+        .watch()
+        .map(
+          (rows) => rows
+              .map(
+                (row) => RecordedCompletionDay(
+                  date: row.read<String>('scheduled_date'),
+                  completions: row.read<int>('completions'),
+                ),
+              )
+              .toList(growable: false),
+        );
+  }
 }

@@ -25,6 +25,25 @@ void main() {
               ),
             ),
           ),
+          completionChartProvider.overrideWith(
+            (ref) => Stream.value(
+              const CompletionChartData(
+                range: StatisticsTimeRange.sevenDays,
+                buckets: [
+                  CompletionChartBucket(
+                    startDate: '2026-08-04',
+                    endDate: '2026-08-04',
+                    completions: 2,
+                  ),
+                  CompletionChartBucket(
+                    startDate: '2026-08-05',
+                    endDate: '2026-08-10',
+                    completions: 3,
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
         child: MaterialApp(
           theme: buildAppTheme(
@@ -44,5 +63,10 @@ void main() {
     expect(find.text('12,345'), findsOneWidget);
     expect(find.bySemanticsLabel('Total XP: 850'), findsOneWidget);
     expect(find.text('Days with activity'), findsOneWidget);
+    expect(find.text('Completion trend'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('5 completions in the Last 7 days'),
+      findsOneWidget,
+    );
   });
 }

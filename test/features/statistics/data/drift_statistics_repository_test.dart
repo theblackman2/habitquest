@@ -79,5 +79,12 @@ void main() {
     expect(value.periodCompletions, 1);
     expect(value.totalExperience, 30);
     expect(value.trackedDays, 2);
+
+    final series = await repository
+        .watchCompletionDays(startDate: '2026-08-01', endDate: '2026-08-10')
+        .first;
+    expect(series, hasLength(1));
+    expect(series.single.date, '2026-08-10');
+    expect(series.single.completions, 1);
   });
 }
