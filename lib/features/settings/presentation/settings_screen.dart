@@ -239,6 +239,17 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             SizedBox(height: context.spacing.lg),
+            HqCard(
+              onTap: () => context.push('/backup'),
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.backup_outlined),
+                title: Text(strings.backupTitle),
+                subtitle: Text(strings.backupDescription),
+                trailing: const Icon(Icons.chevron_right_rounded),
+              ),
+            ),
+            SizedBox(height: context.spacing.lg),
             const NotificationPermissionPanel(),
             SizedBox(height: context.spacing.lg),
             HqCard(

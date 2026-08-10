@@ -595,6 +595,39 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your settings and habit data stay on this device unless you explicitly export them.';
 
   @override
+  String get backupTitle => 'Backup and restore';
+
+  @override
+  String get backupDescription =>
+      'Export your local data or inspect a backup before restoring it.';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get inspectBackup => 'Inspect backup';
+
+  @override
+  String get backupSaved => 'Backup saved.';
+
+  @override
+  String get backupReadError => 'This backup could not be read safely.';
+
+  @override
+  String get backupPreview => 'Backup preview';
+
+  @override
+  String backupRecords(int count) {
+    return '$count records';
+  }
+
+  @override
+  String get backupIntegrityValid => 'Checksum verified';
+
+  @override
+  String get backupIntegrityInvalid => 'Checksum does not match';
+
+  @override
   String get createHabitTitle => 'Create a habit';
 
   @override

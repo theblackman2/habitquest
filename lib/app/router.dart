@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/foundation/presentation/app_navigation_shell.dart';
+import '../features/backup/presentation/backup_screen.dart';
 import '../features/foundation/presentation/component_gallery_screen.dart';
 import '../features/foundation/presentation/foundation_destination_screen.dart';
 import '../features/habits/presentation/binary_habit_form_screen.dart';
@@ -318,4 +319,13 @@ class ComponentGalleryRoute extends GoRouteData with $ComponentGalleryRoute {
   Widget build(BuildContext context, GoRouterState state) {
     return const ComponentGalleryScreen();
   }
+}
+
+@TypedGoRoute<BackupRoute>(path: '/backup')
+class BackupRoute extends GoRouteData with $BackupRoute {
+  const BackupRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const BackupScreen();
 }

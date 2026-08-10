@@ -27,3 +27,21 @@ final class PlatformBackupFileExporter implements BackupFileExporter {
     return location.path;
   }
 }
+
+final class PlatformBackupFilePicker implements BackupFilePicker {
+  const PlatformBackupFilePicker();
+
+  static const _typeGroup = XTypeGroup(
+    label: 'HabitQuest backup',
+    extensions: ['habitquest'],
+    mimeTypes: ['application/zip'],
+    uniformTypeIdentifiers: ['com.habitquest.backup'],
+  );
+
+  @override
+  Future<BackupArtifact?> pick() async {
+    final file = await openFile(acceptedTypeGroups: const [_typeGroup]);
+    if (file == null) return null;
+    return BackupArtifact(fileName: file.name, bytes: await file.readAsBytes());
+  }
+}

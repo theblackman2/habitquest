@@ -183,6 +183,10 @@ Exports read every owned table inside one SQLite read transaction, assemble
 `manifest.json`, `data.json`, and `attachments/` into a ZIP in memory, then hand
 the artifact to the operating system's save-location picker. Cancellation
 creates no partial file and the app never assumes broad storage permission.
+Inspection is read-only: the selected archive stays in memory, entries are
+never extracted, traversal and duplicate names fail closed, and the localized
+preview shows record totals, export time, and checksum status before restore is
+offered. Input and individual JSON documents are capped at 100 MiB.
 
 UTC time and UUID generation are injectable so scheduling and transactions can
 be deterministic in tests. Local diagnostics emit stable event codes, redact

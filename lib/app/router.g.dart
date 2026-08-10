@@ -19,6 +19,7 @@ List<RouteBase> get $appRoutes => [
   $questRoute,
   $errorRoute,
   $componentGalleryRoute,
+  $backupRoute,
 ];
 
 RouteBase get $splashRoute => GoRouteData.$route(
@@ -492,6 +493,32 @@ mixin $ComponentGalleryRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/components');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $backupRoute => GoRouteData.$route(
+  path: '/backup',
+  hasOverriddenOnExit: false,
+  factory: $BackupRoute._fromState,
+);
+
+mixin $BackupRoute on GoRouteData {
+  static BackupRoute _fromState(GoRouterState state) => const BackupRoute();
+
+  @override
+  String get location => GoRouteData.$location('/backup');
 
   @override
   void go(BuildContext context) => context.go(location);

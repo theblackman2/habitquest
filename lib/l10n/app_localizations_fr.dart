@@ -601,6 +601,40 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vos paramètres et vos habitudes restent sur cet appareil, sauf si vous choisissez de les exporter.';
 
   @override
+  String get backupTitle => 'Sauvegarde et restauration';
+
+  @override
+  String get backupDescription =>
+      'Exportez vos données locales ou examinez une sauvegarde avant de la restaurer.';
+
+  @override
+  String get exportBackup => 'Exporter la sauvegarde';
+
+  @override
+  String get inspectBackup => 'Examiner une sauvegarde';
+
+  @override
+  String get backupSaved => 'Sauvegarde enregistrée.';
+
+  @override
+  String get backupReadError =>
+      'Cette sauvegarde ne peut pas être lue en toute sécurité.';
+
+  @override
+  String get backupPreview => 'Aperçu de la sauvegarde';
+
+  @override
+  String backupRecords(int count) {
+    return '$count enregistrements';
+  }
+
+  @override
+  String get backupIntegrityValid => 'Somme de contrôle vérifiée';
+
+  @override
+  String get backupIntegrityInvalid => 'La somme de contrôle ne correspond pas';
+
+  @override
   String get createHabitTitle => 'Créer une habitude';
 
   @override

@@ -1100,6 +1100,66 @@ abstract class AppLocalizations {
   /// **'Your settings and habit data stay on this device unless you explicitly export them.'**
   String get localDataPrivacyNote;
 
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and restore'**
+  String get backupTitle;
+
+  /// No description provided for @backupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your local data or inspect a backup before restoring it.'**
+  String get backupDescription;
+
+  /// No description provided for @exportBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get exportBackup;
+
+  /// No description provided for @inspectBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect backup'**
+  String get inspectBackup;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved.'**
+  String get backupSaved;
+
+  /// No description provided for @backupReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup could not be read safely.'**
+  String get backupReadError;
+
+  /// No description provided for @backupPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup preview'**
+  String get backupPreview;
+
+  /// No description provided for @backupRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} records'**
+  String backupRecords(int count);
+
+  /// No description provided for @backupIntegrityValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Checksum verified'**
+  String get backupIntegrityValid;
+
+  /// No description provided for @backupIntegrityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Checksum does not match'**
+  String get backupIntegrityInvalid;
+
   /// No description provided for @createHabitTitle.
   ///
   /// In en, this message translates to:
