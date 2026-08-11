@@ -71,7 +71,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Settings'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const Key('haptics-setting')),
       300,

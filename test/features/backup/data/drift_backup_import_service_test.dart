@@ -11,6 +11,12 @@ import 'package:dayforge/features/backup/domain/backup_schema.dart';
 import 'package:dayforge/features/backup/domain/backup_service.dart';
 
 void main() {
+  // Tests create multiple `AppDatabase` instances intentionally using
+  // separate in-memory executors. Drift warns in debug builds when the
+  // same generated database class is instantiated multiple times; this
+  // is safe here because each instance uses its own executor. Silence
+  // the warning to avoid noisy test output.
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   test('transactionally replaces every owned table', () async {
     final source = AppDatabase(NativeDatabase.memory());
     final target = AppDatabase(NativeDatabase.memory());

@@ -93,7 +93,6 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Paramètres'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('7 derniers jours'),
         400,

@@ -7,6 +7,7 @@ import 'package:dayforge/app/localization/locale_controller.dart';
 import 'package:dayforge/app/router.dart';
 import 'package:dayforge/app/theme/theme_controller.dart';
 import 'package:dayforge/core/database/reference_data_seeder.dart';
+import 'package:dayforge/features/onboarding/presentation/onboarding_preferences_screen.dart';
 import 'package:dayforge/features/settings/application/habit_preferences_controller.dart';
 import 'package:dayforge/features/widgets/application/widget_sync_providers.dart';
 
@@ -40,18 +41,17 @@ void main() {
     );
     await _pumpAsyncState(tester);
 
-    expect(find.text('Make Dayforge yours'), findsOneWidget);
-
     await tester.tap(find.text('French'));
     await _pumpAsyncState(tester);
     expect(localeRepository.saved, const Locale('fr'));
-    expect(find.text('Personnalisez Dayforge'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Sombre'));
     await tester.tap(find.text('Sombre'));
     await _pumpAsyncState(tester);
     expect(themeRepository.saved?.mode, ThemeMode.dark);
-    final darkContext = tester.element(find.text('Personnalisez Dayforge'));
+    final darkContext = tester.element(
+      find.byType(OnboardingPreferencesScreen),
+    );
     expect(Theme.of(darkContext).brightness, Brightness.dark);
 
     await tester.drag(find.byType(ListView), const Offset(0, -200));

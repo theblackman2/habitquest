@@ -82,10 +82,10 @@ final class StreakService {
     final earliest = aggregates
         .map((aggregate) => aggregate.habit.startDate)
         .reduce((a, b) => a.isBefore(b) ? a : b);
-    final entriesByHabitAndDate = {
-      for (final entry in entries)
-        '${entry.habitId}|${entry.logicalDate}': entry,
-    };
+    final entriesByHabitAndDate = <String, Map<LocalDate, HabitEntry>>{};
+    for (final entry in entries) {
+      (entriesByHabitAndDate[entry.habitId] ??= {})[entry.logicalDate] = entry;
+    }
     final pausesByHabit = <String, List<HabitPausePeriod>>{};
     for (final pause in pausePeriods) {
       (pausesByHabit[pause.habitId] ??= []).add(pause);
@@ -96,23 +96,49 @@ final class StreakService {
       var scheduled = 0;
       var complete = true;
       for (final aggregate in aggregates) {
-        final entry = entriesByHabitAndDate['${aggregate.habit.id}|$cursor'];
+        final habitId = aggregate.habit.id;
+        final entry = entriesByHabitAndDate[habitId]?[cursor];
         if (entry?.status == HabitEntryStatus.skipped) continue;
-        final isQuota =
-            aggregate.schedule.type == HabitScheduleType.periodQuota;
-        final due = isQuota
-            ? entry?.status == HabitEntryStatus.completed
-            : _scheduleEngine
-                  .evaluate(
-                    habit: aggregate.habit,
-                    schedule: aggregate.schedule,
-                    date: cursor,
-                    pausePeriods:
-                        pausesByHabit[aggregate.habit.id] ??
-                        const <HabitPausePeriod>[],
-                    weekStartWeekday: _weekStart(weekStart),
-                  )
-                  .isDue;
+
+        final schedule = aggregate.schedule;
+        final isQuota = schedule.type == HabitScheduleType.periodQuota;
+        bool due;
+        if (isQuota) {
+          due = entry?.status == HabitEntryStatus.completed;
+        } else {
+          // Fast-path checks for common schedule types to avoid creating
+          // ScheduleEvaluation objects and repeated engine calls.
+          if (cursor.isBefore(aggregate.habit.startDate)) continue;
+          final habitStatus = aggregate.habit.status;
+          if (habitStatus != HabitStatus.active) {
+            if (habitStatus == HabitStatus.paused) continue;
+            continue;
+          }
+          final pauses = pausesByHabit[habitId] ?? const <HabitPausePeriod>[];
+          if (pauses.any((p) => p.contains(cursor))) continue;
+
+          switch (schedule.type) {
+            case HabitScheduleType.daily:
+              due = true;
+              break;
+            case HabitScheduleType.selectedDays:
+            case HabitScheduleType.weekdays:
+            case HabitScheduleType.weekends:
+              due = schedule.weekdays.contains(cursor.weekday);
+              break;
+            case HabitScheduleType.interval:
+              final days = cursor.daysSince(schedule.anchorDate!);
+              due = days >= 0 && days % schedule.intervalDays! == 0;
+              break;
+            case HabitScheduleType.specificDates:
+              due = schedule.dates.contains(cursor);
+              break;
+            case HabitScheduleType.periodQuota:
+              due = false; // handled earlier
+              break;
+          }
+        }
+
         if (!due) continue;
         scheduled++;
         if (entry?.status != HabitEntryStatus.completed) complete = false;
