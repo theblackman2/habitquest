@@ -25,7 +25,6 @@ class SettingsScreen extends ConsumerWidget {
         const HabitPreferences();
 
     return Scaffold(
-      appBar: AppBar(title: Text(strings.settingsTitle)),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.all(context.spacing.lg),
@@ -47,7 +46,10 @@ class SettingsScreen extends ConsumerWidget {
               child: DropdownButtonFormField<String?>(
                 initialValue: locale?.languageCode,
                 isExpanded: true,
-                decoration: InputDecoration(labelText: strings.languageTitle),
+                decoration: InputDecoration(
+                  labelText: strings.languageTitle,
+                  border: InputBorder.none,
+                ),
                 items: [
                   DropdownMenuItem(
                     value: null,
@@ -175,6 +177,7 @@ class SettingsScreen extends ConsumerWidget {
                     isExpanded: true,
                     decoration: InputDecoration(
                       labelText: strings.weekStartsOn,
+                      border: InputBorder.none,
                     ),
                     items: [
                       DropdownMenuItem(
@@ -201,6 +204,7 @@ class SettingsScreen extends ConsumerWidget {
                     isExpanded: true,
                     decoration: InputDecoration(
                       labelText: strings.historicalEditingTitle,
+                      border: InputBorder.none,
                       helperText: strings.historicalEditingDescription,
                     ),
                     items: [
@@ -251,18 +255,6 @@ class SettingsScreen extends ConsumerWidget {
             ),
             SizedBox(height: context.spacing.lg),
             const NotificationPermissionPanel(),
-            SizedBox(height: context.spacing.lg),
-            HqCard(
-              backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(Icons.lock_outline_rounded),
-                  SizedBox(width: context.spacing.md),
-                  Expanded(child: Text(strings.localDataPrivacyNote)),
-                ],
-              ),
-            ),
           ],
         ),
       ),

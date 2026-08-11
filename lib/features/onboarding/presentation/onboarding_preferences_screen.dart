@@ -26,7 +26,6 @@ class OnboardingPreferencesScreen extends ConsumerWidget {
         const HabitPreferences();
 
     return Scaffold(
-      appBar: AppBar(title: Text(strings.personalizeTitle)),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.all(context.spacing.lg),

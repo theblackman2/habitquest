@@ -6,7 +6,7 @@ import 'hq_button.dart';
 class HqStatePanel extends StatelessWidget {
   const HqStatePanel({
     required this.icon,
-    required this.title,
+    this.title,
     required this.message,
     this.actionLabel,
     this.onAction,
@@ -14,7 +14,7 @@ class HqStatePanel extends StatelessWidget {
   });
 
   final IconData icon;
-  final String title;
+  final String? title;
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
@@ -30,12 +30,14 @@ class HqStatePanel extends StatelessWidget {
           children: [
             Icon(icon, size: 48, color: Theme.of(context).colorScheme.primary),
             SizedBox(height: context.spacing.lg),
-            Text(
-              title,
-              style: Theme.of(context).textTheme.titleLarge,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: context.spacing.sm),
+            if (title != null) ...[
+              Text(
+                title!,
+                style: Theme.of(context).textTheme.titleLarge,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: context.spacing.sm),
+            ],
             Text(
               message,
               style: Theme.of(context).textTheme.bodyMedium,

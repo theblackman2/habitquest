@@ -56,6 +56,7 @@ class _HabitLibraryScreenState extends ConsumerState<HabitLibraryScreen> {
                   hintText: s.searchHabits,
                   leading: const Icon(Icons.search_rounded),
                   onChanged: (value) => setState(() => _query = value),
+                  elevation: WidgetStatePropertyAll(0.0),
                 ),
                 SizedBox(height: context.spacing.md),
                 SingleChildScrollView(

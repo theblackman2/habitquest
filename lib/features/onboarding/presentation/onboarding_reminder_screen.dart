@@ -25,7 +25,6 @@ class OnboardingReminderScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(strings.reminderSetupTitle)),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.all(context.spacing.lg),

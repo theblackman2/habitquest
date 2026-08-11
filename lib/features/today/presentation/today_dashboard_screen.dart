@@ -256,7 +256,6 @@ class _TodayDashboardScreenState extends ConsumerState<TodayDashboardScreen> {
           _enqueueCelebrations(_celebrations.observeAchievements(progress)),
     );
     return Scaffold(
-      appBar: AppBar(title: Text(strings.today)),
       body: SafeArea(
         child: dashboard.when(
           loading: () => HqLoadingPanel(label: strings.loading),

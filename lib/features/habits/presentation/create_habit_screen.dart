@@ -24,43 +24,44 @@ class _CreateHabitScreenState extends State<CreateHabitScreen> {
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(s.createHabitTitle)),
-      body: ListView(
-        padding: EdgeInsets.all(context.spacing.lg),
-        children: [
-          Text(
-            s.chooseTrackingType,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          ListTile(
-            leading: const Icon(Icons.check_circle_outline_rounded),
-            title: Text(s.binaryHabit),
-            subtitle: Text(s.binaryHabitDescription),
-            onTap: () =>
-                _openForm(BinaryHabitFormScreen(onSaved: widget.onSaved)),
-          ),
-          ListTile(
-            leading: const Icon(Icons.numbers_rounded),
-            title: Text(s.numericHabit),
-            subtitle: Text(s.numericHabitDescription),
-            onTap: () =>
-                _openForm(NumericHabitFormScreen(onSaved: widget.onSaved)),
-          ),
-          ListTile(
-            leading: const Icon(Icons.timer_outlined),
-            title: Text(s.timedHabit),
-            subtitle: Text(s.timedHabitDescription),
-            onTap: () =>
-                _openForm(TimedHabitFormScreen(onSaved: widget.onSaved)),
-          ),
-          ListTile(
-            leading: const Icon(Icons.shield_outlined),
-            title: Text(s.avoidanceHabit),
-            subtitle: Text(s.avoidanceHabitDescription),
-            onTap: () =>
-                _openForm(AvoidanceHabitFormScreen(onSaved: widget.onSaved)),
-          ),
-        ],
+      body: SafeArea(
+        child: ListView(
+          padding: EdgeInsets.all(context.spacing.lg),
+          children: [
+            Text(
+              s.chooseTrackingType,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            ListTile(
+              leading: const Icon(Icons.check_circle_outline_rounded),
+              title: Text(s.binaryHabit),
+              subtitle: Text(s.binaryHabitDescription),
+              onTap: () =>
+                  _openForm(BinaryHabitFormScreen(onSaved: widget.onSaved)),
+            ),
+            ListTile(
+              leading: const Icon(Icons.numbers_rounded),
+              title: Text(s.numericHabit),
+              subtitle: Text(s.numericHabitDescription),
+              onTap: () =>
+                  _openForm(NumericHabitFormScreen(onSaved: widget.onSaved)),
+            ),
+            ListTile(
+              leading: const Icon(Icons.timer_outlined),
+              title: Text(s.timedHabit),
+              subtitle: Text(s.timedHabitDescription),
+              onTap: () =>
+                  _openForm(TimedHabitFormScreen(onSaved: widget.onSaved)),
+            ),
+            ListTile(
+              leading: const Icon(Icons.shield_outlined),
+              title: Text(s.avoidanceHabit),
+              subtitle: Text(s.avoidanceHabitDescription),
+              onTap: () =>
+                  _openForm(AvoidanceHabitFormScreen(onSaved: widget.onSaved)),
+            ),
+          ],
+        ),
       ),
     );
   }

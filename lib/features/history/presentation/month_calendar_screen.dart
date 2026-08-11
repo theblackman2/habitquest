@@ -93,7 +93,6 @@ class _MonthCalendarScreenState extends ConsumerState<MonthCalendarScreen> {
     final month = ref.watch(monthCalendarProvider(_visibleMonth));
     final week = ref.watch(weekCalendarProvider(weekStart));
     return Scaffold(
-      appBar: AppBar(title: Text(strings.calendar)),
       body: SafeArea(
         child: (_view == _CalendarView.month ? month : week).when(
           loading: () => HqLoadingPanel(label: strings.loading),

@@ -17,7 +17,6 @@ class StatisticsOverviewScreen extends ConsumerWidget {
     final strings = AppLocalizations.of(context);
     final statistics = ref.watch(overviewStatisticsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(strings.progress)),
       body: SafeArea(
         child: statistics.when(
           loading: () => HqLoadingPanel(label: strings.loading),
@@ -36,13 +35,6 @@ class StatisticsOverviewScreen extends ConsumerWidget {
                 Text(
                   strings.statisticsOverviewTitle,
                   style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                SizedBox(height: context.spacing.sm),
-                Text(
-                  strings.statisticsOverviewDescription,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
                 ),
                 SizedBox(height: context.spacing.xl),
                 LayoutBuilder(
